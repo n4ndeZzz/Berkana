@@ -3,8 +3,8 @@
 Todo lo que aquí aparece con `TODO(confirmar)` **no se ha inventado**: el sitio deja la estructura lista y espera el dato de la marca. Se actualiza en cada fase.
 
 ## Producto (`src/content/producto.json`)
-- `TODO(confirmar)` **% alcohol:** la etiqueta dice **12 %** y la carta **11,5 %**. No está medido con densímetro. El sitio muestra 12 % (como la etiqueta) desde la variable única `abv`.
-- `TODO(confirmar)` **Categoría «semiseca»:** sin medición de dulzor. El sitio no hace afirmaciones técnicas de dulzor con cifras.
+- ✅ **% alcohol: 12 %.** Medido por la marca (dic. 2026). Es el único valor que usa el sitio, desde la variable `abv`. Nota: la **carta de cócteles en PDF** aún dice 11,5 %; conviene actualizarla.
+- ✅ **Categoría «semiseca»:** estado «semi» certificado por un maestro cervecero y un enólogo mediante mediciones y pruebas. El sitio no publica cifras de dulzor (no se han entregado).
 - `TODO(confirmar)` **Medidas de la botella:** **estimadas a partir de las fotos**: altura ≈ 336 mm y diámetro ≈ 74 mm. Están deducidas de las proporciones de la foto de producto (alto/diámetro ≈ 4,54), de la capacidad de 750 ml y del ancho real de la etiqueta (75 mm, leído del PDF). Base de la etiqueta a ≈ 60 mm del fondo.
 - Cierre (confirmado por el dueño): corcho B.30 (tapón sintético 29×12/20) con **cápsula termoencogible negra**, un **cuadrito dorado** y el **tope dorado**.
 - Estabilidad del lote: **no** publicar «sin sedimento», «filtrada», «estable» ni «cristalina». El líquido real es algo turbio.
