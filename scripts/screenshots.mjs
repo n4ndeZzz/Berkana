@@ -11,6 +11,8 @@ const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const URL = arg('--url', 'http://localhost:5173/');
 const OUT = arg('--out', 'capturas');
+const CAPITULOS = (arg('--capitulos', '') || '').split(',').filter(Boolean);
+const OFFSET = {}; // desplazamiento extra por capítulo (px) si hace falta
 mkdirSync(OUT, { recursive: true });
 
 const viewports = [
@@ -53,6 +55,19 @@ for (const vp of viewports) {
       await page.mouse.wheel(0, vp.height * 0.6);
       await page.waitForTimeout(1500);
       await page.screenshot({ path: `${OUT}/${tag}-04-descenso.png` });
+    }
+    // Capítulos: se recorren con la rueda (como un visitante) hasta cada ancla
+    for (const id of CAPITULOS) {
+      const top = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top + window.scrollY, id);
+      for (let k = 0; k < 40; k++) {
+        const y = await page.evaluate(() => window.scrollY);
+        const d = top + (OFFSET[id] ?? 0) - y;
+        if (Math.abs(d) < 8) break;
+        await page.mouse.wheel(0, Math.max(-600, Math.min(600, d)));
+        await page.waitForTimeout(120);
+      }
+      await page.waitForTimeout(reduced ? 300 : 2600);
+      await page.screenshot({ path: `${OUT}/${tag}-cap-${id}.png` });
     }
     await ctx.close();
   }

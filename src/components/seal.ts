@@ -7,16 +7,18 @@ interface SealOpts { tone?: 'lacre' | 'oro'; label?: string; href?: string; size
 export function sealSVG(seedKey: string, tone: 'lacre' | 'oro' = 'lacre', letter = 'B'): string {
   const rnd = mulberry32(hashSeed(seedKey));
   const id = `s${hashSeed(seedKey + tone).toString(36)}`;
-  const [c1, c2, c3] = tone === 'lacre' ? ['#a4452f', '#7a2e1f', '#4a170e'] : ['#ecc77a', '#c79a3b', '#7d5a1b'];
+  const [c1, c2, c3] = tone === 'lacre' ? ['#9a3b27', '#6e2516', '#3a1009'] : ['#ecc77a', '#c79a3b', '#7d5a1b'];
   const outer = blobPath(50, 50, 47, rnd, 18, 0.14);
   const inner = blobPath(50, 50, 33, rnd, 24, 0.04);
   return `<svg viewBox="0 0 100 100" aria-hidden="true">
     <defs>
       <radialGradient id="${id}g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient>
-      <filter id="${id}e"><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant=".7" specularExponent="18" lighting-color="#fff" result="s"><fePointLight x="20" y="10" z="60"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0"/></filter>
+      <filter id="${id}e" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#1a0a04" flood-opacity=".45"/></filter>
+      <radialGradient id="${id}h" cx="34%" cy="28%" r="40%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     </defs>
     <g filter="url(#${id}e)">
       <path d="${outer}" fill="url(#${id}g)"/>
+      <path d="${outer}" fill="url(#${id}h)"/>
       <path d="${inner}" fill="none" stroke="${c3}" stroke-opacity=".55" stroke-width="1.6"/>
       <path d="${inner}" fill="none" stroke="${c1}" stroke-opacity=".5" stroke-width=".8" transform="translate(-.6 -.6)"/>
       <text x="50" y="62" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="600" font-size="38" fill="${c3}" fill-opacity=".85">${letter}</text>

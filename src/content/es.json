@@ -20,30 +20,103 @@
     "edadAviso": "Al entrar confirmas que tienes 18 años o más."
   },
   "capitulos": [
-    { "id": "portada", "numero": "I", "titulo": "Portada" },
-    { "id": "manifiesto", "numero": "II", "titulo": "Manifiesto" },
-    { "id": "neotropico", "numero": "III", "titulo": "Neotrópico" },
-    { "id": "caucho", "numero": "IV", "titulo": "El árbol de caucho" },
-    { "id": "proceso", "numero": "V", "titulo": "Del nectario a la botella" },
-    { "id": "botella", "numero": "VI", "titulo": "La botella" },
-    { "id": "maceracion", "numero": "VII", "titulo": "Especímenes de otras latitudes" },
-    { "id": "historia", "numero": "VIII", "titulo": "Historia de la hidromiel" },
-    { "id": "cocteles", "numero": "IX", "titulo": "La carta" },
-    { "id": "contacto", "numero": "X", "titulo": "Dónde conseguirla" }
+    {
+      "id": "portada",
+      "numero": "I",
+      "titulo": "Portada"
+    },
+    {
+      "id": "manifiesto",
+      "numero": "II",
+      "titulo": "Manifiesto"
+    },
+    {
+      "id": "neotropico",
+      "numero": "III",
+      "titulo": "Neotrópico"
+    },
+    {
+      "id": "caucho",
+      "numero": "IV",
+      "titulo": "El árbol de caucho"
+    },
+    {
+      "id": "proceso",
+      "numero": "V",
+      "titulo": "Del nectario a la botella"
+    },
+    {
+      "id": "botella",
+      "numero": "VI",
+      "titulo": "La botella"
+    },
+    {
+      "id": "maceracion",
+      "numero": "VII",
+      "titulo": "Especímenes de otras latitudes"
+    },
+    {
+      "id": "historia",
+      "numero": "VIII",
+      "titulo": "Historia de la hidromiel"
+    },
+    {
+      "id": "cocteles",
+      "numero": "IX",
+      "titulo": "La carta"
+    },
+    {
+      "id": "contacto",
+      "numero": "X",
+      "titulo": "Dónde conseguirla"
+    }
   ],
   "portada": {
     "h1": "Berkana, hidromiel del Neotrópico",
     "rotulo": "Hidromiel del Neotrópico",
     "subtitulo": "Hecha con miel de <em>Hevea brasiliensis</em>. Elaborada en Barbosa, Antioquia.",
-    "marquesina": ["Hidromiel del", "Neotrópico", "·", "Semiseca", "·", "Barbosa, Antioquia", "·"],
+    "marquesina": [
+      "Hidromiel del",
+      "Neotrópico",
+      "·",
+      "Semiseca",
+      "·",
+      "Barbosa, Antioquia",
+      "·"
+    ],
     "marquesinaResaltada": "Neotrópico",
     "etiquetas": [
-      { "titulo": "Miel de Tarazá", "detalle": "Bajo Cauca antioqueño" },
-      { "titulo": "Maceración", "detalle": "uchuva, fresa, cereza y canela" },
-      { "titulo": "Lote", "detalle": "26/11/2026" }
+      {
+        "titulo": "Miel de Tarazá",
+        "detalle": "Bajo Cauca antioqueño"
+      },
+      {
+        "titulo": "Maceración",
+        "detalle": "uchuva, fresa, cereza y canela"
+      },
+      {
+        "titulo": "Lote",
+        "detalle": "26/11/2026"
+      }
     ],
     "lamina": "<span class=\"fig\">Fig. 1</span> — <em>Hevea brasiliensis</em>, hoja trifoliolada con nectarios extraflorales",
     "descender": "Descender"
   },
-  "enPreparacion": "Lámina en preparación"
+  "enPreparacion": "Lámina en preparación",
+  "manifiesto": {
+    "rotulo": "Capítulo II · Manifiesto",
+    "frase": "Una bebida antigua, hecha con la <span class=\"resaltado\">paciencia</span> de un herbario.",
+    "parrafos": [
+      "Berkana es una hidromiel artesanal elaborada en Barbosa, Antioquia. Nace de una miel con origen: la que las abejas de Tarazá, en el Bajo Cauca antioqueño, hacen con el néctar que el árbol de caucho segrega por sus hojas nuevas.",
+      "A esa miel la acompañan uchuva, fresa, cereza y canela. Del árbol a la copa, sin atajos."
+    ],
+    "nombre": {
+      "titulo": "Berkana",
+      "detalle": "Runa del abedul · el renacer"
+    },
+    "nombreTexto": "El nombre viene de la runa nórdica del abedul, asociada al renacer: un guiño discreto, como la valquiria de la etiqueta.",
+    "lamina": "<span class=\"fig\">Fig. 2</span> — Etiqueta frontal de Berkana Semiseca",
+    "lamina_alt": "Etiqueta frontal de Berkana: la palabra Berkana en caligrafía, el texto Hidromiel del Neotrópico, Semiseca 12 %, 750 ml, y la fotografía de una estatua de una valquiria con casco alado que sostiene a un guerrero.",
+    "sello": "Seguir descendiendo"
+  }
 }

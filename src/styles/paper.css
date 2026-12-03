@@ -48,12 +48,18 @@
 /* ── Grano vivo: superposición fija, animada por pasos (≈ 4 fps) ── */
 .textura-grano {
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 40;
+  overflow: hidden;
   pointer-events: none;
-  background: url('/textures/grano-fino.png') 0 0 / 256px 256px repeat;
   mix-blend-mode: multiply;
   opacity: 0.13;
+}
+.textura-grano::before {
+  content: '';
+  position: absolute;
+  inset: -120px;
+  background: url('/textures/grano-fino.png') 0 0 / 256px 256px repeat;
   animation: grano 1s steps(4) infinite;
 }
 @keyframes grano {
@@ -102,7 +108,9 @@
 
 /* Dispositivos débiles o movimiento reducido: grano quieto y más tenue */
 @media (prefers-reduced-motion: reduce) {
-  .textura-grano { animation: none; opacity: 0.14; }
+  .textura-grano { opacity: 0.14; }
+  .textura-grano::before { animation: none; }
 }
-html.textura-ligera .textura-grano { animation: none; opacity: 0.12; }
+html.textura-ligera .textura-grano { opacity: 0.12; }
+html.textura-ligera .textura-grano::before { animation: none; }
 html.textura-ligera .pliego::before { background-image: url('/textures/papel-grano.webp'); background-size: 700px auto; }

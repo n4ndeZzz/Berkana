@@ -18,6 +18,7 @@ import './styles/paper.css';
 import './styles/components.css';
 import './styles/preloader.css';
 import './styles/chapters/portada.css';
+import './styles/chapters/manifiesto.css';
 
 import { applyEnvironmentClasses } from './core/reduced-motion';
 import { initScroll, ScrollTrigger, stopScroll, startScroll } from './core/scroll';
@@ -25,7 +26,9 @@ import { initPreloader } from './core/preloader';
 import { initMenu } from './core/menu';
 import { applyStains } from './components/paper';
 import { renderPortada, introPortada } from './chapters/01-portada';
-import { renderPendientes } from './chapters/pendientes';
+import { renderPendiente } from './chapters/pendientes';
+import es from './content/es.json';
+import { renderManifiesto, initManifiesto } from './chapters/02-manifiesto';
 import { renderPie } from './chapters/11-pie';
 
 const base = import.meta.env.BASE_URL;
@@ -33,7 +36,9 @@ const base = import.meta.env.BASE_URL;
 applyEnvironmentClasses();
 
 const main = document.getElementById('contenido')!;
-main.innerHTML = renderPortada() + renderPendientes();
+// Capítulos en el orden del índice: los construidos y, para el resto, su marcador
+const capitulos: Record<string, () => string> = { portada: renderPortada, manifiesto: renderManifiesto };
+main.innerHTML = es.capitulos.map((c) => capitulos[c.id]?.() ?? renderPendiente(c)).join('');
 document.getElementById('pie')!.innerHTML = renderPie();
 applyStains();
 initMenu();
@@ -47,5 +52,6 @@ initPreloader([
 ]).then(() => {
   startScroll();
   introPortada();
+  initManifiesto();
   ScrollTrigger.refresh();
 });
