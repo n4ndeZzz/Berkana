@@ -185,3 +185,31 @@ Las láminas SVG están repartidas en los capítulos de arriba. En conjunto equi
 6. **Herramientas locales:** ¿OK con instalar `mupdf`, `sharp` y Playwright como devDependencies, y los navegadores de Playwright en `./.cache/` dentro del repo (~300 MB, ignorado por git)?
 
 Cuando me des el OK (y respuestas o defaults a lo anterior), arranco la **Fase 1**.
+
+---
+
+## 11. Respuestas recibidas (2026-12-03) y hallazgos nuevos
+
+**Decisiones:**
+1. Etiquetas definitivas: `assets-fuente/Reordenada_Etiqueta Berkana Semiseca.pdf` ✅
+2. El sitio dice **«Hidromiel del Neotrópico»** ✅
+3. Aviso legal en el pie + verificación de mayoría de edad: **sí** ✅
+4. Se versionan `assets-fuente/` (fotos y PDF). El brief queda fuera de git (`.gitignore`) ✅
+5. Lo nórdico **sí cabe como guiño recurrente**. La etiqueta lleva una **valquiria con casco alado** y eso es parte de la marca. Ajuste de criterio: el sitio puede tener guiños nórdicos (la valquiria, la runa, el Hidromiel de la Poesía), pero la narrativa no gira solo en torno a lo nórdico: el eje sigue siendo el Neotrópico, la botánica y la historia de la bebida. Se mantiene evitar la estética de «disfraz vikingo» genérica (hachas, tipografías rúnicas, cuernos de beber).
+6. Herramientas locales: **pendiente** de tu respuesta (te lo expliqué en el chat).
+
+**Lo que leí del PDF de la etiqueta** (estructura interna, sin renderizar):
+- 2 páginas (frontal y trasera). **Cada una mide 212,6 × 340,2 pt = 75 × 120 mm**: ese es el tamaño real de la etiqueta.
+- Hecho en Illustrator 29. Fuentes embebidas: **Aileron** (Regular, SemiBold, Bold, Italic, Bold/Black Italic), una sans libre.
+- No hay una fuente script embebida, así que el wordmark «Berkana» está **trazado en vectores** y se puede extraer como SVG limpio.
+- 6 imágenes raster dentro: probablemente la valquiria, el grabado y la textura de papel.
+
+**Ficha de la botella** (`botellas e info.png`):
+- 750 ml, vidrio flint transparente.
+- Boca para **corcho B.30**, con tapón sintético 29×12/20.
+- Silueta de la botella tipo «Oslo» alta y recta, de hombro redondeado y cuello largo; coincide con las fotos.
+
+**Siguen faltando:**
+- **Altura total y diámetro del cuerpo** de la botella: la ficha no los trae (la captura está cortada arriba). Sin ellos, estimo las proporciones a partir de la etiqueta (75 mm de ancho) medida sobre las fotos y lo marco como `TODO(confirmar)`.
+- Confirmar si sobre el corcho va una **cápsula termoencogible negra**: en las fotos el cuello es negro con un cuadrito dorado.
+
