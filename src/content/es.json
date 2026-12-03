@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "titulo": "Berkana — Hidromiel del Neotrópico",
+    "descripcion": "Hidromiel artesanal de Barbosa, Antioquia, hecha con miel de árbol de caucho (Hevea brasiliensis) de Tarazá y macerada con uchuva, fresa, cereza y canela."
+  },
+  "ui": {
+    "saltar": "Saltar al contenido",
+    "menuAbrir": "Abrir el índice",
+    "menuCerrar": "Cerrar el índice",
+    "menuTitulo": "Índice del herbario",
+    "inicio": "Volver a la portada"
+  },
+  "preloader": {
+    "estado": "Herborizando…",
+    "listo": "Láminas listas",
+    "edadPregunta": "Este cuaderno habla de una bebida alcohólica. ¿Eres mayor de edad?",
+    "edadSi": "Sí, entrar al herbario",
+    "edadNo": "Aún no",
+    "edadRechazo": "Vuelve cuando cumplas la mayoría de edad. El herbario te esperará.",
+    "edadAviso": "Al entrar confirmas que tienes 18 años o más."
+  },
+  "capitulos": [
+    { "id": "portada", "numero": "I", "titulo": "Portada" },
+    { "id": "manifiesto", "numero": "II", "titulo": "Manifiesto" },
+    { "id": "neotropico", "numero": "III", "titulo": "Neotrópico" },
+    { "id": "caucho", "numero": "IV", "titulo": "El árbol de caucho" },
+    { "id": "proceso", "numero": "V", "titulo": "Del nectario a la botella" },
+    { "id": "botella", "numero": "VI", "titulo": "La botella" },
+    { "id": "maceracion", "numero": "VII", "titulo": "Especímenes de otras latitudes" },
+    { "id": "historia", "numero": "VIII", "titulo": "Historia de la hidromiel" },
+    { "id": "cocteles", "numero": "IX", "titulo": "La carta" },
+    { "id": "contacto", "numero": "X", "titulo": "Dónde conseguirla" }
+  ],
+  "portada": {
+    "h1": "Berkana, hidromiel del Neotrópico",
+    "rotulo": "Hidromiel del Neotrópico",
+    "subtitulo": "Hecha con miel de <em>Hevea brasiliensis</em>. Elaborada en Barbosa, Antioquia.",
+    "marquesina": ["Hidromiel del", "Neotrópico", "·", "Semiseca", "·", "Barbosa, Antioquia", "·"],
+    "marquesinaResaltada": "Neotrópico",
+    "etiquetas": [
+      { "titulo": "Miel de Tarazá", "detalle": "Bajo Cauca antioqueño" },
+      { "titulo": "Maceración", "detalle": "uchuva, fresa, cereza y canela" },
+      { "titulo": "Lote", "detalle": "26/11/2026" }
+    ],
+    "lamina": "<span class=\"fig\">Fig. 1</span> — <em>Hevea brasiliensis</em>, hoja trifoliolada con nectarios extraflorales",
+    "descender": "Descender"
+  },
+  "enPreparacion": "Lámina en preparación"
+}

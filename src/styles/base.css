@@ -1,0 +1,69 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--papel-salvia); -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--papel-salvia);
+  overflow-x: clip;
+}
+
+img, svg, canvas, video { display: block; max-width: 100%; }
+img { height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+:focus { outline: none; }
+:focus-visible { outline: none; box-shadow: var(--foco); border-radius: 4px; }
+
+.saltar {
+  position: fixed;
+  top: 0.75rem; left: 0.75rem;
+  z-index: 200;
+  padding: 0.7rem 1rem;
+  background: var(--tinta);
+  color: var(--latex);
+  transform: translateY(-200%);
+  transition: transform 0.2s;
+}
+.saltar:focus-visible { transform: none; }
+
+main { position: relative; z-index: var(--z-contenido); }
+
+.capitulo {
+  position: relative;
+  min-height: 100svh;
+  padding: clamp(5rem, 10vh, 8rem) var(--gutter);
+}
+
+/* Bloqueo mientras el preloader está activo */
+html.cargando { overflow: hidden; }
+html.cargando main, html.cargando .cabecera { visibility: hidden; }
+
+/* Placeholder de capítulos aún no construidos (Fase 2) */
+.capitulo--pendiente {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 1rem;
+  min-height: 70svh;
+}
+.capitulo--pendiente .numeral { font-size: var(--t-h2); line-height: 1; opacity: 0.35; }
+
+/* Pie de página (colofón) */
+.pie-pagina {
+  position: relative;
+  z-index: var(--z-contenido);
+  display: grid;
+  gap: 1.2rem;
+  padding: 3rem var(--gutter) 2.5rem;
+  background: var(--tinta);
+  color: var(--marfil);
+  text-align: center;
+}
+.pie-pagina .pie { color: color-mix(in srgb, var(--marfil) 80%, transparent); margin: 0 auto 0.4rem; }
+.pie-pagina__legal { margin: 0 auto; max-width: 60ch; color: var(--marfil); }
