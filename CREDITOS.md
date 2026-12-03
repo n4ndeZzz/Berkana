@@ -10,6 +10,7 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 
 ## Ilustraciones del sitio
 - **Lámina «Hoja trifoliolada de *Hevea brasiliensis*»**: dibujada por código para este sitio (`src/illustrations/hevea-hoja.ts`). Sin material de terceros.
+- **Mapa del Neotrópico** (`scripts/build-map.mjs`): datos de [Natural Earth](https://www.naturalearthdata.com/) 1:110m, de dominio público, vía el paquete [world-atlas](https://github.com/topojson/world-atlas) (licencia ISC). Proyectado con d3-geo y grabado por código.
 
 ## Tipografías (autoalojadas, licencia SIL Open Font License 1.1)
 - **Cormorant Garamond**: Christian Thalmann (Catharsis Fonts). Paquete `@fontsource/cormorant-garamond`.
@@ -22,4 +23,8 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 - **Three.js**: three.js authors. Licencia MIT (se usa en la Fase 3).
 
 ## Fuentes de datos
-*(Se completa en la Fase 2 con los enlaces de cada dato verificado.)*
+
+### Capítulo III — Neotrópico
+- Extensión del Neotrópico (de las tierras bajas tropicales de México, por Centroamérica y las Antillas, a Suramérica) y el árbol de caucho entre sus plantas notables: [Encyclopaedia Britannica, «Neotropical region»](https://www.britannica.com/science/Neotropical-region) y [«Neotropical kingdom»](https://britannica.com/science/Neotropical-kingdom).
+- «Más selva húmeda tropical que cualquier otro reino»: [Wikipedia, «Neotropical realm»](https://en.wikipedia.org/wiki/Neotropical_realm). El texto de la etiqueta trasera de la marca dice lo mismo.
+- ≈ 27.860 especies de plantas y líquenes; 1.º en orquídeas y 3.º en palmas: [MinAmbiente, «Colombia, segundo país con mayor diversidad de plantas del planeta» (16 de mayo de 2019)](https://www.minambiente.gov.co/bosques-biodiversidad-y-servicios-ecosistemicos/colombia-segundo-pais-con-mayor-diversidad-de-plantas-del-planeta/), con datos del *Catálogo de plantas y líquenes de Colombia* (Bernal, Gradstein y Celis, eds., 2019). El [prólogo del catálogo](https://catalogoplantasdecolombia.unal.edu.co/en/cover-letter/) habla de «28.000» especies.

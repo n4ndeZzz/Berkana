@@ -23,6 +23,6 @@ Todo lo que aquí aparece con `TODO(confirmar)` **no se ha inventado**: el sitio
 
 ## Datos a re-verificar antes de publicar (Fase 2)
 - Dispersión de semillas de *Hevea* («hasta ~33 m»).
-- Colombia ≈ 29.769 especies de plantas y líquenes (año y fuente del catálogo); 1.º en orquídeas, 3.º en palmas.
+- ✅ Flora de Colombia: el brief proponía **29.769**, pero esa cifra solo aparece en una presentación sin fecha de SiB Colombia. El sitio usa la cifra oficial verificable: **≈ 27.860 especies de plantas y líquenes** (MinAmbiente, 2019, con el Catálogo de Bernal, Gradstein y Celis, 2019). 1.º en orquídeas y 3.º en palmas confirmados en la misma fuente. Si la marca prefiere otra cifra, debe citar su fuente.
 - «La miel de caucho es clara, suave y cristaliza con facilidad» (fuente apícola vietnamita).
 - *Balché* / Pacbitun (800–850 d. C.) / *Lonchocarpus violaceus*.

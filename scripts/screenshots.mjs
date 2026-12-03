@@ -58,7 +58,7 @@ for (const vp of viewports) {
     }
     // Capítulos: se recorren con la rueda (como un visitante) hasta cada ancla
     for (const id of CAPITULOS) {
-      const top = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top + window.scrollY, id);
+      const top = await page.evaluate((i) => document.querySelector(/^[.#\[]/.test(i) ? i : `#${i}`).getBoundingClientRect().top + window.scrollY, id);
       for (let k = 0; k < 40; k++) {
         const y = await page.evaluate(() => window.scrollY);
         const d = top + (OFFSET[id] ?? 0) - y;
@@ -67,7 +67,7 @@ for (const vp of viewports) {
         await page.waitForTimeout(120);
       }
       await page.waitForTimeout(reduced ? 300 : 2600);
-      await page.screenshot({ path: `${OUT}/${tag}-cap-${id}.png` });
+      await page.screenshot({ path: `${OUT}/${tag}-cap-${id.replace(/[^a-z0-9-]+/gi, '_').replace(/^_+/, '')}.png` });
     }
     await ctx.close();
   }

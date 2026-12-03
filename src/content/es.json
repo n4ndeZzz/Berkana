@@ -118,5 +118,48 @@
     "lamina": "<span class=\"fig\">Fig. 2</span> — Etiqueta frontal de Berkana Semiseca",
     "lamina_alt": "Etiqueta frontal de Berkana: la palabra Berkana en caligrafía, el texto Hidromiel del Neotrópico, Semiseca 12 %, 750 ml, y la fotografía de una estatua de una valquiria con casco alado que sostiene a un guerrero.",
     "sello": "Seguir descendiendo"
+  },
+  "neotropico": {
+    "rotulo": "Capítulo III · Neotrópico",
+    "titulo": "El trópico del <em>Nuevo Mundo</em>",
+    "bloques": [
+      {
+        "titulo": "Un reino biogeográfico",
+        "texto": "Neotrópico es el nombre de la región biogeográfica de los trópicos americanos. Se extiende desde las tierras bajas tropicales de México, por Centroamérica y las Antillas, hasta Suramérica."
+      },
+      {
+        "titulo": "La selva más extensa",
+        "texto": "Ningún otro reino reúne tanta selva húmeda tropical, con la Amazonía como corazón. Entre sus plantas notables está el árbol de caucho, <em>Hevea brasiliensis</em>, que hoy también crece en el Bajo Cauca antioqueño, donde nace nuestra miel."
+      },
+      {
+        "titulo": "Colombia, en el centro",
+        "texto": "Colombia está entre los países con más plantas del planeta."
+      }
+    ],
+    "cifras": [
+      {
+        "valor": 27860,
+        "prefijo": "≈ ",
+        "sufijo": "",
+        "texto": "especies de plantas y líquenes registradas"
+      },
+      {
+        "valor": 1,
+        "prefijo": "",
+        "sufijo": ".º",
+        "texto": "en especies de orquídeas"
+      },
+      {
+        "valor": 3,
+        "prefijo": "",
+        "sufijo": ".º",
+        "texto": "en especies de palmas"
+      }
+    ],
+    "fuente": "Fuente: Ministerio de Ambiente y Desarrollo Sostenible (2019), con datos del <em>Catálogo de plantas y líquenes de Colombia</em> (Bernal, Gradstein y Celis, eds., 2019).",
+    "lamina": "<span class=\"fig\">Fig. 3</span> — El Neotrópico, de México al sur de Suramérica. Colombia resaltada; Tarazá señalada. Límite norte aproximado.",
+    "lamina_alt": "Mapa grabado de las Américas tropicales con los trópicos de Cáncer y Capricornio y el ecuador. La región al sur del trópico de Cáncer aparece sombreada con trama; Colombia está resaltada en color lacre y Tarazá marcada con un punto.",
+    "umbral": "Descender a la selva",
+    "umbralPie": "<span class=\"fig\">Fig. 4</span> — Bosque tropical, grabado de la etiqueta trasera de Berkana."
   }
 }
