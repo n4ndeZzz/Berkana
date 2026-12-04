@@ -1,214 +1,268 @@
-// Láminas del capítulo V (del nectario a la botella), tinta sobre papel marfil.
-// Usan los mismos atributos que el resto del herbario (data-trazo, data-trama, data-aparece)
-// para dibujarse con drawTimeline cuando la estación entra en el riel.
+// Láminas del capítulo V (del nectario a la botella), con el oficio de la hoja del Fig. 1:
+// trazo fino con temblor, trama que sigue la forma, punteado y aguada muy tenue.
+// Se dibujan con drawTimeline (data-trazo, data-trama, data-aparece) al entrar en el riel.
 import { heveaLeafSVG } from './hevea-hoja';
-import { smooth, jitter, stipple, hatchLines, mulberry32, f, type Pt } from './engrave';
+import {
+  smooth, jitter, hatchLines, stipple, mulberry32, f, quad, type Pt, type Rnd, type Perfil,
+  silueta, interior, radioEn, tramaDeForma, arcosDeForma, elipse, sombraSuelo, filtroAguada, aguada, llamada, bordes, abeja,
+} from './grabado';
 import producto from '../content/producto.json';
 
-const estilo = `<style>
-  .p-l{fill:none;stroke:var(--tinta);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
-  .p-c{fill:none;stroke:var(--tinta);stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2}
-  .p-f{fill:none;stroke:var(--tinta);stroke-linecap:round;stroke-width:.9}
-  .p-t{fill:none;stroke:var(--tinta);stroke-width:.7;opacity:.55}
-  .p-p{fill:none;stroke:var(--tinta);stroke-width:1.1;stroke-linecap:round}
-  .p-miel{fill:color-mix(in srgb,var(--ambar) 55%,transparent);stroke:none}
-  .p-miel-solida{fill:var(--ambar);stroke:var(--tinta);stroke-width:.8}
-  .p-agua{fill:color-mix(in srgb,var(--azul-tinta) 12%,transparent);stroke:none}
-  .p-hoja{fill:color-mix(in srgb,var(--hoja-nueva) 30%,transparent);stroke:none}
-  .p-rojo{fill:color-mix(in srgb,var(--lacre) 55%,transparent);stroke:none}
-  .p-oro{fill:var(--oro-viejo);stroke:var(--tinta);stroke-width:.6}
-  .p-negro{fill:var(--tinta)}
-  .p-txt{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:15px;fill:var(--tinta)}
-</style>`;
-
 const lamina = (body: string, label: string, defs = '', vb = '0 0 300 300'): string =>
-  `<svg class="lamina-svg proceso-svg" viewBox="${vb}" role="img" aria-label="${label}"><defs>${defs}</defs>${estilo}${body}</svg>`;
+  `<svg class="lamina-svg proceso-svg" viewBox="${vb}" role="img" aria-label="${label}"><defs>${defs}</defs>${body}</svg>`;
 
-const gota = (x: number, y: number, r = 5): string =>
-  `M${f(x)} ${f(y)}c${f(r * 0.7)} ${f(r * 0.95)} ${f(r)} ${f(r * 1.5)} ${f(r)} ${f(r * 1.95)}a${f(r)} ${f(r)} 0 0 1-${f(r * 2)} 0c0-${f(r * 0.45)} ${f(r * 0.3)}-${f(r)} ${f(r)}-${f(r * 1.95)}Z`;
+const rotulo = (x: number, y: number, t: string, ancla = 'start'): string =>
+  `<text data-aparece class="gr-texto" x="${x}" y="${y}" text-anchor="${ancla}" style="font-size:17px">${t}</text>`;
 
 /** 1 · Néctar extrafloral: aumento del ápice del pecíolo (la misma hoja de la portada). */
 export function laminaNectar(label: string): string {
+  // El aumento engrosaría el trazo: se adelgaza para que siga leyéndose como grabado fino,
+  // y la aguada verde conserva su opacidad tenue (data-aparece respeta la opacidad propia).
+  const finos = '<style>.pr-zoom .g-contorno{stroke-width:.95}.pr-zoom .g-linea{stroke-width:.7}.pr-zoom .g-nervio{stroke-width:.85}.pr-zoom .g-vena{stroke-width:.45}.pr-zoom .g-trama{stroke-width:.32}.pr-zoom .g-punteado{stroke-width:.5}</style>';
   return heveaLeafSVG({ idPrefix: 'pr-nect', callout: false, label })
-    .replace('viewBox="0 0 600 900"', 'viewBox="212 338 176 176"')
-    .replace('class="lamina-svg"', 'class="lamina-svg proceso-svg"');
+    .replace('viewBox="0 0 600 900"', 'viewBox="196 322 208 208"')
+    .replace('class="lamina-svg"', 'class="lamina-svg proceso-svg pr-zoom"')
+    .replace(/<path data-trama d="([^"]+)" fill="var\(--hoja-nueva\)" opacity=".2"/g, '<path data-aparece d="$1" fill="var(--hoja-nueva)" opacity=".28"')
+    .replace('<defs>', `${finos}<defs>`);
 }
 
-/** 2 · Miel: panal con celdas llenas y operculadas, y una abeja. */
+/** Hexágono irregular (celda de panal). */
+function hex(cx: number, cy: number, r: number, rnd: Rnd, temblor = 0.5): Pt[] {
+  return Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 3) * i + Math.PI / 6;
+    return [cx + r * Math.cos(a) + (rnd() - 0.5) * temblor, cy + r * Math.sin(a) + (rnd() - 0.5) * temblor] as Pt;
+  });
+}
+const poligono = (pts: Pt[]): string => 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + 'Z';
+
+/** 2 · Miel: panal con celdas operculadas, celdas con miel y celdas vacías; una abeja encima. */
 export function laminaPanal(label: string): string {
   const rnd = mulberry32(6);
-  const r = 24, w = Math.sqrt(3) * r;
-  let celdas = '', miel = '', operculo = '';
-  const poly = (cx: number, cy: number, rr: number): string =>
-    'M' + Array.from({ length: 6 }, (_, i) => `${f(cx + rr * Math.cos((Math.PI / 3) * i + Math.PI / 6) + (rnd() - 0.5))} ${f(cy + rr * Math.sin((Math.PI / 3) * i + Math.PI / 6) + (rnd() - 0.5))}`).join('L') + 'Z';
-  for (let row = 0; row < 6; row++) {
-    for (let col = 0; col < 6; col++) {
-      const cx = 40 + col * w + (row % 2) * (w / 2);
-      const cy = 70 + row * r * 1.5;
-      const d = Math.hypot(cx - 150, cy - 160);
-      if (d > 128) continue;
-      celdas += poly(cx, cy, r);
-      const k = rnd();
-      if (k < 0.45) miel += poly(cx, cy, r * 0.72);
-      else if (k < 0.75) operculo += `<path d="${poly(cx, cy, r * 0.78)}" class="p-l"/><path class="p-t" d="${hatchLines({ x: cx - r, y: cy - r, w: r * 2, h: r * 2 }, 35, 3, rnd)}" clip-path="url(#pr-c${row}${col})"/>`;
+  const r = 22, w = Math.sqrt(3) * r;
+  let defs = filtroAguada('pr-panal-a', 26, 7) + filtroAguada('pr-abeja-a', 5, 1.4, 9);
+  let paredes = '', interiores = '', opercTrama = '', mielTrama = '', vaciasTrama = '', aguadas = '';
+  let k = 0;
+  for (let row = 0; row < 7; row++) {
+    for (let col = 0; col < 7; col++) {
+      const cx = 30 + col * w + (row % 2) * (w / 2);
+      const cy = 60 + row * r * 1.5;
+      if (Math.hypot((cx - 150) * 0.9, cy - 160) > 122) continue;
+      const ext = hex(cx, cy, r, rnd), int = hex(cx, cy, r * 0.8, rnd, 0.3);
+      paredes += poligono(ext);
+      interiores += poligono(int);
+      const id = `pr-cel${k++}`;
+      defs += `<clipPath id="${id}"><path d="${poligono(int)}"/></clipPath>`;
+      const t = rnd();
+      if (t < 0.4) {
+        // operculada: cera abombada, punteado y trama curva suave
+        opercTrama += `<g clip-path="url(#${id})"><path d="${stipple(cx + 4, cy + 4, r * 0.7, 18, rnd, 0.4)}"/><path d="${hatchLines({ x: cx, y: cy - r, w: r, h: r * 2 }, 40 + rnd() * 20, 3.2, rnd)}" opacity=".6"/></g>`;
+      } else if (t < 0.78) {
+        // con miel: aguada ámbar y trama horizontal, brillo reservado arriba a la izquierda
+        aguadas += `<path d="${poligono(int)}"/>`;
+        mielTrama += `<g clip-path="url(#${id})"><path d="${hatchLines({ x: cx - r * 0.2, y: cy - r * 0.1 + rnd() * 6, w: r * 1.2, h: r * 1.1 }, 0, 2.6, rnd)}"/></g>`;
+      } else {
+        // vacía: se ve el fondo de la celda, sombra densa en una mitad
+        vaciasTrama += `<g clip-path="url(#${id})"><path d="${hatchLines({ x: cx, y: cy - r, w: r, h: r * 2 }, 70, 2.4, rnd)}"/><path d="${hatchLines({ x: cx, y: cy - r, w: r, h: r * 2 }, -20, 2, rnd)}" opacity=".6"/></g>`;
+      }
     }
   }
-  // recortes para la trama de las celdas operculadas
-  let defs = '';
-  for (let row = 0; row < 6; row++) for (let col = 0; col < 6; col++) {
-    const cx = 40 + col * w + (row % 2) * (w / 2), cy = 70 + row * r * 1.5;
-    defs += `<clipPath id="pr-c${row}${col}"><path d="${poly(cx, cy, r * 0.78)}"/></clipPath>`;
-  }
-  let b = `<path data-trama class="p-miel" d="${miel}"/>`;
-  b += `<path data-trazo class="p-c" d="${celdas}"/>`;
-  b += `<g data-trama>${operculo}</g>`;
-  // abeja
-  b += `<g data-aparece transform="translate(206 62) rotate(28)">
-    <ellipse class="p-l" cx="0" cy="-26" rx="15" ry="9" fill="var(--latex)" opacity=".9"/><ellipse class="p-l" cx="12" cy="-22" rx="12" ry="7" fill="var(--latex)" opacity=".9"/>
-    <ellipse cx="0" cy="0" rx="11" ry="17" fill="var(--ambar)" stroke="var(--tinta)" stroke-width="1.4"/>
-    <path class="p-l" d="M-10.5 -4h21M-10 4h20M-7.5 11h15" stroke-width="3.2"/>
-    <circle cx="0" cy="-21" r="7" class="p-negro"/>
-    <path class="p-f" d="M-3 -27c-4-8-8-10-12-10M3 -27c4-8 8-10 12-10M-10 -6l-10-4M-10 2l-12 2M-9 9l-10 7M10 -6l10-4M10 2l12 2M9 9l10 7"/>
-  </g>`;
-  b += `<path data-aparece class="p-miel-solida" d="${gota(150, 262, 6)}"/>`;
+  let b = '';
+  b += `<g data-aparece fill="var(--ambar)" opacity=".3" filter="url(#pr-panal-a)">${aguadas}</g>`;
+  b += `<g data-trama class="gr-trama gr-trama--liquido" style="opacity:.55">${mielTrama}</g>`;
+  b += `<g data-trama class="gr-punteado">${opercTrama.replace(/<path d="([^"]+)" opacity=".6"\/>/g, '<path class="gr-trama gr-trama--fina" d="$1"/>')}</g>`;
+  b += `<g data-trama class="gr-trama">${vaciasTrama}</g>`;
+  b += `<path data-trazo class="gr-linea gr-linea--fina" d="${paredes}"/>`;
+  b += `<path data-trazo class="gr-fina" d="${interiores}"/>`;
+  // abeja posada en el borde
+  b += `<g transform="translate(220 54) rotate(24) scale(.95)">${abeja('pr-abeja', rnd, 'pr-abeja-a')}</g>`;
+  b += llamada([118, 140], [26, 286], ['celda operculada'], 'start', 18);
   return lamina(b, label, defs);
 }
 
-/** 3 · Mosto: miel que cae en hilo dentro de una vasija con agua. */
+/** 3 · Mosto: hilo de miel que cae de un cucharón de madera a una vasija con agua. */
 export function laminaMosto(label: string): string {
   const rnd = mulberry32(3);
-  const vasija: Pt[] = [[96, 110], [86, 140], [70, 190], [78, 240], [110, 270], [190, 270], [222, 240], [230, 190], [214, 140], [204, 110]];
+  const p: Perfil = { cx: 150, caliz: 6, nivel: 154, pts: [[60, 128], [64, 142], [76, 172], [80, 206], [72, 240], [56, 262], [44, 272], [44, 276]] };
+  const contorno = silueta(p, rnd, 0.4);
+  let defs = `<clipPath id="pr-vas"><path d="${contorno}"/></clipPath><clipPath id="pr-agua"><path d="${interior(p)}"/></clipPath><clipPath id="pr-agua-n"><rect x="0" y="${p.nivel}" width="300" height="140"/></clipPath>`;
+  defs += filtroAguada('pr-mosto-a', 10, 3);
   let b = '';
-  const defs = `<clipPath id="pr-vasija"><path d="${smooth(vasija, true)}"/></clipPath>`;
-  // agua con miel disolviéndose
-  b += `<g clip-path="url(#pr-vasija)" data-trama><rect class="p-agua" x="60" y="150" width="190" height="130"/>`;
-  b += `<path class="p-miel" d="M150 150C140 180 170 200 150 230C135 255 165 262 160 280L140 280C150 260 120 250 140 228C158 205 128 182 146 150Z" opacity=".7"/>`;
-  b += `<path class="p-t" d="${hatchLines({ x: 160, y: 110, w: 80, h: 170 }, 70, 3.4, rnd)}"/></g>`;
-  // superficie del agua con ondas
-  b += `<path data-trazo class="p-l" d="${smooth(jitter([[78, 152], [100, 148], [122, 154], [150, 150], [178, 155], [204, 149], [226, 153]], rnd, 0.6))}"/>`;
-  b += `<path data-trazo class="p-f" d="M126 160c8 4 40 4 48 0M112 168c14 6 62 6 76 0"/>`;
-  // vasija
-  b += `<path data-trazo class="p-c" d="${smooth(vasija)}"/>`;
-  b += `<ellipse data-trazo class="p-c" cx="150" cy="108" rx="56" ry="9"/>`;
-  b += `<path data-trazo class="p-l" d="M86 140C120 148 180 148 214 140"/>`;
-  // cuchara de miel e hilo
-  b += `<path data-trazo class="p-c" d="M60 28L148 54"/>`;
-  b += `<path data-trazo class="p-c" d="M146 46c10-6 26-4 30 6c4 10-6 18-18 16c-10-2-16-12-12-22Z"/>`;
-  b += `<path data-aparece class="p-miel-solida" d="M158 66C160 90 152 110 152 150L148 150C149 112 154 90 154 66Z"/>`;
-  b += `<path data-aparece class="p-miel-solida" d="${gota(160, 70, 4)}"/>`;
-  b += `<text data-aparece class="p-txt" x="232" y="132">agua</text><text data-aparece class="p-txt" x="176" y="40">miel</text>`;
+  const s = sombraSuelo('pr-mosto', 150, 278, 58, rnd, 12); defs += s.defs; b += s.body;
+  // agua: trama horizontal fina; la miel baja en volutas con aguada ámbar
+  const voluta = 'M150 154C138 176 168 192 150 214C134 234 162 246 154 268L144 268C152 248 126 236 142 214C158 194 130 176 146 154Z';
+  b += `<g clip-path="url(#pr-agua)"><g clip-path="url(#pr-agua-n)">`;
+  b += `<path data-trama class="gr-trama gr-trama--liquido" d="${hatchLines({ x: 70, y: 150, w: 160, h: 130 }, 0, 3.4, rnd, 0.6)}"/>`;
+  b += aguada(voluta, 'pr-mosto-a', 'var(--ambar)', 0.4);
+  b += `<path data-trazo class="gr-fina" d="M150 156C140 178 166 194 149 214C134 234 160 248 152 268"/>`;
+  b += `</g></g>`;
+  // vasija de barro: trama de forma, arcos y punteado
+  let puntos = '';
+  for (let i = 0; i < 160; i++) { const y = 130 + rnd() * 146; puntos += `M${f(150 + radioEn(p, y) * (0.4 + Math.pow(rnd(), 0.6) * 0.58))} ${f(y)}h.45`; }
+  b += `<g data-trama clip-path="url(#pr-vas)"><path class="gr-trama" d="${tramaDeForma(p, 0.45, 0.97, 9, 130, 276, rnd)}"/><path class="gr-trama gr-trama--fina" d="${arcosDeForma(p, 176, 272, 8, rnd)}"/><path class="gr-punteado" d="${puntos}"/></g>`;
+  b += `<path data-trazo class="gr-contorno" d="${contorno}"/>`;
+  b += elipse(150, 128, 60, rnd, 'gr-linea', 'gr-fina', 0.14);
+  b += elipse(150, p.nivel, radioEn(p, p.nivel) - 3, rnd, 'gr-fina', 'gr-fina', 0.13);
+  // cucharón de madera (dipper) con estrías y su hilo de miel
+  const mango = bordes(quad([40, 26], [96, 36], [140, 52], 10), () => 3);
+  b += `<path data-trazo class="gr-linea" d="${smooth(jitter(mango.a, rnd, 0.3))}"/><path data-trazo class="gr-linea" d="${smooth(jitter(mango.b, rnd, 0.3))}"/>`;
+  const cabeza = 'M138 46c4-10 26-12 32-2c6 10-2 22-16 22c-12 0-20-10-16-20Z';
+  defs += `<clipPath id="pr-cuch"><path d="${cabeza}"/></clipPath>`;
+  b += `<g data-trama clip-path="url(#pr-cuch)"><path class="gr-trama" d="${hatchLines({ x: 136, y: 36, w: 40, h: 34 }, 75, 1.8, rnd)}"/></g>`;
+  b += `<path data-trazo class="gr-linea" d="${cabeza}"/><path data-trazo class="gr-fina" d="M142 50q14 -4 26 2M141 57q14 -4 28 2"/>`;
+  const hilo = 'M156 66C158 90 151 116 151 154L149 154C149 116 154 90 153 66Z';
+  b += aguada(hilo, 'pr-mosto-a', 'var(--ambar)', 0.7);
+  b += `<path data-trazo class="gr-fina" d="M155 66C157 92 150 118 150 154"/>`;
+  b += llamada([176, 52], [236, 40], ['miel'], 'start', 18) + llamada([212, 200], [250, 186], ['agua'], 'start', 18);
   return lamina(b, label, defs);
 }
 
-/** 4 · Fermentación: levaduras gemando (célula madre con yemas). */
+/** 4 · Fermentación: levaduras gemando vistas al microscopio (campo circular). */
 export function laminaLevadura(label: string): string {
   const rnd = mulberry32(44);
   const celulas: { x: number; y: number; r: number; a: number; yemas: number[] }[] = [
-    { x: 120, y: 140, r: 46, a: -20, yemas: [40] },
-    { x: 214, y: 92, r: 30, a: 30, yemas: [] },
-    { x: 206, y: 212, r: 34, a: 10, yemas: [200, 300] },
-    { x: 70, y: 240, r: 24, a: -40, yemas: [] },
+    { x: 128, y: 138, r: 42, a: -20, yemas: [40] },
+    { x: 212, y: 98, r: 27, a: 30, yemas: [] },
+    { x: 200, y: 206, r: 31, a: 10, yemas: [200, 300] },
+    { x: 84, y: 226, r: 22, a: -40, yemas: [] },
+    { x: 66, y: 112, r: 16, a: 60, yemas: [] },
   ];
+  let defs = `<clipPath id="pr-campo"><circle cx="150" cy="150" r="128"/></clipPath>` + filtroAguada('pr-lev-a', 8, 2.4);
   let b = '';
+  // campo del microscopio: aguada tenue y doble anillo
+  b += aguada('M22 150a128 128 0 1 0 256 0a128 128 0 1 0 -256 0Z', 'pr-lev-a', 'var(--ambar-luz)', 0.06);
+  let cuerpo = '';
   celulas.forEach((c, i) => {
     const ry = c.r * 0.82;
-    b += `<g transform="rotate(${c.a} ${c.x} ${c.y})">`;
-    b += `<ellipse data-trazo class="p-c" cx="${c.x}" cy="${c.y}" rx="${c.r}" ry="${f(ry)}"/>`;
-    b += `<ellipse data-trazo class="p-f" cx="${c.x - c.r * 0.1}" cy="${c.y}" rx="${f(c.r * 0.86)}" ry="${f(ry * 0.84)}"/>`;
-    b += `<path data-trama class="p-p" d="${stipple(c.x - c.r * 0.2, c.y + 2, c.r * 0.3, 40, rnd, 0.6)}"/>`; // núcleo
-    b += `<circle data-trazo class="p-f" cx="${f(c.x + c.r * 0.35)}" cy="${f(c.y - ry * 0.2)}" r="${f(c.r * 0.2)}"/>`; // vacuola
-    b += `<path data-trama class="p-t" d="${hatchLines({ x: c.x, y: c.y - ry, w: c.r, h: ry * 2 }, 60, 3, rnd)}" clip-path="url(#pr-lev${i})"/>`;
+    const id = `pr-lev${i}`;
+    defs += `<clipPath id="${id}"><ellipse cx="${c.x}" cy="${c.y}" rx="${c.r}" ry="${f(ry)}" transform="rotate(${c.a} ${c.x} ${c.y})"/></clipPath>`;
+    cuerpo += `<g data-trama clip-path="url(#${id})"><path class="gr-trama" d="${hatchLines({ x: c.x + c.r * 0.15, y: c.y - c.r, w: c.r, h: c.r * 2 }, 64, 2.6, rnd)}"/><path class="gr-trama gr-trama--fina" d="${hatchLines({ x: c.x + c.r * 0.45, y: c.y - c.r, w: c.r, h: c.r * 2 }, -24, 3.2, rnd)}"/></g>`;
+    cuerpo += `<g transform="rotate(${c.a} ${c.x} ${c.y})">`;
+    cuerpo += `<ellipse data-trazo class="gr-linea" cx="${c.x}" cy="${c.y}" rx="${c.r}" ry="${f(ry)}"/>`;
+    cuerpo += `<ellipse data-trazo class="gr-fina" cx="${f(c.x - c.r * 0.06)}" cy="${c.y}" rx="${f(c.r * 0.88)}" ry="${f(ry * 0.86)}"/>`;
+    cuerpo += `<path data-trama class="gr-punteado" d="${stipple(c.x - c.r * 0.2, c.y + 2, c.r * 0.55, Math.round(c.r * 1.6), rnd, 0.45)}"/>`;
+    cuerpo += `<circle data-trazo class="gr-fina" cx="${f(c.x + c.r * 0.32)}" cy="${f(c.y - ry * 0.18)}" r="${f(c.r * 0.22)}"/>`;
     c.yemas.forEach((deg) => {
       const a = (deg * Math.PI) / 180;
-      const bx = c.x + Math.cos(a) * (c.r + c.r * 0.28), by = c.y + Math.sin(a) * (ry + c.r * 0.22);
-      b += `<ellipse data-trazo class="p-l" cx="${f(bx)}" cy="${f(by)}" rx="${f(c.r * 0.36)}" ry="${f(c.r * 0.3)}" transform="rotate(${deg} ${f(bx)} ${f(by)})"/>`;
+      const bx = c.x + Math.cos(a) * (c.r * 1.22), by = c.y + Math.sin(a) * (ry + c.r * 0.18);
+      cuerpo += `<ellipse data-trazo class="gr-linea gr-linea--fina" cx="${f(bx)}" cy="${f(by)}" rx="${f(c.r * 0.36)}" ry="${f(c.r * 0.3)}" transform="rotate(${deg} ${f(bx)} ${f(by)})"/>`;
+      cuerpo += `<path data-trama class="gr-punteado" d="${stipple(bx, by, c.r * 0.18, 8, rnd, 0.4)}"/>`;
     });
+    cuerpo += `</g>`;
+  });
+  b += `<g clip-path="url(#pr-campo)">${cuerpo}</g>`;
+  b += `<circle data-trazo class="gr-contorno" cx="150" cy="150" r="128"/><circle data-trazo class="gr-fina" cx="150" cy="150" r="134"/>`;
+  b += llamada([179, 150], [222, 40], ['yema'], 'start', 18);
+  return lamina(b, label, defs, '0 0 300 300');
+}
+
+/** 5 · Maceración: uchuva en su cáliz, fresa, cerezas y canela en rama. */
+export function laminaMaceracion(label: string): string {
+  const rnd = mulberry32(55);
+  let defs = filtroAguada('pr-mac-a', 7, 2);
+  let b = '';
+  // Uchuva: cáliz de papel abierto con nervios, el fruto asoma
+  const caliz: Pt[] = [[80, 34], [58, 60], [46, 98], [58, 128], [80, 140], [102, 128], [114, 98], [102, 60]];
+  const cz = smooth(caliz, true);
+  defs += `<clipPath id="pr-uch"><path d="${cz}"/></clipPath>`;
+  b += aguada(cz, 'pr-mac-a', 'var(--ambar-luz)', 0.18);
+  b += `<g data-trama clip-path="url(#pr-uch)"><path class="gr-trama" d="${hatchLines({ x: 84, y: 30, w: 34, h: 114 }, 80, 2.2, rnd)}"/></g>`;
+  b += aguada('M64 106a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z', 'pr-mac-a', 'var(--ambar)', 0.4);
+  b += `<circle data-trazo class="gr-linea gr-linea--fina" cx="80" cy="106" r="16"/>`;
+  b += `<path data-trazo class="gr-linea" d="${smooth(jitter(caliz, rnd, 0.5), true)}"/>`;
+  b += `<path data-trazo class="gr-fina" d="M80 34C70 66 68 104 80 140M80 34C92 66 94 104 80 140M80 34C60 72 52 106 60 128M80 34C100 72 108 106 100 128"/>`;
+  b += `<path data-trazo class="gr-linea gr-linea--fina" d="M80 34C80 24 84 16 92 10"/>`;
+  b += rotulo(80, 166, 'uchuva', 'middle');
+  // Fresa: aquenios hundidos, sombra tramada, aguada lacre tenue
+  const fresa: Pt[] = [[210, 50], [234, 56], [246, 82], [238, 114], [216, 144], [198, 126], [186, 94], [190, 62]];
+  const fz = smooth(fresa, true);
+  defs += `<clipPath id="pr-fre"><path d="${fz}"/></clipPath>`;
+  b += aguada(fz, 'pr-mac-a', 'var(--lacre)', 0.22);
+  b += `<g data-trama clip-path="url(#pr-fre)"><path class="gr-trama" d="${hatchLines({ x: 214, y: 50, w: 40, h: 100 }, 70, 2, rnd)}"/><path class="gr-trama gr-trama--fina" d="${hatchLines({ x: 226, y: 70, w: 30, h: 80 }, -20, 2.4, rnd)}"/></g>`;
+  let aquenios = '';
+  for (let y = 70; y < 136; y += 9) for (let x = 192 + ((y / 9) % 2) * 5; x < 244; x += 10) {
+    if (Math.abs(x - 216) > 30 - (y - 60) * 0.3) continue;
+    aquenios += `M${f(x)} ${f(y)}c1.4 0 2 1.6 1.2 3c-.6 1-2 1-2.4 0c-.4-1.4 .2-3 1.2-3Z`;
+  }
+  b += `<path data-trama class="gr-linea gr-linea--fina" d="${aquenios}" style="stroke-width:.6"/>`;
+  b += `<path data-trazo class="gr-linea" d="${smooth(jitter(fresa, rnd, 0.5), true)}"/>`;
+  b += `<path data-trazo class="gr-linea gr-linea--fina" d="M192 58c6-14 14-12 18-4c4-10 14-12 20 0c8-6 16 0 14 8M214 50c0-10 2-18 8-26"/>`;
+  b += rotulo(216, 166, 'fresa', 'middle');
+  // Cerezas: esferas con trama cruzada y brillo reservado
+  b += `<path data-trazo class="gr-linea gr-linea--fina" d="M64 254C70 220 84 198 110 186M108 256C108 224 110 202 112 186"/>`;
+  b += `<path data-trazo class="gr-fina" d="M112 186c10-10 24-12 36-6c-12 8-24 10-36 6Z"/>`;
+  [[62, 258, 15], [108, 262, 16]].forEach(([x, y, r], i) => {
+    const d = `M${x - r} ${y}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
+    defs += `<clipPath id="pr-cer${i}"><path d="${d}"/></clipPath>`;
+    b += aguada(d, 'pr-mac-a', 'var(--lacre)', 0.35);
+    b += `<g data-trama clip-path="url(#pr-cer${i})"><path class="gr-trama" d="${hatchLines({ x: x - r * 0.3, y: y - r, w: r * 1.4, h: r * 2 }, 60, 1.7, rnd)}"/><path class="gr-trama" d="${hatchLines({ x: x, y: y - r * 0.2, w: r, h: r * 1.3 }, -30, 1.9, rnd)}"/></g>`;
+    b += `<path data-trazo class="gr-linea" d="${d}"/><path data-trazo class="gr-fina" d="M${x - r * 0.55} ${y - r * 0.35}q3 -5 8 -6"/>`;
+  });
+  b += rotulo(158, 268, 'cereza', 'middle');
+  // Canela: dos rollos de corteza (cañutos) con trama de forma y extremo en espiral
+  [[196, 212, -16], [206, 242, -10]].forEach(([x, y, a], i) => {
+    const L = 80, h = 8;
+    const id = `pr-can${i}`;
+    defs += `<clipPath id="${id}"><rect x="${x}" y="${y - h}" width="${L}" height="${h * 2}"/></clipPath>`;
+    b += `<g transform="rotate(${a} ${x} ${y})">`;
+    b += aguada(`M${x} ${y - h}H${x + L}V${y + h}H${x}Z`, 'pr-mac-a', 'var(--ambar-profundo)', 0.25);
+    b += `<g data-trama clip-path="url(#${id})"><path class="gr-trama" d="${hatchLines({ x, y: y + 1, w: L, h }, 2, 1.6, rnd)}"/><path class="gr-trama gr-trama--fina" d="${hatchLines({ x, y: y - h, w: L, h: h * 2 }, 84, 6, rnd)}"/></g>`;
+    b += `<path data-trazo class="gr-linea" d="${smooth(jitter([[x, y - h], [x + L * 0.5, y - h - 0.6], [x + L, y - h]], rnd, 0.3))}M${x} ${y + h}L${x + L} ${y + h}"/>`;
+    b += `<path data-trazo class="gr-linea gr-linea--fina" d="M${x + L} ${y - h}c6 0 9 4 9 ${h}s-3 ${h} -9 ${h}c-4 0 -6 -3 -6 -6s2 -5 5 -5"/>`;
+    b += `<ellipse data-trazo class="gr-fina" cx="${x}" cy="${y}" rx="3.4" ry="${h}"/>`;
     b += `</g>`;
   });
-  const defs = celulas.map((c, i) => `<clipPath id="pr-lev${i}"><ellipse cx="${c.x}" cy="${c.y}" rx="${c.r}" ry="${f(c.r * 0.82)}" transform="rotate(${c.a} ${c.x} ${c.y})"/></clipPath>`).join('');
-  b += `<text data-aparece class="p-txt" x="18" y="40">yema</text><path data-aparece class="p-f" d="M54 36C80 40 110 50 140 78"/>`;
+  b += rotulo(240, 284, 'canela', 'middle');
   return lamina(b, label, defs);
 }
 
-/** 5 · Maceración: uchuva con su cáliz, fresa, cereza y canela en rama. */
-export function laminaMaceracion(label: string): string {
-  const rnd = mulberry32(55);
-  let b = '';
-  // Uchuva: cáliz de papel abierto (farolito) con el fruto dentro
-  const caliz: Pt[] = [[80, 40], [56, 66], [46, 104], [60, 132], [80, 142], [100, 132], [114, 104], [104, 66]];
-  b += `<path data-trazo class="p-c" d="${smooth(caliz, true)}"/>`;
-  b += `<path data-trazo class="p-f" d="M80 40C70 70 66 110 80 142M80 40C92 70 96 110 80 142M80 40C60 76 54 110 62 132M80 40C100 76 106 110 98 132"/>`;
-  b += `<circle data-aparece cx="80" cy="108" r="18" fill="var(--ambar-luz)" stroke="var(--tinta)" stroke-width="1.4"/>`;
-  b += `<path data-trazo class="p-l" d="M80 40C80 30 84 22 92 16"/>`;
-  b += `<text data-aparece class="p-txt" x="44" y="168">uchuva</text>`;
-  // Fresa
-  const fresa: Pt[] = [[208, 54], [232, 60], [244, 84], [236, 116], [214, 146], [196, 128], [184, 96], [188, 66]];
-  b += `<path data-trama class="p-rojo" d="${smooth(fresa, true)}"/>`;
-  b += `<path data-trazo class="p-c" d="${smooth(fresa, true)}"/>`;
-  let aquenios = '';
-  for (let i = 0; i < 26; i++) {
-    const x = 192 + rnd() * 46, y = 68 + rnd() * 66;
-    if (Math.abs(x - 214) > 30 - (y - 60) * 0.25) continue;
-    aquenios += `M${f(x)} ${f(y)}l1.4 2.4`;
-  }
-  b += `<path data-trama class="p-p" d="${aquenios}"/>`;
-  b += `<path data-trazo class="p-l" d="M190 60c6-14 14-12 18-4c4-10 14-12 20 0c8-6 16 0 14 8M212 52c0-10 2-18 8-26"/>`;
-  b += `<path data-trama class="p-hoja" d="M190 60c6-14 14-12 18-4c4-10 14-12 20 0c8-6 16 0 14 8c-16 2-38 4-52-4Z"/>`;
-  b += `<text data-aparece class="p-txt" x="194" y="168">fresa</text>`;
-  // Cerezas
-  b += `<path data-trazo class="p-l" d="M64 268C70 230 84 206 110 192M108 270C108 236 110 210 112 192"/>`;
-  b += `<path data-trazo class="p-l" d="M112 192c10-10 24-12 36-6c-12 8-24 10-36 6Z"/>`;
-  b += `<circle data-aparece cx="62" cy="270" r="16" fill="var(--lacre)" stroke="var(--tinta)" stroke-width="1.4"/><circle data-aparece cx="108" cy="272" r="17" fill="var(--lacre)" stroke="var(--tinta)" stroke-width="1.4"/>`;
-  b += `<path data-aparece d="M56 262c3-3 7-4 10-3M101 264c3-3 7-4 10-3" stroke="var(--latex)" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-  b += `<text data-aparece class="p-txt" x="134" y="276">cereza</text>`;
-  // Canela: dos rollos de corteza
-  let defsCan = '';
-  [[196, 206, -18], [204, 236, -12]].forEach(([x, y, a], i) => {
-    defsCan += `<clipPath id="pr-can${i}"><rect x="${x}" y="${y - 9}" width="84" height="18"/></clipPath>`;
-    b += `<g transform="rotate(${a} ${x} ${y})">`;
-    b += `<path data-trazo class="p-c" d="M${x} ${y - 9}H${x + 84}M${x} ${y + 9}H${x + 84}"/>`;
-    b += `<path data-trama d="M${x} ${y - 9}H${x + 84}V${y + 9}H${x}Z" fill="color-mix(in srgb,var(--ambar-profundo) 45%,transparent)"/>`;
-    b += `<path data-trama class="p-t" d="${hatchLines({ x, y: y - 9, w: 84, h: 18 }, 4, 2.6, rnd)}" clip-path="url(#pr-can${i})"/>`;
-    b += `<path data-trazo class="p-l" d="M${x + 84} ${y - 9}c6 0 9 4 9 9s-3 9-9 9c-4 0-6-3-6-6s2-5 5-5"/>`;
-    b += `<ellipse data-trazo class="p-l" cx="${x}" cy="${y}" rx="4" ry="9"/>`;
-    b += `</g>`;
-  });
-  b += `<text data-aparece class="p-txt" x="214" y="276">canela</text>`;
-  return lamina(b, label, defsCan);
-}
-
-/** 6 · Reposo y botella: silueta de la botella (proporciones estimadas de la foto). */
+/** 6 · Reposo y botella: la botella grabada (proporciones estimadas de las fotos). */
 export function laminaBotella(label: string): string {
   const rnd = mulberry32(750);
   const b0 = producto.botella;
-  const H = 270, base = 286;
+  const H = 262, base = 284;
   const D = H / (b0.alturaMm / b0.diametroMm);
-  const cx = 150, R = D / 2, rc = R * 0.34;
+  const cx = 130, R = D / 2, rc = R * 0.34;
   const hombro = base - H * 0.62, cuello = base - H * 0.86, boca = base - H;
-  const perfil: Pt[] = [
-    [cx - rc - 1.5, boca + 2], [cx - rc, cuello], [cx - rc - 1, hombro - 34], [cx - R * 0.8, hombro - 8], [cx - R, hombro + 14], [cx - R, base - 6], [cx - R + 6, base],
-  ];
-  const der: Pt[] = perfil.map(([x, y]) => [2 * cx - x, y] as Pt).reverse();
-  const contorno = [...perfil, ...der];
-  const defs = `<clipPath id="pr-bot"><path d="${smooth(contorno, true)}"/></clipPath>`;
+  const p: Perfil = {
+    cx, caliz: 7, nivel: hombro - 10,
+    pts: [[rc + 1.5, boca + 2], [rc, cuello], [rc + 1, hombro - 34], [R * 0.8, hombro - 8], [R, hombro + 14], [R, base - 30], [R, base - 6], [R - 6, base]],
+  };
+  const contorno = silueta(p, rnd, 0.3);
+  let defs = `<clipPath id="pr-bot"><path d="${contorno}"/></clipPath><clipPath id="pr-bot-liq"><rect x="0" y="${p.nivel}" width="300" height="300"/></clipPath>`;
+  defs += filtroAguada('pr-bot-a', 10, 2.8);
+  let s = '';
+  const sh = sombraSuelo('pr-bot', cx, base, R * 1.3, rnd, 16); defs += sh.defs; s += sh.body;
+  // líquido ámbar algo turbio: aguada + trama horizontal y velo punteado
+  s += `<g clip-path="url(#pr-bot)"><g clip-path="url(#pr-bot-liq)">`;
+  s += `<rect data-aparece x="${f(cx - R)}" y="${f(p.nivel)}" width="${f(D)}" height="${f(base - p.nivel)}" fill="var(--ambar)" opacity=".42" filter="url(#pr-bot-a)"/>`;
+  s += `<path data-trama class="gr-trama gr-trama--liquido" d="${hatchLines({ x: cx - R, y: p.nivel, w: D, h: base - p.nivel }, 0, 3, rnd, 0.5)}"/>`;
+  s += `<path data-trama class="gr-punteado" style="opacity:.35" d="${stipple(cx, (p.nivel + base) / 2, R * 0.9, 50, rnd, 0.4)}"/>`;
+  s += `</g>`;
+  // vidrio: trama de forma en el filo derecho, brillo reservado a la izquierda
+  s += `<path data-trama class="gr-trama" d="${tramaDeForma(p, 0.55, 0.97, 7, boca + 4, base - 4, rnd)}"/>`;
+  s += `<path data-trama class="gr-trama gr-trama--fina" d="${tramaDeForma(p, -0.97, -0.88, 2, hombro, base - 8, rnd, 1)}"/>`;
+  s += `</g>`;
+  s += `<path data-trazo class="gr-fina" d="${smooth(jitter([[cx - R * 0.62, hombro + 14], [cx - R * 0.66, (hombro + base) / 2], [cx - R * 0.6, base - 16]], rnd, 0.3))}"/>`;
+  s += `<path data-trazo class="gr-contorno" d="${contorno}"/>`;
+  s += elipse(cx, p.nivel, radioEn(p, p.nivel) - 2, rnd, 'gr-fina', 'gr-fina', 0.12);
+  // etiqueta: papel con filete y el wordmark sugerido
   const lbBase = base - (b0.etiquetaMm.baseDesdeFondo / b0.alturaMm) * H;
   const lbH = (b0.etiquetaMm.alto / b0.alturaMm) * H;
-  let s = '';
-  s += `<g clip-path="url(#pr-bot)" data-trama><rect class="p-miel" x="${cx - R}" y="${f(hombro - 10)}" width="${D}" height="${f(base - hombro + 10)}"/>`;
-  s += `<path class="p-t" d="${hatchLines({ x: cx + R * 0.35, y: boca, w: R, h: H }, 80, 3, rnd)}"/>`;
-  s += `<path d="M${f(cx - R * 0.6)} ${f(hombro + 10)}V${base - 14}" stroke="var(--latex)" stroke-width="4" stroke-linecap="round" opacity=".75"/></g>`;
-  s += `<path data-trazo class="p-c" d="${smooth(contorno, true)}"/>`;
-  // nivel del líquido
-  s += `<path data-trazo class="p-f" d="M${f(cx - R * 0.83)} ${f(hombro - 10)}Q${cx} ${f(hombro - 6)} ${f(cx + R * 0.83)} ${f(hombro - 10)}"/>`;
-  // etiqueta
-  s += `<rect data-trazo class="p-l" x="${f(cx - R + 1)}" y="${f(lbBase - lbH)}" width="${f(D - 2)}" height="${f(lbH)}" style="fill:var(--papel-salvia)"/>`;
-  s += `<text data-aparece class="p-txt" x="${cx}" y="${f(lbBase - lbH * 0.62)}" text-anchor="middle" font-size="13">Berkana</text>`;
-  s += `<path data-aparece class="p-f" d="M${f(cx - R * 0.6)} ${f(lbBase - lbH * 0.5)}h${f(R * 1.2)}M${f(cx - R * 0.6)} ${f(lbBase - lbH * 0.4)}h${f(R * 1.2)}"/>`;
-  // cápsula termoencogible negra con cuadrito dorado y tope dorado
-  s += `<path data-aparece class="p-negro" d="M${f(cx - rc - 2.5)} ${f(boca)}H${f(cx + rc + 2.5)}V${f(boca + H * 0.13)}H${f(cx - rc - 2.5)}Z"/>`;
-  s += `<rect data-aparece class="p-oro" x="${f(cx - 4)}" y="${f(boca + H * 0.06)}" width="8" height="8"/>`;
-  s += `<rect data-aparece class="p-oro" x="${f(cx - rc - 2.5)}" y="${f(boca - 3)}" width="${f(rc * 2 + 5)}" height="4" rx="1"/>`;
-  s += `<text data-aparece class="p-txt" x="${f(cx + R + 12)}" y="${f(base - 40)}">${producto.volumenMl} ml</text>`;
-  s += `<text data-aparece class="p-txt" x="${f(cx + R + 12)}" y="${f(base - 20)}">${producto.abv} % vol.</text>`;
+  s += `<path data-aparece d="M${f(cx - R + 1)} ${f(lbBase - lbH)}h${f(D - 2)}v${f(lbH)}h${f(-(D - 2))}Z" fill="var(--papel-salvia)" opacity=".95"/>`;
+  s += `<path data-trazo class="gr-linea gr-linea--fina" d="M${f(cx - R + 1)} ${f(lbBase - lbH)}h${f(D - 2)}v${f(lbH)}h${f(-(D - 2))}Z"/>`;
+  s += `<path data-trazo class="gr-fina" d="M${f(cx - R + 4)} ${f(lbBase - lbH + 3)}h${f(D - 8)}v${f(lbH - 6)}h${f(-(D - 8))}Z"/>`;
+  s += `<text data-aparece x="${cx}" y="${f(lbBase - lbH * 0.62)}" text-anchor="middle" style="font-family:'Pinyon Script',serif;font-size:15px;fill:var(--tinta)">Berkana</text>`;
+  s += `<path data-trazo class="gr-fina" d="M${f(cx - R * 0.6)} ${f(lbBase - lbH * 0.46)}h${f(R * 1.2)}M${f(cx - R * 0.5)} ${f(lbBase - lbH * 0.38)}h${f(R)}"/>`;
+  // cápsula termoencogible negra: trama cruzada densa (no relleno plano), cuadrito y tope dorados
+  const capH = H * 0.13;
+  defs += `<clipPath id="pr-cap"><path d="M${f(cx - rc - 2.5)} ${f(boca)}H${f(cx + rc + 2.5)}V${f(boca + capH)}H${f(cx - rc - 2.5)}Z"/></clipPath>`;
+  s += `<g data-trama clip-path="url(#pr-cap)" class="gr-trama" style="opacity:.95"><path d="${hatchLines({ x: cx - rc - 3, y: boca, w: rc * 2 + 6, h: capH }, 70, 1.1, rnd)}"/><path d="${hatchLines({ x: cx - rc - 3, y: boca, w: rc * 2 + 6, h: capH }, -20, 1.3, rnd)}"/></g>`;
+  s += `<path data-trazo class="gr-linea" d="M${f(cx - rc - 2.5)} ${f(boca)}H${f(cx + rc + 2.5)}V${f(boca + capH)}H${f(cx - rc - 2.5)}Z"/>`;
+  s += `<path data-aparece d="M${f(cx - 4)} ${f(boca + capH * 0.42)}h8v8h-8Z" fill="var(--oro-viejo)" opacity=".9"/>`;
+  s += `<path data-trazo class="gr-fina" d="M${f(cx - 4)} ${f(boca + capH * 0.42)}h8v8h-8Z"/>`;
+  s += `<path data-aparece d="M${f(cx - rc - 2.5)} ${f(boca - 3)}h${f(rc * 2 + 5)}v4h${f(-(rc * 2 + 5))}Z" fill="var(--oro-viejo)" opacity=".9"/>`;
+  s += llamada([cx + rc + 3, boca + capH * 0.5], [cx + 64, boca + 6], ['cápsula'], 'start', 18);
+  s += llamada([cx + R - 4, lbBase - lbH * 0.5], [cx + 70, lbBase - lbH * 0.62], ['etiqueta', 'con el lote'], 'start', 18);
+  s += llamada([cx + R - 6, base - 34], [cx + 70, base - 50], [`${producto.volumenMl} ml`, `${String(producto.abv).replace('.', ',')} % vol.`], 'start', 18);
   return lamina(s, label, defs);
 }

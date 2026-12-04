@@ -130,3 +130,35 @@ export function bordes(eje: Pt[], ancho: (t: number) => number): { a: Pt[]; b: P
   const a = off(1), b = off(-1);
   return { a, b, forma: smooth(a) + smooth(b.slice().reverse()).replace(/^M/, 'L') + 'Z' };
 }
+
+/**
+ * Abeja de perfil en coordenadas locales (cabeza hacia −x, abdomen hacia +x, ~110 × 70):
+ * tórax velloso punteado, abdomen anillado con trama y aguada, alas con venas, patas con cerdas.
+ * `filtro` es el id de un filtroAguada definido en la lámina.
+ */
+export function abeja(id: string, rnd: Rnd, filtro: string): string {
+  let ab = '';
+  const abd = 'M8 0c2-12 34-16 42-2c6 10-6 22-22 22c-14 0-22-8-20-20Z';
+  ab += `<clipPath id="${id}-abd"><path d="${abd}"/></clipPath>`;
+  ab += aguada(abd, filtro, 'var(--ambar)', 0.28);
+  ab += `<g data-trama clip-path="url(#${id}-abd)"><path class="gr-trama" d="${hatchLines({ x: 6, y: -16, w: 50, h: 40 }, 70, 1.5, rnd)}"/><path class="gr-trama gr-trama--fina" d="${hatchLines({ x: 26, y: 2, w: 30, h: 22 }, -30, 1.7, rnd)}"/></g>`;
+  ab += `<path data-trazo class="gr-linea" d="${abd}"/>`;
+  ab += `<path data-trazo class="gr-fina" d="M18 -9q-4 12 2 26M28 -11q-4 14 2 31M38 -10q-3 13 2 28M46 -6q-2 9 1 18"/>`;
+  // tórax: punteado denso (vello)
+  ab += `<ellipse data-trazo class="gr-linea" cx="-6" cy="2" rx="14" ry="12"/><path data-trama class="gr-punteado" d="${stipple(-6, 2, 12, 110, rnd, 0.45)}"/>`;
+  // cabeza con ojo compuesto
+  ab += `<ellipse data-trazo class="gr-linea" cx="-26" cy="4" rx="8" ry="9.5"/><ellipse data-trazo class="gr-fina" cx="-27" cy="1" rx="3.6" ry="5.6"/><path data-trama class="gr-trama" d="${hatchLines({ x: -31, y: -5, w: 8, h: 12 }, 30, 1.2, rnd)}" clip-path="url(#${id}-ojo)"/>`;
+  ab += `<clipPath id="${id}-ojo"><ellipse cx="-27" cy="1" rx="3.6" ry="5.6"/></clipPath>`;
+  // antenas acodadas
+  ab += `<path data-trazo class="gr-fina" d="M-30 -4l-6 -8l-12 -2M-27 -5l-2 -11l-12 -6"/>`;
+  // alas: anterior y posterior, translúcidas con venas
+  ab += `<path data-trazo class="gr-linea gr-linea--fina" d="M-4 -8c10 -16 46 -26 58 -18c6 6 -20 18 -58 18Z"/>`;
+  ab += `<path data-trazo class="gr-fina" d="M0 -9c16 -8 34 -14 46 -14M6 -10l18 -10M18 -12l10 -8M-2 -8c12 -4 26 -4 40 -2"/>`;
+  ab += `<path data-trazo class="gr-fina" d="M2 -6c12 -6 34 -8 40 -2c2 4 -20 8 -40 2Z"/>`;
+  // patas articuladas con cerdas
+  ab += `<path data-trazo class="gr-fina" d="M-14 10l-6 12l-8 6M-6 13l-2 14l-6 9M2 12l8 12l2 12"/>`;
+  let cerdas = '';
+  for (const [x, y] of [[-20, 22], [-8, 27], [10, 24], [12, 34]] as const) cerdas += `M${x} ${y}l2 1.5M${x + 1} ${y + 3}l2 1.5`;
+  ab += `<path data-trama class="gr-trama" d="${cerdas}"/>`;
+  return ab;
+}

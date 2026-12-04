@@ -88,8 +88,11 @@
   aspect-ratio: 1;
   margin: 0 auto;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fffaf0 0%, var(--crema) 60%, #e3d6b8 100%);
-  box-shadow: 0 0 0 7px var(--oro-viejo), 0 0 0 9px var(--tinta), 0 24px 40px -18px rgb(40 26 10 / 0.5);
+  /* campo de lupa grabado: doble anillo de tinta sobre el mismo papel, sin brillos */
+  background: none;
+  border: 1.6px solid var(--tinta);
+  outline: 0.8px solid var(--tinta);
+  outline-offset: 5px;
 }
 
 /* Burbujas de fermentación (ascenso) */
@@ -100,8 +103,9 @@
   bottom: -10%;
   width: var(--bs); height: var(--bs);
   border-radius: 50%;
-  border: 1.2px solid color-mix(in srgb, var(--tinta) 70%, transparent);
-  background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.9) 0 18%, color-mix(in srgb, var(--ambar-luz) 25%, transparent) 60%);
+  /* burbuja de pluma: anillo fino de tinta y un brillo en arco, sin degradados brillantes */
+  border: 0.8px solid color-mix(in srgb, var(--tinta) 75%, transparent);
+  background: none;
   animation: burbuja var(--bd) linear var(--bt) infinite;
 }
 @keyframes burbuja {
@@ -112,6 +116,14 @@
   100% { translate: calc(var(--bw) * -0.5) -110cqh; opacity: 0; }
 }
 .burbujas { container-type: size; }
+.burbuja::after { /* reflejo: arco corto de tinta en la parte alta */
+  content: '';
+  position: absolute;
+  inset: 18% 18% 45% 22%;
+  border-radius: 50%;
+  border-top: 0.8px solid color-mix(in srgb, var(--tinta) 55%, transparent);
+  rotate: -25deg;
+}
 
 .proceso__final { flex: none; display: grid; align-content: center; padding: 0 clamp(3rem, 10vw, 10rem) 0 2rem; }
 
