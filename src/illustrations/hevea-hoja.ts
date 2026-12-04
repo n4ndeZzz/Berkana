@@ -49,8 +49,8 @@ export function heveaLeafSVG({ idPrefix = 'hh', callout = true, label = 'Hoja tr
     let g = `<g transform="translate(${J[0]} ${J[1]}) rotate(${lf.a})">`;
     g += `<path data-trazo class="g-linea" d="M-1.6 0C-1.4 -6 -1.2 -12 -1.1 -${P}M1.6 0C1.4 -6 1.2 -12 1.1 -${P}"/>`;
     g += `<g transform="translate(0 -${P})">`;
-    // aguada
-    g += `<path data-trama d="${shape.outline}" fill="var(--hoja-nueva)" opacity=".2" filter="url(#${idPrefix}-aguada)"/>`;
+    // aguada: data-aparece respeta su opacidad propia (antes se fundía hasta 1 y quedaba opaca)
+    g += `<path data-aparece d="${shape.outline}" fill="var(--hoja-nueva)" opacity=".3" filter="url(#${idPrefix}-aguada)"/>`;
     // trama: sombra en la mitad derecha (clips anidados: folíolo ∩ mitad) + trama cruzada hacia el margen
     defs += `<clipPath id="${clip}-mitad"><rect x="0" y="${-lf.L - 10}" width="${lf.W}" height="${lf.L + 20}"/></clipPath>`;
     g += `<g clip-path="url(#${clip})" data-trama><g clip-path="url(#${clip}-mitad)">`;

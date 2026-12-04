@@ -32,7 +32,7 @@ const detalles: Record<string, () => string> = {
   nectarios: () => heveaLeafSVG({ idPrefix: 'lupa-nect', callout: false, label: '' })
     .replace('viewBox="0 0 600 900"', 'viewBox="226 378 148 148"')
     .replace('role="img" aria-label=""', 'aria-hidden="true"').replace('class="lamina-svg"', 'class="lamina-svg lupa-zoom"')
-    .replace(/<path data-trama d="([^"]+)" fill="var\(--hoja-nueva\)" opacity=".2"/g, '<path d="$1" fill="var(--hoja-nueva)" opacity=".28"')
+    .replace(/<path data-aparece d="([^"]+)" fill="var\(--hoja-nueva\)" opacity=".3"/g, '<path d="$1" fill="var(--hoja-nueva)" opacity=".28"')
     .replace('<defs>', '<style>.lupa-zoom .g-contorno{stroke-width:.7}.lupa-zoom .g-linea{stroke-width:.5}.lupa-zoom .g-nervio{stroke-width:.6}.lupa-zoom .g-vena{stroke-width:.35}.lupa-zoom .g-trama{stroke-width:.25}.lupa-zoom .g-punteado{stroke-width:.4}</style><defs>'),
 
   flores: () => {

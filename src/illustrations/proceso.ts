@@ -22,7 +22,7 @@ export function laminaNectar(label: string): string {
   return heveaLeafSVG({ idPrefix: 'pr-nect', callout: false, label })
     .replace('viewBox="0 0 600 900"', 'viewBox="196 322 208 208"')
     .replace('class="lamina-svg"', 'class="lamina-svg proceso-svg pr-zoom"')
-    .replace(/<path data-trama d="([^"]+)" fill="var\(--hoja-nueva\)" opacity=".2"/g, '<path data-aparece d="$1" fill="var(--hoja-nueva)" opacity=".28"')
+    .replace(/<path data-aparece d="([^"]+)" fill="var\(--hoja-nueva\)" opacity=".3"/g, '<path data-aparece d="$1" fill="var(--hoja-nueva)" opacity=".28"')
     .replace('<defs>', `${finos}<defs>`);
 }
 
