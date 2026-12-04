@@ -26,6 +26,7 @@ import './styles/chapters/proceso.css';
 import './styles/chapters/maceracion.css';
 import './styles/chapters/historia.css';
 import './styles/chapters/cocteles.css';
+import './styles/chapters/contacto.css';
 
 import { applyEnvironmentClasses } from './core/reduced-motion';
 import { initScroll, ScrollTrigger, stopScroll, startScroll } from './core/scroll';
@@ -42,6 +43,7 @@ import { renderProceso, initProceso } from './chapters/05-proceso';
 import { renderMaceracion, initMaceracion } from './chapters/07-maceracion';
 import { renderHistoria, initHistoria } from './chapters/08-historia';
 import { renderCocteles, initCocteles } from './chapters/09-cocteles';
+import { renderContacto, initContacto } from './chapters/10-contacto';
 import { renderPie } from './chapters/11-pie';
 
 const base = import.meta.env.BASE_URL;
@@ -50,7 +52,7 @@ applyEnvironmentClasses();
 
 const main = document.getElementById('contenido')!;
 // Capítulos en el orden del índice: los construidos y, para el resto, su marcador
-const capitulos: Record<string, () => string> = { portada: renderPortada, manifiesto: renderManifiesto, neotropico: renderNeotropico, caucho: renderCaucho, proceso: renderProceso, maceracion: renderMaceracion, historia: renderHistoria, cocteles: renderCocteles };
+const capitulos: Record<string, () => string> = { portada: renderPortada, manifiesto: renderManifiesto, neotropico: renderNeotropico, caucho: renderCaucho, proceso: renderProceso, maceracion: renderMaceracion, historia: renderHistoria, cocteles: renderCocteles, contacto: renderContacto };
 main.innerHTML = es.capitulos.map((c) => capitulos[c.id]?.() ?? renderPendiente(c)).join('');
 document.getElementById('pie')!.innerHTML = renderPie();
 applyStains();
@@ -71,5 +73,6 @@ initPreloader([
   initMaceracion();
   initHistoria();
   initCocteles();
+  initContacto();
   ScrollTrigger.refresh();
 });

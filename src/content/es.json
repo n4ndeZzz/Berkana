@@ -489,5 +489,43 @@
     ],
     "pie": "Cada copa nace de Berkana, hidromiel semiseca {abv} %, elaborada con miel de <em>Hevea brasiliensis</em>.",
     "seguir": "Dónde conseguirla"
+  },
+  "contacto": {
+    "rotulo": "Capítulo X · Dónde conseguirla",
+    "titulo": "Del Neotrópico <em>a tu mesa</em>",
+    "entrada": "Berkana se elabora en Barbosa, Antioquia, en el extremo norte del valle de Aburrá. Su distribuidor principal es 1030 Café, en Bello; también puedes pedirla escribiéndonos directamente.",
+    "distribuidor": {
+      "etiqueta": "Distribuidor principal",
+      "nombre": "1030 Café",
+      "lema": "Café de origen &amp; encuentro.",
+      "direccion": "Centro Comercial Plaza Beillín · Av. 40 Diagonal 55A #41, Hermosa Provincia",
+      "ciudad": "Bello, Antioquia",
+      "instagram": "https://www.instagram.com/cafe1030_/",
+      "usuario": "@cafe1030_",
+      "enlaces": "https://tr.ee/dxiHqpcBeP",
+      "mapa": "https://maps.app.goo.gl/xRXarwm9D4mjAW4v6",
+      "verInstagram": "Instagram",
+      "verEnlaces": "Carta y enlaces",
+      "verMapa": "Cómo llegar"
+    },
+    "directo": {
+      "etiqueta": "Pedidos directos",
+      "texto": "Los números de la etiqueta. Escríbenos por WhatsApp o llámanos.",
+      "whatsapp": "WhatsApp",
+      "llamar": "Llamar"
+    },
+    "formulario": {
+      "titulo": "Escríbenos una nota",
+      "texto": "Se abre WhatsApp con tu mensaje listo para enviar; no guardamos nada.",
+      "nombre": "Tu nombre",
+      "ciudad": "Ciudad",
+      "mensaje": "Mensaje",
+      "mensajeEjemplo": "Quisiera saber cómo conseguir una botella…",
+      "enviar": "Abrir WhatsApp",
+      "saludo": "Hola, Berkana. Soy {nombre}{ciudad}.",
+      "deCiudad": ", de {ciudad}"
+    },
+    "esquema": "Esquema del valle de Aburrá, sin escala: el río Medellín corre hacia el norte, de Bello a Barbosa.",
+    "pieEsquema": "Esquema sin escala"
   }
 }

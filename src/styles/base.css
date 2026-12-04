@@ -67,4 +67,14 @@ html.cargando main, html.cargando .cabecera { visibility: hidden; }
   text-align: center;
 }
 .pie-pagina .pie { color: color-mix(in srgb, var(--marfil) 80%, transparent); margin: 0 auto 0.4rem; }
-.pie-pagina__legal { margin: 0 auto; max-width: 60ch; color: var(--marfil); }
+.pie-pagina__colofon { display: grid; justify-items: center; gap: 0.5rem; }
+.pie-pagina__colofon p { margin: 0; }
+.pie-pagina__colofon .rotulo { color: color-mix(in srgb, var(--oro-viejo) 80%, var(--marfil)); }
+.pie-pagina__marca { font-family: 'Pinyon Script', var(--f-titular); font-size: 2.6rem; line-height: 1; }
+.pie-pagina__datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 2.4rem; list-style: none; margin: 0.4rem 0 0; padding: 1.2rem 0 0; border-top: 1px solid color-mix(in srgb, var(--marfil) 18%, transparent); font-family: var(--f-pie); font-size: 1.05rem; }
+.pie-pagina__datos .rotulo { margin-right: 0.5rem; color: color-mix(in srgb, var(--marfil) 65%, transparent); }
+.pie-pagina__datos a { display: inline-block; padding: 0.6rem 0; color: var(--marfil); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: color-mix(in srgb, var(--marfil) 40%, transparent); }
+.pie-pagina__datos a:hover { color: var(--ambar-luz); }
+.pie-pagina__datos a:focus-visible { outline: 2px solid var(--ambar-luz); outline-offset: 3px; }
+.pie-pagina__creditos { max-width: 62ch; font-size: 0.9rem; }
+.pie-pagina__legal { margin: 0 auto; max-width: 60ch; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--marfil) 18%, transparent); color: var(--marfil); }

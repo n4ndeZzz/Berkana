@@ -15,6 +15,7 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 - **Viñetas de la historia** (vasija de Jiahu con arroz, árbol de *médʰu*, ánfora, la olla Óðrerir con las tinajas Són y Boðn, vaso de Pacbitun con *Lonchocarpus*, abeja sin aguijón): dibujadas por código con el kit de grabado (`src/illustrations/historia.ts`, `grabado.ts`). Los nombres Óðrerir, Són y Boðn vienen del *Skáldskaparmál* de Snorri: la olla y las dos tinajas donde los enanos guardaron la sangre de Kvasir.
 - **Láminas de cristalería de la carta** (copa de vino blanco, copa balón, vaso rocks y taza de cerámica): dibujadas por código a partir de las fotos de la marca (`src/illustrations/cristaleria.ts`).
 - **Mapa del Neotrópico** (`scripts/build-map.mjs`): datos de [Natural Earth](https://www.naturalearthdata.com/) 1:110m, de dominio público, vía el paquete [world-atlas](https://github.com/topojson/world-atlas) (licencia ISC). Proyectado con d3-geo y grabado por código.
+- Esquema grabado del valle de Aburrá (Fig. 20, capítulo X): dibujado para este sitio; esquema sin escala, sin datos cartográficos de terceros.
 
 ## Tipografías (autoalojadas, licencia SIL Open Font License 1.1)
 - **Cormorant Garamond**: Christian Thalmann (Catharsis Fonts). Paquete `@fontsource/cormorant-garamond`.
@@ -58,3 +59,6 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 - *Balché* en Pacbitun: [«Dedication, Termination and Balché: Ritual Drinks in an Ulúa Marble Vase from the Ancient Maya City of Pacbitun, Belize», *Archaeology of Food and Foodways*](https://journal.equinoxpub.com/AFF/article/view/20708); fecha 800–850 d. C.: [tDAR, «Balché Consumption among the Ancient Maya»](https://core.tdar.org/document/498737/balche-consumption-among-the-ancient-maya-bees-honey-and-ritual-practice).
 - Xtabentún: [Wikipedia, «Xtabentún (liqueur)»](https://en.wikipedia.org/wiki/Xtabent%C3%BAn_(liqueur)).
 - Abejas sin aguijón y *xunán kab*: [Wikipedia, «Stingless bee»](https://en.wikipedia.org/wiki/Stingless_bee); [Wikipedia, «Melipona beecheii»](https://en.wikipedia.org/wiki/Melipona_beecheii).
+
+### Capítulo X — Dónde conseguirla
+- Datos de 1030 Café: su página pública de enlaces (https://tr.ee/dxiHqpcBeP) y su perfil https://www.instagram.com/cafe1030_/ (consultados el 4 dic. 2026).
