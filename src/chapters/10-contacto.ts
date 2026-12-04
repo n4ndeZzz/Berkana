@@ -11,6 +11,9 @@ import { tape } from '../components/tape';
 import { icon } from '../components/icons';
 import { laminaRuta } from '../illustrations/ruta';
 
+const principal = producto.contacto.find((t) => 'principal' in t && t.principal) ?? producto.contacto[0];
+// el número principal va primero en la lista de pedidos directos
+const telefonos = [principal, ...producto.contacto.filter((t) => t !== principal)];
 const wa = (e164: string, texto = ''): string => `https://wa.me/${e164.replace(/\D/g, '')}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
 
 export function renderContacto(): string {
@@ -47,9 +50,9 @@ export function renderContacto(): string {
           <p class="rotulo contacto__etiqueta">${c.directo.etiqueta}</p>
           <p class="contacto__nota">${c.directo.texto}</p>
           <ul class="contacto__telefonos">
-            ${producto.contacto.map((t) => `
+            ${telefonos.map((t) => `
             <li>
-              <span class="contacto__numero">${t.etiqueta}</span>
+              <span class="contacto__numero">${t.etiqueta}${t === principal ? ` <span class="rotulo contacto__principal">${c.directo.principal}</span>` : ''}</span>
               <a class="contacto__accion" href="${wa(t.e164)}" ${ext} aria-label="${c.directo.whatsapp}: ${t.etiqueta}">${c.directo.whatsapp}</a>
               <a class="contacto__accion" href="tel:${t.e164}" aria-label="${c.directo.llamar}: ${t.etiqueta}">${icon('telefono')}${c.directo.llamar}</a>
             </li>`).join('')}
@@ -85,7 +88,7 @@ export function initContacto(): void {
     if (!nombre || !mensaje) { primero?.focus(); primero?.setAttribute('aria-invalid', 'true'); return; }
     form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
     const saludo = f.saludo.replace('{nombre}', nombre).replace('{ciudad}', ciudad ? f.deCiudad.replace('{ciudad}', ciudad) : '');
-    window.open(wa(producto.contacto[0].e164, `${saludo}\n\n${mensaje}`), '_blank', 'noopener');
+    window.open(wa(principal.e164, `${saludo}\n\n${mensaje}`), '_blank', 'noopener');
   });
 
   const svg = root.querySelector<SVGSVGElement>('.ruta-svg')!;

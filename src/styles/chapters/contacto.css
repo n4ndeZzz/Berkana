@@ -69,6 +69,7 @@
   padding: 0.35rem 0;
   border-bottom: 1px dotted rgb(14 13 11 / 0.35);
 }
+.contacto__principal { margin-left: 0.6rem; vertical-align: middle; font-size: var(--t-micro); color: var(--ambar-profundo); border: 1px solid currentColor; padding: 0.15rem 0.45rem 0.1rem; }
 .contacto__numero { font-family: var(--f-titular); font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem); font-variant-numeric: oldstyle-nums; margin-right: auto; }
 
 /* Nota a WhatsApp: renglones de cuaderno, sin cajas */

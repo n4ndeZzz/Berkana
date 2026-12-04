@@ -510,9 +510,10 @@
     },
     "directo": {
       "etiqueta": "Pedidos directos",
-      "texto": "Los números de la etiqueta. Escríbenos por WhatsApp o llámanos.",
+      "texto": "Los números de la etiqueta. Escríbenos por WhatsApp o llámanos; precios, pedidos y envíos los conversamos por chat.",
       "whatsapp": "WhatsApp",
-      "llamar": "Llamar"
+      "llamar": "Llamar",
+      "principal": "Principal"
     },
     "formulario": {
       "titulo": "Escríbenos una nota",
