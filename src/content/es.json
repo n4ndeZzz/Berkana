@@ -322,7 +322,7 @@
         "familia": "Rosaceae",
         "origen": "Europa y Asia occidental",
         "fig": "Fig. 14",
-        "texto": "El cerezo dulce es nativo de Europa, Asia occidental y el norte de África.",
+        "texto": "Entra a la maceración como cereza dulce en almíbar. El cerezo dulce es nativo de Europa, Asia occidental y el norte de África.",
         "mapa": [
           "europa",
           "asiaOcc"
@@ -336,7 +336,7 @@
         "familia": "Lauraceae",
         "origen": "Sri Lanka",
         "fig": "Fig. 15",
-        "texto": "La corteza interna del canelo, que al secarse se enrolla sobre sí misma. El árbol es nativo de Sri Lanka; sus hojas tienen tres nervios marcados que nacen de la base.",
+        "texto": "Canela de Ceilán: la corteza interna del canelo, que al secarse se enrolla sobre sí misma. El árbol es nativo de Sri Lanka; sus hojas tienen tres nervios marcados que nacen de la base.",
         "mapa": [
           "srilanka"
         ],
@@ -345,5 +345,76 @@
     ],
     "verMapa": "Procedencia",
     "nota": "Notas de campo — cuatro procedencias, una sola copa."
+  },
+  "historia": {
+    "rotulo": "Capítulo VIII · Historia de la hidromiel",
+    "titulo": "Nueve mil años <em>de miel fermentada</em>",
+    "entrada": "Antes que el vino de uva, ya había bebidas de miel. Una cuerda de etiquetas, de la China neolítica a la selva maya.",
+    "marquesina": [
+      "MEDHU",
+      "·",
+      "HYDROMELI",
+      "·",
+      "BALCHÉ",
+      "·",
+      "MEAD",
+      "·",
+      "MET",
+      "·",
+      "MEDOVUKHA",
+      "·"
+    ],
+    "hitos": [
+      {
+        "id": "jiahu",
+        "fecha": "≈ 7000 a. C.",
+        "lugar": "Jiahu, China",
+        "titulo": "La bebida más antigua conocida",
+        "texto": "En vasijas de una aldea neolítica, el análisis químico encontró restos de una bebida fermentada de arroz, miel y fruta (espino o uva).",
+        "fuente": "McGovern y col., <em>PNAS</em> (2004)"
+      },
+      {
+        "id": "medhu",
+        "fecha": "Prehistoria",
+        "lugar": "Europa",
+        "titulo": "Una palabra muy vieja",
+        "texto": "La raíz indoeuropea <em>médʰu</em>, «miel, bebida de miel», sigue viva en el inglés <em>mead</em>, el alemán <em>Met</em>, el ruso <em>medovukha</em> y el griego <em>méthu</em>.",
+        "fuente": "Etymonline; Wiktionary (raíz <em>*médʰu-</em>)"
+      },
+      {
+        "id": "hydromeli",
+        "fecha": "Siglo I d. C.",
+        "lugar": "Grecia y Roma",
+        "titulo": "<em>Hydromeli</em>: agua y miel",
+        "texto": "Plinio el Viejo dedica un capítulo de su <em>Historia natural</em> a la <em>hydromeli</em>, la bebida hecha solo con agua y miel, y cuenta que en ningún lugar se la apreciaba tanto como en Frigia.",
+        "fuente": "Plinio, <em>Historia natural</em>, libro XIV"
+      },
+      {
+        "id": "kvasir",
+        "fecha": "Siglo XIII (Edda)",
+        "lugar": "Islandia",
+        "titulo": "El hidromiel de la poesía",
+        "texto": "En la <em>Edda</em> de Snorri, los enanos Fjalar y Galar mezclan con miel la sangre del sabio Kvasir; quien la bebe se vuelve poeta. Odín la roba de la montaña de Suttungr, donde la guardaba Gunnlöð.",
+        "fuente": "Snorri Sturluson, <em>Skáldskaparmál</em>"
+      },
+      {
+        "id": "balche",
+        "fecha": "800–850 d. C.",
+        "lugar": "Pacbitun, Belice",
+        "titulo": "<em>Balché</em>, la bebida ritual maya",
+        "texto": "Corteza del árbol de balché (<em>Lonchocarpus violaceus</em>) fermentada en agua con miel. En un vaso de mármol de Pacbitun se hallaron sus residuos, una de las primeras evidencias químicas del <em>balché</em>. Hoy Yucatán conserva otra bebida de miel, el <em>xtabentún</em>, un licor de anís y miel.",
+        "fuente": "Residuos absorbidos, vaso Ulúa de Pacbitun (2022)"
+      },
+      {
+        "id": "meliponas",
+        "fecha": "Antes de 1492",
+        "lugar": "Neotrópico",
+        "titulo": "La miel de las abejas sin aguijón",
+        "texto": "La abeja melífera (<em>Apis mellifera</em>) llegó con los europeos. Antes, la miel americana venía de abejas sin aguijón, como la <em>xunán kab</em> maya (<em>Melipona beecheii</em>). El Neotrópico reúne la mayor diversidad de estas abejas del mundo.",
+        "fuente": "Wikipedia, «Stingless bee»; «Melipona beecheii»"
+      }
+    ],
+    "cierre": "Berkana continúa esa historia en Antioquia.",
+    "seguir": "A la carta"
   }
 }

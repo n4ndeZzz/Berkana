@@ -32,5 +32,8 @@ Todo lo que aquí aparece con `TODO(confirmar)` **no se ha inventado**: el sitio
 - ✅ **Origen de la miel:** de **árboles de caucho silvestres** de Tarazá (confirmado por el dueño, 3 dic. 2026).
 - ✅ **Fresa de jardín:** el brief decía «inicios del s. XVIII», pero el cruce *F. chiloensis* × *F. virginiana* ocurrió en Bretaña **hacia 1750**; lo de inicios de siglo es la llegada de la fresa chilena a Francia (1714). El sitio dice ambas cosas, cada una en su fecha.
 - ✅ Uchuva (*Physalis peruviana*): nativa de los Andes de Suramérica. Cereza (*Prunus avium*): Europa, Asia occidental y norte de África. Canela (*Cinnamomum verum*): Sri Lanka.
-- `TODO(confirmar)` **¿Qué cereza y qué canela usa la maceración?** El sitio asume cereza dulce (*Prunus avium*) y canela de Ceilán (*Cinnamomum verum*). Si es guinda (*P. cerasus*) o canela cassia (*C. cassia*, de China), hay que cambiar el nombre científico y el mapa.
-- *Balché* / Pacbitun (800–850 d. C.) / *Lonchocarpus violaceus*.
+- ✅ **Cereza y canela de la maceración:** cereza dulce (*Prunus avium*) **en almíbar** y **canela de Ceilán** (*Cinnamomum verum*), confirmado por el dueño (3 dic. 2026).
+- ✅ ***Balché* en Pacbitun:** residuos en un vaso de mármol estilo Ulúa (estudio de residuos absorbidos, 2022). La fecha **800–850 d. C.** (Clásico Terminal) viene de un resumen de ponencia de la SAA; el patio donde apareció se usó entre 600 y 900 d. C. *Lonchocarpus violaceus* es la especie que da el estudio; otras fuentes dicen *L. longistylus*.
+- ✅ **Xtabentún:** el sitio dice solo «un licor de anís y miel». Las fuentes no coinciden en si se hace con miel de *Melipona*, así que no se afirma.
+- ✅ **Jiahu:** bebida de arroz, miel y fruta (espino o uva), hacia 7000–6600 a. C. (McGovern y col., *PNAS*, 2004).
+- ✅ **Plinio:** la *hydromeli* aparece en *Historia natural*, libro XIV, cap. 20. El hito «Edad del Bronce» del brief se rotuló «Prehistoria», porque la raíz *médʰu* es protoindoeuropea y no pude fechar con fuente la llegada de la bebida a Europa.

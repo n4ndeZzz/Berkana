@@ -12,6 +12,7 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 - **Lámina «Hoja trifoliolada de *Hevea brasiliensis*»**: dibujada por código para este sitio (`src/illustrations/hevea-hoja.ts`). Sin material de terceros.
 - **Lámina «*Hevea brasiliensis*, de la copa a la raíz»** y los **dibujos de la lupa** (flores, fruto, corteza): dibujados por código para este sitio (`src/illustrations/hevea-arbol.ts`, `hevea-detalles.ts`). La lupa de «Origen y viaje» reutiliza el mapa de Natural Earth.
 - **Láminas de uchuva, fresa, cereza y canela** (`src/illustrations/especimenes.ts`) y **minimapas de procedencia**: dibujados por código; el mapa del mundo usa Natural Earth 1:110m (`scripts/build-world.mjs`).
+- **Viñetas de la historia** (vasija de Jiahu, árbol de *médʰu*, ánfora, cuerno, vaso maya con *Lonchocarpus*, abeja sin aguijón): dibujadas por código (`src/illustrations/historia.ts`).
 - **Mapa del Neotrópico** (`scripts/build-map.mjs`): datos de [Natural Earth](https://www.naturalearthdata.com/) 1:110m, de dominio público, vía el paquete [world-atlas](https://github.com/topojson/world-atlas) (licencia ISC). Proyectado con d3-geo y grabado por código.
 
 ## Tipografías (autoalojadas, licencia SIL Open Font License 1.1)
@@ -46,3 +47,12 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 - Uchuva, nativa de los Andes (Perú, Ecuador, Colombia): [Wikipedia, «Physalis peruviana»](https://en.wikipedia.org/wiki/Physalis_peruviana); [FAO EcoCrop](https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=1686).
 - Cerezo dulce, nativo de Europa, Asia occidental y norte de África: [Kew, Plants of the World Online, *Prunus avium*](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30093848-2); [EUFORGEN](https://euforgen.org/species/prunus-avium).
 - Canelo, nativo de Sri Lanka: [Wikipedia, «Cinnamomum verum»](https://en.wikipedia.org/wiki/Cinnamomum_verum).
+
+### Capítulo VIII — Historia de la hidromiel
+- Jiahu: [McGovern y col., «Fermented beverages of pre- and proto-historic China», *PNAS* 101 (2004)](https://pmc.ncbi.nlm.nih.gov/articles/PMC539767/).
+- Raíz *médʰu*: [Etymonline, «mead»](https://www.etymonline.com/word/Mead); [Wiktionary, *médʰu*](https://en.wiktionary.org/wiki/Reconstruction:Proto-Indo-European/m%C3%A9d%CA%B0u).
+- Plinio, *hydromeli*: [*Historia natural*, libro XIV (Perseus)](https://www.perseus.tufts.edu/hopper/text?doc=Plin.+Nat.+14).
+- Hidromiel de la poesía: [Wikipedia, «Mead of poetry»](https://en.wikipedia.org/wiki/Mead_of_poetry) (de Snorri Sturluson, *Skáldskaparmál*).
+- *Balché* en Pacbitun: [«Dedication, Termination and Balché: Ritual Drinks in an Ulúa Marble Vase from the Ancient Maya City of Pacbitun, Belize», *Archaeology of Food and Foodways*](https://journal.equinoxpub.com/AFF/article/view/20708); fecha 800–850 d. C.: [tDAR, «Balché Consumption among the Ancient Maya»](https://core.tdar.org/document/498737/balche-consumption-among-the-ancient-maya-bees-honey-and-ritual-practice).
+- Xtabentún: [Wikipedia, «Xtabentún (liqueur)»](https://en.wikipedia.org/wiki/Xtabent%C3%BAn_(liqueur)).
+- Abejas sin aguijón y *xunán kab*: [Wikipedia, «Stingless bee»](https://en.wikipedia.org/wiki/Stingless_bee); [Wikipedia, «Melipona beecheii»](https://en.wikipedia.org/wiki/Melipona_beecheii).
