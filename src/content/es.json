@@ -274,5 +274,76 @@
       }
     ],
     "cierre": "Continúa: la botella"
+  },
+  "maceracion": {
+    "rotulo": "Capítulo VII · Especímenes de otras latitudes",
+    "titulo": "La mesa del <em>naturalista</em>",
+    "idea": "Una miel del Neotrópico encuentra frutos de otras latitudes.",
+    "pistaFina": "Arrastra la mesa para recorrerla",
+    "pistaTactil": "Desliza de lado para recorrer la mesa",
+    "teclado": "Mesa del naturalista: usa las flechas para moverla o Tab para ir de espécimen en espécimen.",
+    "centro": {
+      "titulo": "Miel de <em>Hevea</em>",
+      "detalle": "Tarazá · Neotrópico"
+    },
+    "especimenes": [
+      {
+        "id": "uchuva",
+        "nombre": "Uchuva",
+        "cientifico": "Physalis peruviana",
+        "familia": "Solanaceae",
+        "origen": "Andes de Suramérica",
+        "fig": "Fig. 12",
+        "texto": "Una baya dorada guardada en un farolito de papel: el cáliz, que crece y la envuelve mientras madura. Es andina, la vecina más cercana de la miel en esta mesa.",
+        "mapa": [
+          "andes"
+        ],
+        "alt": "Rama de uchuva con hojas acorazonadas y dos cálices, uno abierto que deja ver la baya."
+      },
+      {
+        "id": "fresa",
+        "nombre": "Fresa",
+        "cientifico": "Fragaria × ananassa",
+        "familia": "Rosaceae",
+        "origen": "Bretaña (Francia), hacia 1750, con padres americanos",
+        "fig": "Fig. 13",
+        "texto": "La fresa de jardín nació en Europa, pero sus padres son americanos: hacia 1750, en Bretaña, se cruzaron la fresa de Chile (<em>F. chiloensis</em>), llegada a Francia en 1714, y la de Virginia (<em>F. virginiana</em>).",
+        "mapa": [
+          "chile",
+          "virginia",
+          "bretana"
+        ],
+        "alt": "Planta de fresa con una hoja trifoliolada dentada, una flor blanca y un fruto."
+      },
+      {
+        "id": "cereza",
+        "nombre": "Cereza",
+        "cientifico": "Prunus avium",
+        "familia": "Rosaceae",
+        "origen": "Europa y Asia occidental",
+        "fig": "Fig. 14",
+        "texto": "El cerezo dulce es nativo de Europa, Asia occidental y el norte de África.",
+        "mapa": [
+          "europa",
+          "asiaOcc"
+        ],
+        "alt": "Par de cerezas con sus pedúnculos, una hoja dentada y flores de cerezo."
+      },
+      {
+        "id": "canela",
+        "nombre": "Canela",
+        "cientifico": "Cinnamomum verum",
+        "familia": "Lauraceae",
+        "origen": "Sri Lanka",
+        "fig": "Fig. 15",
+        "texto": "La corteza interna del canelo, que al secarse se enrolla sobre sí misma. El árbol es nativo de Sri Lanka; sus hojas tienen tres nervios marcados que nacen de la base.",
+        "mapa": [
+          "srilanka"
+        ],
+        "alt": "Rollos de canela, un trozo de corteza y una hoja de canelo con tres nervios principales."
+      }
+    ],
+    "verMapa": "Procedencia",
+    "nota": "Notas de campo — cuatro procedencias, una sola copa."
   }
 }

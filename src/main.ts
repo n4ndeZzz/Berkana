@@ -22,6 +22,7 @@ import './styles/chapters/manifiesto.css';
 import './styles/chapters/neotropico.css';
 import './styles/chapters/caucho.css';
 import './styles/chapters/proceso.css';
+import './styles/chapters/maceracion.css';
 
 import { applyEnvironmentClasses } from './core/reduced-motion';
 import { initScroll, ScrollTrigger, stopScroll, startScroll } from './core/scroll';
@@ -35,6 +36,7 @@ import { renderManifiesto, initManifiesto } from './chapters/02-manifiesto';
 import { renderNeotropico, initNeotropico } from './chapters/03-neotropico';
 import { renderCaucho, initCaucho } from './chapters/04-caucho';
 import { renderProceso, initProceso } from './chapters/05-proceso';
+import { renderMaceracion, initMaceracion } from './chapters/07-maceracion';
 import { renderPie } from './chapters/11-pie';
 
 const base = import.meta.env.BASE_URL;
@@ -43,7 +45,7 @@ applyEnvironmentClasses();
 
 const main = document.getElementById('contenido')!;
 // Capítulos en el orden del índice: los construidos y, para el resto, su marcador
-const capitulos: Record<string, () => string> = { portada: renderPortada, manifiesto: renderManifiesto, neotropico: renderNeotropico, caucho: renderCaucho, proceso: renderProceso };
+const capitulos: Record<string, () => string> = { portada: renderPortada, manifiesto: renderManifiesto, neotropico: renderNeotropico, caucho: renderCaucho, proceso: renderProceso, maceracion: renderMaceracion };
 main.innerHTML = es.capitulos.map((c) => capitulos[c.id]?.() ?? renderPendiente(c)).join('');
 document.getElementById('pie')!.innerHTML = renderPie();
 applyStains();
@@ -62,5 +64,6 @@ initPreloader([
   initNeotropico();
   initCaucho();
   initProceso();
+  initMaceracion();
   ScrollTrigger.refresh();
 });

@@ -30,4 +30,7 @@ Todo lo que aquí aparece con `TODO(confirmar)` **no se ha inventado**: el sitio
 - ✅ «La miel de caucho es clara, suave y cristaliza con facilidad»: una farmacia vietnamita (Long Châu) la describe como amarillo claro, de dulzor suave, y fácil de cristalizar por su alto contenido de glucosa. El sitio lo presenta como característica general, no como garantía del lote.
 - `TODO(confirmar)` **Altitud de Tarazá (~125 m s. n. m.):** no la encontré en una fuente verificable, así que el sitio no la publica. El clima Af (selva tropical) sí está confirmado.
 - ✅ **Origen de la miel:** de **árboles de caucho silvestres** de Tarazá (confirmado por el dueño, 3 dic. 2026).
+- ✅ **Fresa de jardín:** el brief decía «inicios del s. XVIII», pero el cruce *F. chiloensis* × *F. virginiana* ocurrió en Bretaña **hacia 1750**; lo de inicios de siglo es la llegada de la fresa chilena a Francia (1714). El sitio dice ambas cosas, cada una en su fecha.
+- ✅ Uchuva (*Physalis peruviana*): nativa de los Andes de Suramérica. Cereza (*Prunus avium*): Europa, Asia occidental y norte de África. Canela (*Cinnamomum verum*): Sri Lanka.
+- `TODO(confirmar)` **¿Qué cereza y qué canela usa la maceración?** El sitio asume cereza dulce (*Prunus avium*) y canela de Ceilán (*Cinnamomum verum*). Si es guinda (*P. cerasus*) o canela cassia (*C. cassia*, de China), hay que cambiar el nombre científico y el mapa.
 - *Balché* / Pacbitun (800–850 d. C.) / *Lonchocarpus violaceus*.

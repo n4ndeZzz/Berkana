@@ -98,12 +98,16 @@ export function drawTimeline(svg: SVGSVGElement, opts: { duration?: number } = {
     p.style.strokeDasharray = '1 1';
     p.style.strokeDashoffset = '1';
   });
-  gsap.set(hatch, { opacity: 0 });
-  gsap.set(extras, { opacity: 0, scale: 0.6, transformOrigin: 'center', transformBox: 'fill-box' });
   const d = opts.duration ?? 2.4;
-  tl.to(strokes, { strokeDashoffset: 0, duration: d, ease: 'power2.inOut', stagger: { each: d / Math.max(strokes.length, 1) / 1.6 } })
-    .to(hatch, { opacity: 1, duration: 1.2, ease: 'power1.out', stagger: 0.04 }, `-=${d * 0.45}`)
-    .to(extras, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.12 }, '-=0.6');
+  if (strokes.length) tl.to(strokes, { strokeDashoffset: 0, duration: d, ease: 'power2.inOut', stagger: { each: d / Math.max(strokes.length, 1) / 1.6 } });
+  if (hatch.length) {
+    gsap.set(hatch, { opacity: 0 });
+    tl.to(hatch, { opacity: 1, duration: 1.2, ease: 'power1.out', stagger: 0.04 }, strokes.length ? `-=${d * 0.45}` : 0);
+  }
+  if (extras.length) {
+    gsap.set(extras, { opacity: 0, scale: 0.6, transformOrigin: 'center', transformBox: 'fill-box' });
+    tl.to(extras, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.12 }, '-=0.6');
+  }
   return tl;
 }
 

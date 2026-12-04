@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "map": "node scripts/build-map.mjs && node scripts/build-world.mjs",
     "assets": "node scripts/extract-label.mjs && node scripts/optimize-images.mjs && node scripts/generate-textures.mjs",
     "shots": "node scripts/screenshots.mjs",
     "pw:install": "cross-env PLAYWRIGHT_BROWSERS_PATH=./.cache/ms-playwright playwright install chromium"

@@ -11,6 +11,7 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 ## Ilustraciones del sitio
 - **Lámina «Hoja trifoliolada de *Hevea brasiliensis*»**: dibujada por código para este sitio (`src/illustrations/hevea-hoja.ts`). Sin material de terceros.
 - **Lámina «*Hevea brasiliensis*, de la copa a la raíz»** y los **dibujos de la lupa** (flores, fruto, corteza): dibujados por código para este sitio (`src/illustrations/hevea-arbol.ts`, `hevea-detalles.ts`). La lupa de «Origen y viaje» reutiliza el mapa de Natural Earth.
+- **Láminas de uchuva, fresa, cereza y canela** (`src/illustrations/especimenes.ts`) y **minimapas de procedencia**: dibujados por código; el mapa del mundo usa Natural Earth 1:110m (`scripts/build-world.mjs`).
 - **Mapa del Neotrópico** (`scripts/build-map.mjs`): datos de [Natural Earth](https://www.naturalearthdata.com/) 1:110m, de dominio público, vía el paquete [world-atlas](https://github.com/topojson/world-atlas) (licencia ISC). Proyectado con d3-geo y grabado por código.
 
 ## Tipografías (autoalojadas, licencia SIL Open Font License 1.1)
@@ -39,3 +40,9 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 - Miel de nectarios extraflorales en el ápice del pecíolo de hojas jóvenes: [Kerala Agricultural University, «Beekeeping in rubber plantations»](https://celkau.in/crops/Plantation%20Crops/Rubber/beekeeping_in_rubber_plantations.aspx); [Honey Bee Suite, «The secret of extrafloral nectaries»](https://www.honeybeesuite.com/the-secret-of-extrafloral-nectaries/).
 - Miel de caucho clara, suave y que cristaliza con facilidad (Vietnam): [Nhà thuốc Long Châu, «Đặc điểm của các loại mật ong phổ biến»](https://nhathuoclongchau.com.vn/bai-viet/dac-diem-cua-cac-loai-mat-ong-pho-bien-va-luu-y-khi-dung.html).
 - Clima de Tarazá (Af, selva tropical): [Wikipedia, «Tarazá»](https://en.wikipedia.org/wiki/Taraz%C3%A1). Aptitud del municipio para el caucho: [UPRA vía Finagro, zonas aptas por municipio (PDF)](https://finagro.com.co/sites/default/files/2022-04/zonas_aptas_upra_por_municipio_0.pdf).
+
+### Capítulo VII — Especímenes de otras latitudes
+- Fresa de jardín: llegada de *F. chiloensis* a Francia con Frézier (1714) y cruce con *F. virginiana* en Bretaña hacia 1750: [Wikipedia, «Strawberry»](https://en.wikipedia.org/wiki/Strawberry); [RHS, «A transatlantic tango: the story of the strawberry»](https://www.rhs.org.uk/advice/grow-your-own/features/history-of-the-strawberry); [University of Minnesota, «A spy, a botanist, and a strawberry»](https://fruit.umn.edu/spy-botanist-strawberry).
+- Uchuva, nativa de los Andes (Perú, Ecuador, Colombia): [Wikipedia, «Physalis peruviana»](https://en.wikipedia.org/wiki/Physalis_peruviana); [FAO EcoCrop](https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=1686).
+- Cerezo dulce, nativo de Europa, Asia occidental y norte de África: [Kew, Plants of the World Online, *Prunus avium*](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30093848-2); [EUFORGEN](https://euforgen.org/species/prunus-avium).
+- Canelo, nativo de Sri Lanka: [Wikipedia, «Cinnamomum verum»](https://en.wikipedia.org/wiki/Cinnamomum_verum).
