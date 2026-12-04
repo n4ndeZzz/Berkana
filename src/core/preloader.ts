@@ -28,7 +28,15 @@ function preloadImage(src: string): Promise<void> {
   });
 }
 
-export function initPreloader(criticalImages: string[]): Promise<void> {
+interface PreloaderOpts {
+  /**
+   * Se llama en el mismo instante en que el pliego empieza a levantarse, antes de pintar la página:
+   * la portada fija ahí sus estados iniciales, así nunca se ve «ya cargada» bajo el preloader.
+   */
+  alSalir?: () => void;
+}
+
+export function initPreloader(criticalImages: string[], { alSalir }: PreloaderOpts = {}): Promise<void> {
   const root = document.getElementById('preloader')!;
   const p = es.preloader;
   const yaVerificado = readAge();
@@ -110,6 +118,7 @@ export function initPreloader(criticalImages: string[]): Promise<void> {
           },
         });
         document.documentElement.classList.remove('cargando');
+        alSalir?.();
         if (motion.reduced) {
           exit.to(root, { opacity: 0, duration: 0.4 });
         } else {

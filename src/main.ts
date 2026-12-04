@@ -62,9 +62,8 @@ initPreloader([
   `${base}textures/papel-arrugas.webp`,
   `${base}textures/papel-grano.webp`,
   `${base}textures/grano-fino.png`,
-]).then(() => {
+], { alSalir: introPortada }).then(() => {
   startScroll();
-  introPortada();
   initManifiesto();
   initNeotropico();
   initCaucho();

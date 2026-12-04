@@ -52,7 +52,11 @@ export function renderPortada(): string {
   </section>`;
 }
 
-/** Intro de la portada (se dispara al cerrar el preloader). */
+/**
+ * Intro de la portada. Se llama justo cuando el pliego del preloader empieza a levantarse:
+ * los `from` fijan en el acto los estados iniciales (nada aparece «ya cargado») y la
+ * animación arranca con un pequeño retraso, mientras la hoja sale.
+ */
 export function introPortada(): void {
   const root = document.getElementById('portada')!;
   const wm = root.querySelector<SVGSVGElement>('.portada__wordmark svg')!;
@@ -76,14 +80,16 @@ export function introPortada(): void {
   const sub = root.querySelector<HTMLElement>('.portada__sub')!;
   const subLines = splitLines(sub);
 
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.45 });
   tl.to(wm.querySelector('#pt-r'), { attr: { x: vb.x }, duration: 2.4, ease: 'power2.inOut' }, 0)
     .from(rot.children, { y: 14, opacity: 0, duration: 0.9, stagger: 0.06 }, 0.3)
     .from(subLines, { yPercent: 110, duration: 1.1, stagger: 0.08 }, 1.2)
     .add(() => { draw.play(); }, 0.5)
     .from(tags, { y: -60, rotate: (i) => [18, -16, 12][i] ?? 10, opacity: 0, duration: 1.6, ease: 'elastic.out(1, 0.5)', stagger: 0.18 }, 1.4)
     .from(marquee, { opacity: 0, xPercent: 6, duration: 1.4 }, 1.0)
-    .from('.portada__descender', { y: 20, opacity: 0, duration: 0.8 }, 2.2);
+    .from('.portada__descender', { y: 20, opacity: 0, duration: 0.8 }, 2.2)
+    .from(root.querySelectorAll('.portada__lamina .cinta, .portada__pie'), { opacity: 0, duration: 1, ease: 'power2.out', stagger: 0.15 }, 1.3)
+    .from('.cabecera', { opacity: 0, y: -10, duration: 0.9, ease: 'power3.out' }, 1.8);
 
   // Descenso: al bajar, la escena se aleja en capas (parallax) y el wordmark sube
   const st = { trigger: root, start: 'top top', end: 'bottom top', scrub: true } as const;
