@@ -161,5 +161,61 @@
     "lamina_alt": "Mapa grabado de las Américas tropicales con los trópicos de Cáncer y Capricornio y el ecuador. La región al sur del trópico de Cáncer aparece sombreada con trama; Colombia está resaltada en color lacre y Tarazá marcada con un punto.",
     "umbral": "Descender a la selva",
     "umbralPie": "<span class=\"fig\">Fig. 4</span> — Bosque tropical, grabado de la etiqueta trasera de Berkana."
+  },
+  "caucho": {
+    "rotulo": "Capítulo IV · El árbol de caucho",
+    "titulo": "<em>Hevea brasiliensis</em>, de la copa a la raíz",
+    "entrada": "Un árbol alto de la selva amazónica, de la familia de las euforbiáceas. Su miel no viene de las flores: viene de las hojas nuevas.",
+    "instruccion": "Toca los puntos para mirarlos con la lupa",
+    "instruccionFina": "Pasa el puntero por los puntos para mirarlos con la lupa",
+    "profundidad": [
+      "Copa",
+      "Tronco",
+      "Raíz"
+    ],
+    "puntos": [
+      {
+        "id": "hoja",
+        "titulo": "Hoja trifoliolada",
+        "fig": "Fig. 5a",
+        "texto": "Cada hoja tiene tres folíolos sobre un pecíolo largo. Una vez al año el árbol las pierde y, tras unas semanas desnudo, rebrota con hojas nuevas de tono cobrizo: es la refoliación."
+      },
+      {
+        "id": "nectarios",
+        "titulo": "Nectarios extraflorales",
+        "fig": "Fig. 5b",
+        "texto": "En el ápice del pecíolo, donde nacen los folíolos, hay glándulas que secretan néctar mientras la hoja es joven, durante la refoliación. <strong>De aquí viene la miel</strong>: no de las flores ni de la polinización. En muchas plantas este néctar atrae insectos, como abejas y hormigas, que de paso defienden los brotes."
+      },
+      {
+        "id": "flores",
+        "titulo": "Flores monoicas",
+        "fig": "Fig. 5c",
+        "texto": "Pequeñas y reunidas en racimos. El árbol es monoico: en la misma inflorescencia hay flores masculinas, más numerosas, y flores femeninas."
+      },
+      {
+        "id": "fruto",
+        "titulo": "Fruto explosivo",
+        "fig": "Fig. 5d",
+        "texto": "Una cápsula de tres lóbulos, con una semilla en cada uno. Al secarse se abre de golpe y lanza las semillas hasta unos 15 metros; los ríos de la selva se encargan de llevarlas más lejos."
+      },
+      {
+        "id": "corteza",
+        "titulo": "Corteza y látex",
+        "fig": "Fig. 5e",
+        "texto": "Bajo la corteza corren los vasos laticíferos, que guardan el látex: la savia lechosa de la que sale el caucho natural. Se recoge con un corte inclinado, la sangría, y gotea a una taza. El nombre <em>Hevea</em> viene de una voz indígena sudamericana para este árbol; en español sobrevive como <em>jebe</em>."
+      },
+      {
+        "id": "origen",
+        "titulo": "Origen y viaje",
+        "fig": "Fig. 5f",
+        "texto": "Nativa de las tierras bajas de la Amazonía y la Orinoquía, Colombia incluida. En 1876 semillas recogidas en Santarém (Brasil) germinaron en Kew, Londres, y sus plántulas viajaron al sudeste asiático. Hoy también se cultiva en el Bajo Cauca antioqueño, en Tarazá, con clima de selva tropical."
+      }
+    ],
+    "lamina": "<span class=\"fig\">Fig. 5</span> — <em>Hevea brasiliensis</em> (Euphorbiaceae): copa con hojas, flores y fruto; tronco en sangría; raíces.",
+    "lamina_alt": "Lámina grabada vertical de un árbol de caucho: copa con hojas trifolioladas, un racimo de flores y una cápsula que se abre lanzando semillas; tronco con el corte de sangría y una taza que recoge látex; raíces bajo la línea del suelo.",
+    "matiz": "«La miel de caucho es clara, suave y cristaliza con facilidad.»",
+    "matizPie": "Así la describen apicultores de Vietnam, donde es una miel común. Es una característica general, no una garantía de cada lote.",
+    "cerrar": "Cerrar la lupa",
+    "raiz": "De la raíz, al proceso"
   }
 }

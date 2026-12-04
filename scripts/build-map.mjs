@@ -48,6 +48,10 @@ const out = {
   yCapricornio: +projection([-75, -23.44])[1].toFixed(1),
   colombiaCentro: projection([-73.5, 4.5]).map((n) => +n.toFixed(1)),
   tarazaPunto: projection([-75.4, 7.58]).map((n) => +n.toFixed(1)), // Tarazá, Antioquia (aprox.)
+  // Lámina «Origen y viaje» (cap. IV): Amazonía, Orinoquía y Santarém (Brasil), aprox.
+  amazonia: projection([-63, -4.5]).map((n) => +n.toFixed(1)),
+  orinoquia: projection([-67, 6.5]).map((n) => +n.toFixed(1)),
+  santarem: projection([-54.7, -2.44]).map((n) => +n.toFixed(1)),
 };
 mkdirSync('src/assets', { recursive: true });
 writeFileSync('src/assets/mapa-neotropico.json', JSON.stringify(out));

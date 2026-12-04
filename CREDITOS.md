@@ -10,6 +10,7 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 
 ## Ilustraciones del sitio
 - **Lámina «Hoja trifoliolada de *Hevea brasiliensis*»**: dibujada por código para este sitio (`src/illustrations/hevea-hoja.ts`). Sin material de terceros.
+- **Lámina «*Hevea brasiliensis*, de la copa a la raíz»** y los **dibujos de la lupa** (flores, fruto, corteza): dibujados por código para este sitio (`src/illustrations/hevea-arbol.ts`, `hevea-detalles.ts`). La lupa de «Origen y viaje» reutiliza el mapa de Natural Earth.
 - **Mapa del Neotrópico** (`scripts/build-map.mjs`): datos de [Natural Earth](https://www.naturalearthdata.com/) 1:110m, de dominio público, vía el paquete [world-atlas](https://github.com/topojson/world-atlas) (licencia ISC). Proyectado con d3-geo y grabado por código.
 
 ## Tipografías (autoalojadas, licencia SIL Open Font License 1.1)
@@ -28,3 +29,13 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 - Extensión del Neotrópico (de las tierras bajas tropicales de México, por Centroamérica y las Antillas, a Suramérica) y el árbol de caucho entre sus plantas notables: [Encyclopaedia Britannica, «Neotropical region»](https://www.britannica.com/science/Neotropical-region) y [«Neotropical kingdom»](https://britannica.com/science/Neotropical-kingdom).
 - «Más selva húmeda tropical que cualquier otro reino»: [Wikipedia, «Neotropical realm»](https://en.wikipedia.org/wiki/Neotropical_realm). El texto de la etiqueta trasera de la marca dice lo mismo.
 - ≈ 27.860 especies de plantas y líquenes; 1.º en orquídeas y 3.º en palmas: [MinAmbiente, «Colombia, segundo país con mayor diversidad de plantas del planeta» (16 de mayo de 2019)](https://www.minambiente.gov.co/bosques-biodiversidad-y-servicios-ecosistemicos/colombia-segundo-pais-con-mayor-diversidad-de-plantas-del-planeta/), con datos del *Catálogo de plantas y líquenes de Colombia* (Bernal, Gradstein y Celis, eds., 2019). El [prólogo del catálogo](https://catalogoplantasdecolombia.unal.edu.co/en/cover-letter/) habla de «28.000» especies.
+
+### Capítulo IV — El árbol de caucho
+- Fruto en cápsula de tres semillas que se abre de forma explosiva; flores masculinas y femeninas separadas en la inflorescencia; látex como fuente del caucho natural: [Wikipedia, «Hevea brasiliensis»](https://en.wikipedia.org/wiki/Hevea_brasiliensis).
+- Semillas lanzadas **hasta unos 15 m** (y llevadas lejos por los ríos amazónicos): [«Poor seed dispersal, seed germination and seedling survival explain why rubber trees (*Hevea brasiliensis*) do not expand into natural forests in Xishuangbanna», *Forest Ecology and Management* (2015)](https://www.sciencedirect.com/science/article/abs/pii/S0378112715004910); [ScienceDirect Topics, «Hevea»](https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/hevea) («más de 15 m»).
+- Área nativa (Bolivia, Brasil, Colombia, Perú, Venezuela): [ICRAF, Agroforestree Database, «Hevea brasiliensis» (PDF)](https://apps.worldagroforestry.org/treedb2/AFTPDFS/Hevea_brasiliensis.PDF).
+- 1876, semillas de Santarém llevadas a Kew: [Wikipedia, «Henry Wickham (explorer)»](https://en.wikipedia.org/wiki/Henry_Wickham_(explorer)).
+- Etimología de *Hevea* (voz indígena sudamericana; esp. *jebe*): [Merriam-Webster, «hevea»](https://www.merriam-webster.com/dictionary/hevea); [Wiktionary, «Hevea»](https://en.wiktionary.com/wiki/Hevea).
+- Miel de nectarios extraflorales en el ápice del pecíolo de hojas jóvenes: [Kerala Agricultural University, «Beekeeping in rubber plantations»](https://celkau.in/crops/Plantation%20Crops/Rubber/beekeeping_in_rubber_plantations.aspx); [Honey Bee Suite, «The secret of extrafloral nectaries»](https://www.honeybeesuite.com/the-secret-of-extrafloral-nectaries/).
+- Miel de caucho clara, suave y que cristaliza con facilidad (Vietnam): [Nhà thuốc Long Châu, «Đặc điểm của các loại mật ong phổ biến»](https://nhathuoclongchau.com.vn/bai-viet/dac-diem-cua-cac-loai-mat-ong-pho-bien-va-luu-y-khi-dung.html).
+- Clima de Tarazá (Af, selva tropical): [Wikipedia, «Tarazá»](https://en.wikipedia.org/wiki/Taraz%C3%A1). Aptitud del municipio para el caucho: [UPRA vía Finagro, zonas aptas por municipio (PDF)](https://finagro.com.co/sites/default/files/2022-04/zonas_aptas_upra_por_municipio_0.pdf).

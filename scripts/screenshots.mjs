@@ -57,17 +57,19 @@ for (const vp of viewports) {
       await page.screenshot({ path: `${OUT}/${tag}-04-descenso.png` });
     }
     // Capítulos: se recorren con la rueda (como un visitante) hasta cada ancla
-    for (const id of CAPITULOS) {
+    for (const spec of CAPITULOS) {
+      // «selector@desplazamiento»: p. ej. [data-punto=fruto]@-450 deja el elemento a 450 px del borde superior
+      const [id, extra] = spec.split('@');
       const top = await page.evaluate((i) => document.querySelector(/^[.#\[]/.test(i) ? i : `#${i}`).getBoundingClientRect().top + window.scrollY, id);
       for (let k = 0; k < 40; k++) {
         const y = await page.evaluate(() => window.scrollY);
-        const d = top + (OFFSET[id] ?? 0) - y;
+        const d = Math.max(0, top + (OFFSET[id] ?? 0) + Number(extra ?? 0)) - y;
         if (Math.abs(d) < 8) break;
         await page.mouse.wheel(0, Math.max(-600, Math.min(600, d)));
         await page.waitForTimeout(120);
       }
       await page.waitForTimeout(reduced ? 300 : 2600);
-      await page.screenshot({ path: `${OUT}/${tag}-cap-${id.replace(/[^a-z0-9-]+/gi, '_').replace(/^_+/, '')}.png` });
+      await page.screenshot({ path: `${OUT}/${tag}-cap-${spec.replace(/[^a-z0-9-]+/gi, '_').replace(/^_+/, '')}.png` });
     }
     await ctx.close();
   }

@@ -22,7 +22,12 @@ Todo lo que aquí aparece con `TODO(confirmar)` **no se ha inventado**: el sitio
 - `TODO(confirmar)` Origen y licencia de la **fotografía de la estatua de la valquiria**, del **grabado del bosque** y de las **texturas de papel** incluidas en el PDF de la etiqueta. Ver `CREDITOS.md`.
 
 ## Datos a re-verificar antes de publicar (Fase 2)
-- Dispersión de semillas de *Hevea* («hasta ~33 m»).
-- ✅ Flora de Colombia: el brief proponía **29.769**, pero esa cifra solo aparece en una presentación sin fecha de SiB Colombia. El sitio usa la cifra oficial verificable: **≈ 27.860 especies de plantas y líquenes** (MinAmbiente, 2019, con el Catálogo de Bernal, Gradstein y Celis, 2019). 1.º en orquídeas y 3.º en palmas confirmados en la misma fuente. Si la marca prefiere otra cifra, debe citar su fuente.
-- «La miel de caucho es clara, suave y cristaliza con facilidad» (fuente apícola vietnamita).
+- ✅ Flora de Colombia: **≈ 27.860 especies de plantas y líquenes** (MinAmbiente, 2019). El brief proponía 29.769, pero esa cifra no tiene fecha ni fuente verificable; el dueño aprobó usar 27.860 (3 dic. 2026). 1.º en orquídeas y 3.º en palmas confirmados en la misma fuente.
+- ✅ **Dispersión de semillas de *Hevea*:** el brief decía «hasta ~33 m», pero ninguna fuente lo respalda (los ~30 m corresponden a otra euforbiácea, el jabillo, *Hura crepitans*). El sitio dice **«hasta unos 15 metros»**, la cifra de la literatura científica. Ver `CREDITOS.md`.
+- ✅ **Etimología de *Hevea*:** las fuentes coinciden en que viene de una voz indígena sudamericana, pero no en la lengua exacta (Wiktionary dice quechua *hyeve*; Merriam-Webster la remite al español *jebe*, «de origen amerindio»). El sitio no nombra la lengua: dice «una voz indígena sudamericana… en español sobrevive como *jebe*».
+- ✅ **Nectarios extraflorales y refoliación:** la miel viene de glándulas en el ápice del pecíolo de las hojas jóvenes, durante la renovación del follaje (fuentes apícolas de India y Vietnam).
+- ✅ **Introducción en Asia, 1876:** semillas de Santarém (Brasil) germinadas en Kew; las plántulas fueron enviadas a Asia ese mismo año.
+- ✅ «La miel de caucho es clara, suave y cristaliza con facilidad»: una farmacia vietnamita (Long Châu) la describe como amarillo claro, de dulzor suave, y fácil de cristalizar por su alto contenido de glucosa. El sitio lo presenta como característica general, no como garantía del lote.
+- `TODO(confirmar)` **Altitud de Tarazá (~125 m s. n. m.):** no la encontré en una fuente verificable, así que el sitio no la publica. El clima Af (selva tropical) sí está confirmado.
+- `TODO(confirmar)` ¿La miel de Berkana viene de **cultivos** de caucho del Bajo Cauca o de árboles silvestres? El sitio dice solo que el árbol «también se cultiva en el Bajo Cauca antioqueño, en Tarazá».
 - *Balché* / Pacbitun (800–850 d. C.) / *Lonchocarpus violaceus*.
