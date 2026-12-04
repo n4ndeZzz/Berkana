@@ -5,7 +5,7 @@ import es from '../content/es.json';
 import { gsap, ScrollTrigger } from '../core/scroll';
 import { motion } from '../core/reduced-motion';
 import { revealLines, drawTimeline } from '../core/motion';
-import { laminaUchuva, laminaFresa, laminaCereza, laminaCanela, miniMapa } from '../illustrations/especimenes';
+import { laminaUchuva, laminaFresa, laminaCereza, laminaCanela, miniMapa, lupaGrabada } from '../illustrations/especimenes';
 import { heveaLeafSVG } from '../illustrations/hevea-hoja';
 import { tape } from '../components/tape';
 import { specimenTag } from '../components/tag';
@@ -58,16 +58,12 @@ export function renderMaceracion(): string {
         <p class="mesa__nota" aria-hidden="true">${m.nota}</p>
         <div class="mesa__hoja mesa__hoja--1" aria-hidden="true">${heveaLeafSVG({ idPrefix: 'mesa-seca1', callout: false, label: '' }).replace('role="img" aria-label=""', '')}</div>
         <div class="mesa__hoja mesa__hoja--2" aria-hidden="true">${heveaLeafSVG({ idPrefix: 'mesa-seca2', callout: false, label: '' }).replace('role="img" aria-label=""', '')}</div>
-        <svg class="mesa__lupa" viewBox="0 0 200 260" aria-hidden="true">
-          <circle cx="90" cy="90" r="70" fill="rgb(255 255 255 / .18)" stroke="var(--oro-viejo)" stroke-width="10"/>
-          <circle cx="90" cy="90" r="76" fill="none" stroke="var(--tinta)" stroke-width="2"/><circle cx="90" cy="90" r="64" fill="none" stroke="var(--tinta)" stroke-width="1.2"/>
-          <path d="M52 60a50 50 0 0 1 34-22" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
-          <path d="M142 146l44 70" stroke="var(--tinta)" stroke-width="18" stroke-linecap="round"/><path d="M142 146l44 70" stroke="#4a3220" stroke-width="12" stroke-linecap="round"/>
-        </svg>
+        ${lupaGrabada()}
         <svg class="mesa__rosa" viewBox="-50 -50 100 100" aria-hidden="true">
           <circle r="34" fill="none" stroke="currentColor" stroke-width=".6"/><circle r="40" fill="none" stroke="currentColor" stroke-width=".4" stroke-dasharray="1 2"/>
-          <path d="M0-46L5 0 0 46-5 0Z" fill="currentColor" opacity=".85"/><path d="M-46 0L0 4 46 0 0-4Z" fill="currentColor" opacity=".45"/>
-          <text y="-38" text-anchor="middle" font-size="8" font-family="Jost,sans-serif" fill="currentColor">N</text>
+          <path d="M0-46L5 0 0 46-5 0Z" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M0-46L5 0H0ZM0 46L-5 0H0Z" fill="currentColor"/>
+          <path d="M-46 0L0 4 46 0 0-4Z" fill="none" stroke="currentColor" stroke-width=".6"/><path d="M46 0L0 4V0ZM-46 0L0-4V0Z" fill="currentColor" opacity=".8"/>
+          <text y="-38" text-anchor="middle" font-size="10" font-family="'IM Fell English',serif" font-style="italic" fill="currentColor">N</text>
         </svg>
         <div class="mesa__regla" aria-hidden="true"></div>
       </div>

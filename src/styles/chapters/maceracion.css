@@ -40,7 +40,8 @@
   text-align: center;
   gap: 1rem;
   padding: 2.5rem 2rem;
-  background: color-mix(in srgb, var(--papel-salvia) 82%, transparent);
+  /* aguada tenue de borde difuso en lugar de un disco plano */
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--papel-salvia) 70%, transparent) 55%, transparent);
   border-radius: 50%;
   aspect-ratio: 1.15;
   align-content: center;
@@ -111,7 +112,7 @@
   opacity: 0.75;
 }
 .mesa__rosa { position: absolute; left: 6%; top: 30%; width: 9rem; color: var(--tinta); opacity: 0.55; }
-.mesa__lupa { position: absolute; left: 47%; top: 64%; width: 11rem; rotate: -18deg; filter: drop-shadow(0 14px 14px rgb(40 26 10 / 0.35)); }
+.mesa__lupa { position: absolute; left: 47%; top: 64%; width: 12rem; height: auto; rotate: -18deg; }
 .mesa__hoja { position: absolute; width: 12rem; opacity: 0.6; filter: sepia(0.8) saturate(0.6); }
 .mesa__hoja svg { width: 100%; height: auto; }
 .mesa__hoja--1 { left: 9%; top: 6%; rotate: -32deg; }
@@ -135,14 +136,14 @@
   left: 50%; bottom: clamp(1.2rem, 4svh, 2.4rem);
   translate: -50% 0;
   margin: 0;
-  padding: 0.55rem 1.1rem 0.55rem 2.6rem;
-  border-radius: 999px;
-  background: var(--tinta);
-  color: var(--latex);
-  font-family: var(--f-rotulo);
-  font-size: var(--t-micro);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  /* pista escrita a mano sobre la mesa, no una píldora de interfaz */
+  padding: 0.3rem 0.4rem 0.3rem 2.4rem;
+  background: none;
+  color: var(--tinta);
+  font-family: var(--f-pie);
+  font-style: italic;
+  font-size: 1.05rem;
+  white-space: nowrap;
   pointer-events: none;
   transition: opacity 0.6s, translate 0.6s var(--ease-papel);
 }
@@ -153,7 +154,7 @@
   width: 0.9rem; height: 0.9rem;
   translate: 0 -50%;
   border-radius: 50%;
-  border: 1.5px solid var(--ambar-luz);
+  border: 1px solid var(--tinta);
   animation: arrastre 1.8s var(--ease-papel) infinite;
 }
 @keyframes arrastre { 0%, 100% { translate: -3px -50%; } 50% { translate: 5px -50%; } }
