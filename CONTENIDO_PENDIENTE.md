@@ -29,5 +29,5 @@ Todo lo que aquí aparece con `TODO(confirmar)` **no se ha inventado**: el sitio
 - ✅ **Introducción en Asia, 1876:** semillas de Santarém (Brasil) germinadas en Kew; las plántulas fueron enviadas a Asia ese mismo año.
 - ✅ «La miel de caucho es clara, suave y cristaliza con facilidad»: una farmacia vietnamita (Long Châu) la describe como amarillo claro, de dulzor suave, y fácil de cristalizar por su alto contenido de glucosa. El sitio lo presenta como característica general, no como garantía del lote.
 - `TODO(confirmar)` **Altitud de Tarazá (~125 m s. n. m.):** no la encontré en una fuente verificable, así que el sitio no la publica. El clima Af (selva tropical) sí está confirmado.
-- `TODO(confirmar)` ¿La miel de Berkana viene de **cultivos** de caucho del Bajo Cauca o de árboles silvestres? El sitio dice solo que el árbol «también se cultiva en el Bajo Cauca antioqueño, en Tarazá».
+- ✅ **Origen de la miel:** de **árboles de caucho silvestres** de Tarazá (confirmado por el dueño, 3 dic. 2026).
 - *Balché* / Pacbitun (800–850 d. C.) / *Lonchocarpus violaceus*.

@@ -129,7 +129,7 @@
       },
       {
         "titulo": "La selva más extensa",
-        "texto": "Ningún otro reino reúne tanta selva húmeda tropical, con la Amazonía como corazón. Entre sus plantas notables está el árbol de caucho, <em>Hevea brasiliensis</em>, que hoy también crece en el Bajo Cauca antioqueño, donde nace nuestra miel."
+        "texto": "Ningún otro reino reúne tanta selva húmeda tropical, con la Amazonía como corazón. Entre sus plantas notables está el árbol de caucho, <em>Hevea brasiliensis</em>, que también crece silvestre en el Bajo Cauca antioqueño, donde nace nuestra miel."
       },
       {
         "titulo": "Colombia, en el centro",
@@ -208,7 +208,7 @@
         "id": "origen",
         "titulo": "Origen y viaje",
         "fig": "Fig. 5f",
-        "texto": "Nativa de las tierras bajas de la Amazonía y la Orinoquía, Colombia incluida. En 1876 semillas recogidas en Santarém (Brasil) germinaron en Kew, Londres, y sus plántulas viajaron al sudeste asiático. Hoy también se cultiva en el Bajo Cauca antioqueño, en Tarazá, con clima de selva tropical."
+        "texto": "Nativa de las tierras bajas de la Amazonía y la Orinoquía, Colombia incluida. En 1876 semillas recogidas en Santarém (Brasil) germinaron en Kew, Londres, y sus plántulas viajaron al sudeste asiático. En Tarazá, en el Bajo Cauca antioqueño, con clima de selva tropical, crecen los árboles silvestres de los que viene nuestra miel."
       }
     ],
     "lamina": "<span class=\"fig\">Fig. 5</span> — <em>Hevea brasiliensis</em> (Euphorbiaceae): copa con hojas, flores y fruto; tronco en sangría; raíces.",
@@ -217,5 +217,62 @@
     "matizPie": "Así la describen apicultores de Vietnam, donde es una miel común. Es una característica general, no una garantía de cada lote.",
     "cerrar": "Cerrar la lupa",
     "raiz": "De la raíz, al proceso"
+  },
+  "proceso": {
+    "rotulo": "Capítulo V · Del nectario a la botella",
+    "titulo": "Seis estaciones, <em>sin atajos</em>",
+    "entrada": "Del néctar de una hoja nueva a una copa de hidromiel. Sigue bajando y el cuaderno avanza de lado.",
+    "pista": "Sigue bajando",
+    "estaciones": [
+      {
+        "id": "nectar",
+        "titulo": "Néctar extrafloral",
+        "fig": "Fig. 6",
+        "lugar": "Tarazá, Bajo Cauca",
+        "texto": "Cuando renuevan sus hojas, los cauchos silvestres de Tarazá secretan néctar en el ápice del pecíolo. Es breve: dura lo que tarda la hoja en madurar.",
+        "alt": "Aumento del ápice del pecíolo de una hoja de caucho, con tres glándulas y una gota de néctar."
+      },
+      {
+        "id": "miel",
+        "titulo": "Miel",
+        "fig": "Fig. 7",
+        "lugar": "El panal",
+        "texto": "Las abejas recogen ese néctar, le quitan agua y lo guardan en las celdas del panal, que sellan con cera cuando la miel está lista.",
+        "alt": "Panal con celdas de miel y celdas selladas con cera, y una abeja posada."
+      },
+      {
+        "id": "mosto",
+        "titulo": "Mosto",
+        "fig": "Fig. 8",
+        "lugar": "La vasija",
+        "texto": "La miel se disuelve en agua: ese mosto es el punto de partida de toda hidromiel. Las proporciones son de la casa.",
+        "alt": "Hilo de miel que cae de una cuchara a una vasija con agua."
+      },
+      {
+        "id": "fermentacion",
+        "titulo": "Fermentación",
+        "fig": "Fig. 9",
+        "lugar": "La levadura",
+        "texto": "Las levaduras (<em>Saccharomyces</em>) se alimentan de los azúcares de la miel y los convierten en alcohol y dióxido de carbono. Las burbujas suben mientras trabajan.",
+        "alt": "Levaduras vistas al microscopio: células ovaladas, una de ellas con una yema."
+      },
+      {
+        "id": "maceracion",
+        "titulo": "Maceración",
+        "fig": "Fig. 10",
+        "lugar": "De otras latitudes",
+        "texto": "La hidromiel reposa con uchuva, fresa, cereza y canela. Así gana su carácter ultrafrutal.",
+        "alt": "Uchuva dentro de su cáliz, fresa, dos cerezas y dos rollos de canela."
+      },
+      {
+        "id": "botella",
+        "titulo": "Reposo y botella",
+        "fig": "Fig. 11",
+        "lugar": "Barbosa, Antioquia",
+        "texto": "Después del reposo llega a la botella. Cada una lleva en la etiqueta la fecha de su lote.",
+        "alt": "Botella de Berkana con cápsula negra, cuadrito dorado y la etiqueta."
+      }
+    ],
+    "cierre": "Continúa: la botella"
   }
 }
