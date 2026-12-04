@@ -106,7 +106,8 @@ export function drawTimeline(svg: SVGSVGElement, opts: { duration?: number } = {
   }
   if (extras.length) {
     gsap.set(extras, { opacity: 0, scale: 0.6, transformOrigin: 'center', transformBox: 'fill-box' });
-    tl.to(extras, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.12 }, '-=0.6');
+    // respeta la opacidad propia de cada pieza (las aguadas son tenues a propósito)
+    tl.to(extras, { opacity: (_i: number, el: Element) => parseFloat(el.getAttribute('opacity') ?? '1'), scale: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.12 }, '-=0.6');
   }
   return tl;
 }

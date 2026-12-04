@@ -186,16 +186,3 @@
   .cocteles--lineal .carta { padding-right: 1.2rem; }
   .cocteles--lineal .carta__riel { padding: 0 0 0 0.8rem; }
 }
-
-/* Trazos de las láminas de cristalería (mismo grosor relativo que la hoja del Fig. 1) */
-.cristal-svg .c-contorno, .cristal-svg .c-linea, .cristal-svg .c-fina, .cristal-svg .c-vapor { fill: none; stroke: var(--tinta); stroke-linecap: round; stroke-linejoin: round; }
-.cristal-svg .c-contorno { stroke-width: 1.9; }
-.cristal-svg .c-linea { stroke-width: 1.3; }
-.cristal-svg .c-linea--fina { stroke-width: 1; }
-.cristal-svg .c-fina { stroke-width: 0.7; }
-.cristal-svg .c-vapor { stroke-width: 0.8; opacity: 0.7; }
-.cristal-svg .c-trama { fill: none; stroke: var(--tinta); stroke-width: 0.6; opacity: 0.55; }
-.cristal-svg .c-trama--fina { opacity: 0.4; }
-.cristal-svg .c-trama--liquido { opacity: 0.32; }
-.cristal-svg .c-punteado { fill: none; stroke: var(--tinta); stroke-width: 0.9; stroke-linecap: round; }
-.cristal-svg .c-texto { font-family: var(--f-pie); font-style: italic; font-size: 21px; fill: var(--tinta); }

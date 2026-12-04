@@ -1,83 +1,12 @@
 // Láminas de cristalería para la carta (Cap. IX), con el mismo oficio que la hoja del Fig. 1:
 // contorno con temblor de pluma, trama paralela y cruzada recortada a la pieza, aguada difusa
 // (nunca relleno plano) y llamadas en cursiva con línea guía.
-import { smooth, jitter, hatchLines, stipple, mulberry32, f, type Pt, type Rnd } from './engrave';
+import { smooth, jitter, hatchLines, stipple, mulberry32, f, type Pt, type Rnd, type Perfil, silueta, interior, radioEn, tramaDeForma, elipse, sombraSuelo as sombraSueloBase, llamada } from './grabado';
+
+const sombraSuelo = (id: string, cx: number, r: number, rnd: Rnd, dx = 18): { defs: string; body: string } => sombraSueloBase(id, cx, SUELO, r, rnd, dx);
 
 const W = 400, H = 360;
 const SUELO = 330;
-
-interface Perfil {
-  /** Medio perfil (radio, y) desde el borde hasta el pie. */
-  pts: [number, number][];
-  /** Índice del último punto del cáliz (para el volumen del líquido). */
-  caliz: number;
-  /** Nivel del líquido (y). */
-  nivel: number;
-  cx: number;
-}
-
-/** Contorno cerrado de un sólido de revolución a partir de su medio perfil. */
-function silueta(p: Perfil, rnd: Rnd, temblor = 0.35): string {
-  const der: Pt[] = p.pts.map(([r, y]) => [p.cx + r, y]);
-  const izq = p.pts.map(([r, y]): Pt => [p.cx - r, y]).reverse();
-  return smooth(jitter(der, rnd, temblor)) + smooth(jitter(izq, rnd, temblor)).replace(/^M/, 'L') + 'Z';
-}
-
-/** Interior del cáliz (para recortar el líquido). */
-function interior(p: Perfil, grosor = 3): string {
-  const pts = p.pts.slice(0, p.caliz + 1);
-  const der: Pt[] = pts.map(([r, y]) => [p.cx + Math.max(0, r - grosor), y + 1]);
-  const izq = pts.map(([r, y]): Pt => [p.cx - Math.max(0, r - grosor), y + 1]).reverse();
-  return smooth(der) + smooth(izq).replace(/^M/, 'L') + 'Z';
-}
-
-/** Radio del perfil a una altura y (interpolación lineal). */
-function radioEn(p: Perfil, y: number): number {
-  for (let i = 0; i < p.pts.length - 1; i++) {
-    const [r0, y0] = p.pts[i], [r1, y1] = p.pts[i + 1];
-    if ((y >= y0 && y <= y1) || (y <= y0 && y >= y1)) return r0 + ((y - y0) / (y1 - y0 || 1)) * (r1 - r0);
-  }
-  return p.pts[0][0];
-}
-
-/**
- * Trama de forma: líneas que siguen la curvatura del sólido (x = cx + r(y)·u),
- * más apretadas hacia el filo en sombra, como en el grabado a buril.
- */
-function tramaDeForma(p: Perfil, u0: number, u1: number, n: number, y0: number, y1: number, rnd: Rnd, curva = 1.6): string {
-  let d = '';
-  for (let k = 0; k < n; k++) {
-    const t = Math.pow(k / (n - 1), 1 / curva);
-    const u = u0 + (u1 - u0) * t;
-    const pts: Pt[] = [];
-    const a = y0 + rnd() * 6, b = y1 - rnd() * 6;
-    for (let i = 0; i <= 14; i++) { const y = a + ((b - a) * i) / 14; pts.push([p.cx + radioEn(p, y) * u, y]); }
-    d += smooth(jitter(pts, rnd, 0.25));
-  }
-  return d;
-}
-
-/** Elipse de una boca/superficie: mitad delantera firme, trasera fina. */
-function elipse(cx: number, y: number, r: number, rnd: Rnd, clsFrente = 'c-linea', clsFondo = 'c-fina'): string {
-  const ry = r * 0.15;
-  const arco = (a0: number, a1: number): Pt[] => {
-    const out: Pt[] = [];
-    for (let i = 0; i <= 18; i++) { const a = a0 + ((a1 - a0) * i) / 18; out.push([cx + Math.cos(a) * r, y + Math.sin(a) * ry]); }
-    return out;
-  };
-  return `<path data-trazo class="${clsFondo}" d="${smooth(jitter(arco(Math.PI, Math.PI * 2), rnd, 0.25))}"/>`
-    + `<path data-trazo class="${clsFrente}" d="${smooth(jitter(arco(0, Math.PI), rnd, 0.25))}"/>`;
-}
-
-/** Sombra proyectada en el suelo: trama horizontal dentro de una elipse. */
-function sombraSuelo(id: string, cx: number, r: number, rnd: Rnd, dx = 18): { defs: string; body: string } {
-  const cid = `${id}-suelo`;
-  return {
-    defs: `<clipPath id="${cid}"><ellipse cx="${cx + dx}" cy="${SUELO}" rx="${r}" ry="${r * 0.13}"/></clipPath>`,
-    body: `<g data-trama clip-path="url(#${cid})"><path class="c-trama" d="${hatchLines({ x: cx + dx - r, y: SUELO - r * 0.14, w: r * 2, h: r * 0.28 }, 0, 2.2, rnd, 0.3)}"/></g>`
-      + `<path data-trazo class="c-fina" d="M${cx - r * 1.2} ${SUELO + 0.5}h${f(r * 2.6)}"/>`,
-  };
-}
 
 /** Sombreado del vidrio: banda de trama a la derecha, trama cruzada en el filo, brillo a la izquierda. */
 function sombreadoVidrio(id: string, p: Perfil, clip: string, rnd: Rnd, top: number, bottom: number, rMax: number): { defs: string; body: string } {
@@ -86,9 +15,9 @@ function sombreadoVidrio(id: string, p: Perfil, clip: string, rnd: Rnd, top: num
   const defs0 = `<linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff"/></linearGradient>`
     + `<mask id="${g}-m" maskContentUnits="userSpaceOnUse"><rect x="${p.cx}" y="${top}" width="${rMax}" height="${bottom - top}" fill="url(#${g})"/></mask>`;
   const body = `<g data-trama clip-path="url(#${clip})">`
-    + `<path class="c-trama" d="${tramaDeForma(p, 0.5, 0.97, 9, top + 4, bottom - 4, rnd)}"/>`
-    + `<path class="c-trama c-trama--fina" mask="url(#${g}-m)" d="${hatchLines({ x: p.cx, y: top, w: rMax, h: bottom - top }, 30, 3.4, rnd)}"/>`
-    + `<path class="c-trama c-trama--fina" d="${tramaDeForma(p, -0.97, -0.84, 3, top + 8, bottom - 8, rnd, 1)}"/>`
+    + `<path class="gr-trama" d="${tramaDeForma(p, 0.5, 0.97, 9, top + 4, bottom - 4, rnd)}"/>`
+    + `<path class="gr-trama gr-trama--fina" mask="url(#${g}-m)" d="${hatchLines({ x: p.cx, y: top, w: rMax, h: bottom - top }, 30, 3.4, rnd)}"/>`
+    + `<path class="gr-trama gr-trama--fina" d="${tramaDeForma(p, -0.97, -0.84, 3, top + 8, bottom - 8, rnd, 1)}"/>`
     + `</g>`;
   return { defs: defs0 + defs2, body };
 }
@@ -104,15 +33,15 @@ function liquido(id: string, p: Perfil, rnd: Rnd, opts: { color?: string; opacid
   const caja = { x: p.cx - rMax, y: top, w: rMax * 2, h: bottom - top };
   let body = `<g clip-path="url(#${lid})"><g clip-path="url(#${lid}-n)">`;
   body += `<rect data-aparece x="${caja.x}" y="${caja.y}" width="${caja.w}" height="${caja.h}" fill="${opts.color ?? 'var(--ambar-luz)'}" opacity="${opts.opacidad ?? 0.22}" filter="url(#${lid}-aguada)"/>`;
-  body += `<path data-trama class="c-trama c-trama--liquido" d="${hatchLines(caja, 0, opts.espaciado ?? 4.4, rnd, 0.6)}"/>`;
+  body += `<path data-trama class="gr-trama gr-trama--liquido" d="${hatchLines(caja, 0, opts.espaciado ?? 4.4, rnd, 0.6)}"/>`;
   if (opts.densidadFondo) {
     // fondo más oscuro (café): trama cruzada concentrada abajo
     const alto = (bottom - top) * opts.densidadFondo;
-    body += `<path data-trama class="c-trama" d="${hatchLines({ x: caja.x, y: bottom - alto, w: caja.w, h: alto }, 62, 2.4, rnd)}"/>`;
-    body += `<path data-trama class="c-trama c-trama--fina" d="${hatchLines({ x: caja.x, y: bottom - alto * 0.6, w: caja.w, h: alto * 0.6 }, -48, 2.6, rnd)}"/>`;
+    body += `<path data-trama class="gr-trama" d="${hatchLines({ x: caja.x, y: bottom - alto, w: caja.w, h: alto }, 62, 2.4, rnd)}"/>`;
+    body += `<path data-trama class="gr-trama gr-trama--fina" d="${hatchLines({ x: caja.x, y: bottom - alto * 0.6, w: caja.w, h: alto * 0.6 }, -48, 2.6, rnd)}"/>`;
   }
   body += `</g></g>`;
-  body += elipse(p.cx, top, radioEn(p, top) - 3, rnd, 'c-linea c-linea--fina', 'c-fina');
+  body += elipse(p.cx, top, radioEn(p, top) - 3, rnd, 'gr-linea gr-linea--fina', 'gr-fina');
   return { defs, body };
 }
 
@@ -125,7 +54,7 @@ function hielo(cx: number, cy: number, s: number, rot: number, rnd: Rnd): string
   const arista = smooth(jitter([tr([-s * 0.55, -s * 0.5]), tr([s * 0.5, -s * 0.55]), tr([s * 0.55, s * 0.45])], rnd, 0.6));
   let brillo = '';
   for (let i = 0; i < 3; i++) { const p0 = tr([-s * 0.7 + i * 2.4, s * 0.2 - i]); const p1 = tr([-s * 0.7 + i * 2.4 + s * 0.35, s * 0.62 - i]); brillo += `M${f(p0[0])} ${f(p0[1])}L${f(p1[0])} ${f(p1[1])}`; }
-  return `<path data-trazo class="c-linea c-linea--fina" d="${contorno}"/><path data-trazo class="c-fina" d="${arista}"/><path data-trama class="c-trama" d="${brillo}"/>`;
+  return `<path data-trazo class="gr-linea gr-linea--fina" d="${contorno}"/><path data-trazo class="gr-fina" d="${arista}"/><path data-trama class="gr-trama" d="${brillo}"/>`;
 }
 
 /** Burbujas de soda: circulitos de pluma. */
@@ -137,7 +66,7 @@ function burbujas(cx: number, top: number, bottom: number, r: number, n: number,
     const rr = 0.8 + rnd() * 1.4;
     d += `M${f(x - rr)} ${f(y)}a${f(rr)} ${f(rr)} 0 1 0 ${f(rr * 2)} 0a${f(rr)} ${f(rr)} 0 1 0 ${f(-rr * 2)} 0`;
   }
-  return `<path data-aparece class="c-fina" d="${d}"/>`;
+  return `<path data-aparece class="gr-fina" d="${d}"/>`;
 }
 
 /** Twist de cáscara de naranja: cinta en espiral con poros punteados y aguada. */
@@ -162,23 +91,11 @@ function twist(id: string, x: number, y: number, escala: number, rnd: Rnd): { de
   let poros = '';
   eje.forEach((p, i) => { if (i % 3 === 0) poros += stipple(p[0], p[1], 2 * escala, 2, rnd, 0.45); });
   const body = `<path data-aparece d="${forma}" fill="#d9822b" opacity=".45" filter="url(#${cid}-a)"/>`
-    + `<g data-trama clip-path="url(#${cid})"><path class="c-trama" d="${hatchLines({ x: x - 14 * escala, y: y - 52 * escala, w: 46 * escala, h: 58 * escala }, 70, 2.1, rnd)}"/></g>`
-    + `<path data-trama class="c-punteado" d="${poros}"/>`
-    + `<path data-trazo class="c-linea" d="${smooth(jitter(a, rnd, 0.2))}"/>`
-    + `<path data-trazo class="c-linea c-linea--fina" d="${smooth(jitter(off(-2.7 * escala), rnd, 0.2))}"/>`;
+    + `<g data-trama clip-path="url(#${cid})"><path class="gr-trama" d="${hatchLines({ x: x - 14 * escala, y: y - 52 * escala, w: 46 * escala, h: 58 * escala }, 70, 2.1, rnd)}"/></g>`
+    + `<path data-trama class="gr-punteado" d="${poros}"/>`
+    + `<path data-trazo class="gr-linea" d="${smooth(jitter(a, rnd, 0.2))}"/>`
+    + `<path data-trazo class="gr-linea gr-linea--fina" d="${smooth(jitter(off(-2.7 * escala), rnd, 0.2))}"/>`;
   return { defs, body };
-}
-
-/** Llamada en cursiva con línea guía (como «nectarios extraflorales» del Fig. 1). */
-function llamada(desde: Pt, hasta: Pt, texto: string[], ancla: 'start' | 'end' = 'start'): string {
-  const [x0, y0] = desde, [x1, y1] = hasta;
-  const c: Pt = [x0 + (x1 - x0) * 0.55, y0 + (y1 - y0) * 0.1];
-  const tx = x1 + (ancla === 'start' ? 5 : -5);
-  return `<g data-aparece class="c-llamada">
-    <circle cx="${f(x0)}" cy="${f(y0)}" r="1.6" fill="var(--tinta)"/>
-    <path d="M${f(x0)} ${f(y0)}Q${f(c[0])} ${f(c[1])} ${f(x1)} ${f(y1)}" fill="none" stroke="var(--tinta)" stroke-width=".7"/>
-    <text x="${f(tx)}" y="${f(y1 + 4)}" text-anchor="${ancla}" class="c-texto">${texto.map((t, i) => `<tspan x="${f(tx)}" dy="${i ? 21 : 0}">${t}</tspan>`).join('')}</text>
-  </g>`;
 }
 
 function envolver(id: string, label: string, defs: string, body: string): string {
@@ -201,10 +118,10 @@ function copa(id: string, p: Perfil, rnd: Rnd, extra: (liq: { top: number; botto
   defs += e.defs; body += e.body;
   const sh = sombreadoVidrio(id, p, clip, rnd, top, bottom, rMax);
   defs += sh.defs; body += sh.body;
-  body += `<path data-trazo class="c-contorno" d="${contorno}"/>`;
+  body += `<path data-trazo class="gr-contorno" d="${contorno}"/>`;
   body += elipse(p.cx, top, p.pts[0][0], rnd);
   // brillo vertical (reserva de papel) en el lado iluminado
-  body += `<path data-trazo class="c-fina" d="${smooth(jitter([[p.cx - rMax * 0.62, top + 26], [p.cx - rMax * 0.7, (top + p.nivel) / 2 + 30], [p.cx - rMax * 0.6, p.pts[p.caliz][1] - 34]], rnd, 0.3))}"/>`;
+  body += `<path data-trazo class="gr-fina" d="${smooth(jitter([[p.cx - rMax * 0.62, top + 26], [p.cx - rMax * 0.7, (top + p.nivel) / 2 + 30], [p.cx - rMax * 0.6, p.pts[p.caliz][1] - 34]], rnd, 0.3))}"/>`;
   return { defs, body };
 }
 
@@ -254,9 +171,9 @@ export function cristalDosel(label = 'Vaso rocks con hidromiel, cold brew colomb
   const t = twist('dosel', 196, 168, 1, rnd); defs += t.defs;
   const sh = sombreadoVidrio('dosel', p, clip, rnd, 152, 326, 70); defs += sh.defs; body += sh.body;
   // fondo grueso del vaso
-  body += `<path data-trazo class="c-linea" d="${smooth(jitter([[p.cx - 64, 300], [p.cx, 306], [p.cx + 64, 300]], rnd, 0.3))}"/>`;
-  body += `<g data-trama clip-path="url(#${clip})"><path class="c-trama c-trama--fina" d="${hatchLines({ x: 84, y: 302, w: 132, h: 24 }, -20, 2.4, rnd)}"/></g>`;
-  body += `<path data-trazo class="c-contorno" d="${contorno}"/>`;
+  body += `<path data-trazo class="gr-linea" d="${smooth(jitter([[p.cx - 64, 300], [p.cx, 306], [p.cx + 64, 300]], rnd, 0.3))}"/>`;
+  body += `<g data-trama clip-path="url(#${clip})"><path class="gr-trama gr-trama--fina" d="${hatchLines({ x: 84, y: 302, w: 132, h: 24 }, -20, 2.4, rnd)}"/></g>`;
+  body += `<path data-trazo class="gr-contorno" d="${contorno}"/>`;
   body += elipse(p.cx, 152, 70, rnd);
   body += t.body;
   body += llamada([222, 128], [262, 104], ['twist de', 'naranja'])
@@ -287,25 +204,25 @@ export function cristalFogon(label = 'Taza de cerámica con infusión caliente d
     const u = 0.45 + Math.pow(rnd(), 0.6) * 0.53;
     puntos += `M${f(cx + radioEn(p, y) * u)} ${f(y)}h.5`;
   }
-  body += `<g data-trama clip-path="url(#${clip})"><path class="c-trama" d="${tramaDeForma(p, 0.4, 0.98, 13, BOCA + 2, 328, rnd, 1.8)}"/>`
-    + `<path class="c-punteado" d="${puntos}"/>`
-    + `<path class="c-trama c-trama--fina" d="${tramaDeForma(p, -0.98, -0.88, 3, BOCA + 8, 322, rnd, 1)}"/></g>`;
+  body += `<g data-trama clip-path="url(#${clip})"><path class="gr-trama" d="${tramaDeForma(p, 0.4, 0.98, 13, BOCA + 2, 328, rnd, 1.8)}"/>`
+    + `<path class="gr-punteado" d="${puntos}"/>`
+    + `<path class="gr-trama gr-trama--fina" d="${tramaDeForma(p, -0.98, -0.88, 3, BOCA + 8, 322, rnd, 1)}"/></g>`;
   // pie de la taza
-  body += `<path data-trazo class="c-fina" d="${smooth(jitter([[cx - 54, 314], [cx, 318], [cx + 54, 314]], rnd, 0.3))}"/>`;
-  body += `<path data-trazo class="c-contorno" d="${contorno}"/>`;
+  body += `<path data-trazo class="gr-fina" d="${smooth(jitter([[cx - 54, 314], [cx, 318], [cx + 54, 314]], rnd, 0.3))}"/>`;
+  body += `<path data-trazo class="gr-contorno" d="${contorno}"/>`;
   // boca y superficie de la infusión: aguada tenue y trama, nunca un óvalo plano
   const rs = R - 9, ys = BOCA + 12;
   defs += `<clipPath id="fogon-sup"><ellipse cx="${cx}" cy="${ys}" rx="${rs}" ry="${f(rs * 0.15)}"/></clipPath>`;
   body += `<g clip-path="url(#fogon-sup)"><rect data-aparece x="${cx - rs - 4}" y="${ys - 16}" width="${rs * 2 + 8}" height="32" fill="var(--ambar-luz)" opacity=".3" filter="url(#fogon-aguada)"/>`
-    + `<path data-trama class="c-trama c-trama--liquido" d="${hatchLines({ x: cx - rs, y: ys - 14, w: rs * 2, h: 28 }, 0, 2.8, rnd)}"/>`
-    + `<path data-trama class="c-trama c-trama--fina" d="${hatchLines({ x: cx + rs * 0.2, y: ys - 14, w: rs, h: 28 }, 70, 2.4, rnd)}"/></g>`;
+    + `<path data-trama class="gr-trama gr-trama--liquido" d="${hatchLines({ x: cx - rs, y: ys - 14, w: rs * 2, h: 28 }, 0, 2.8, rnd)}"/>`
+    + `<path data-trama class="gr-trama gr-trama--fina" d="${hatchLines({ x: cx + rs * 0.2, y: ys - 14, w: rs, h: 28 }, 70, 2.4, rnd)}"/></g>`;
   body += elipse(cx, BOCA, R, rnd);
-  body += elipse(cx, ys, rs, rnd, 'c-fina', 'c-fina');
+  body += elipse(cx, ys, rs, rnd, 'gr-fina', 'gr-fina');
   // vapor: tres volutas finas
   for (const [x, a, h] of [[126, 1, 96], [152, -1, 116], [178, 1, 88]] as const) {
     const pts: Pt[] = [];
     for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push([x + Math.sin(t * Math.PI * 2.2) * 7 * a * (0.4 + t), ys - 22 - t * h]); }
-    body += `<path data-trazo class="c-vapor" d="${smooth(jitter(pts, rnd, 0.5))}"/>`;
+    body += `<path data-trazo class="gr-vapor" d="${smooth(jitter(pts, rnd, 0.5))}"/>`;
   }
   body += llamada([188, 112], [244, 92], ['vapor'])
     + llamada([214, ys + 2], [262, ys - 8], ['maracuyá', 'y jengibre'])
