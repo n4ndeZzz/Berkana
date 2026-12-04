@@ -58,7 +58,7 @@ function trifoliate(B: Pt, J: Pt, L: number, rnd: Rnd, opts: { detalle?: boolean
     const P = L * 0.08;
     let g = `<g transform="translate(${f(J[0])} ${f(J[1])}) rotate(${f(rot + da)}) translate(0 ${f(-P)})">`;
     g += `<path data-trazo class="a-linea a-linea--fina" d="M0 ${f(P)}L0 0"/>`;
-    if (opts.detalle) g += `<path data-trama d="${shape.outline}" class="a-aguada"/>`;
+    if (opts.detalle) g += `<path data-aparece d="${shape.outline}" class="a-aguada" opacity=".16"/>`;
     g += `<path data-trazo class="a-contorno${opts.detalle ? '' : ' a-contorno--fino'}" d="${shape.outline}"/>`;
     const midrib: Pt[] = shape.right.map((p, i) => [(p[0] + shape.left[i][0]) / 2, p[1]]);
     g += `<path data-trazo class="a-vena" d="${smooth(midrib.slice(0, -3))}"/>`;
@@ -329,9 +329,9 @@ export function heveaArbolSVG(label: string): string {
     .a-lenticela{fill:none;stroke:var(--trazo);stroke-width:1.6;stroke-linecap:round;opacity:.7}
     .a-punteado{fill:none;stroke:var(--trazo);stroke-width:1.2;stroke-linecap:round;opacity:.5}
     .a-raiz{stroke-width:1.4}
-    .a-aguada{fill:var(--hoja-nueva);opacity:.22;stroke:none}
+    .a-aguada{fill:var(--hoja-nueva);stroke:none}
     .a-nectar{fill:var(--ambar);stroke:var(--trazo);stroke-width:.6}
-    .a-latex{stroke:var(--latex);stroke-width:3.4}
+    .a-latex{stroke:var(--latex);stroke-width:2}
     .a-latex-relleno,.a-gota{fill:var(--latex)}
     .a-flor{fill:color-mix(in srgb,var(--oro-viejo) 45%,transparent);stroke:var(--trazo);stroke-width:.7}
     .a-flor--fem{fill:color-mix(in srgb,var(--oro-viejo) 70%,transparent)}

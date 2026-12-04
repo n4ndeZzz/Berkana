@@ -5,14 +5,14 @@ import { smooth, jitter, quad, stipple, hatchLines, mulberry32, f, type Pt } fro
 import mapa from '../assets/mapa-neotropico.json';
 
 const estilo = `<style>
-  .d-l{fill:none;stroke:var(--tinta);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
-  .d-c{fill:none;stroke:var(--tinta);stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2}
-  .d-t{fill:none;stroke:var(--tinta);stroke-width:.7;opacity:.55}
+  .d-l{fill:none;stroke:var(--tinta);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.1}
+  .d-c{fill:none;stroke:var(--tinta);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+  .d-t{fill:none;stroke:var(--tinta);stroke-width:.55;opacity:.6}
   .d-p{fill:none;stroke:var(--tinta);stroke-width:1;stroke-linecap:round}
   .d-txt{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:19px;fill:var(--tinta)}
   .d-ambar{fill:var(--ambar);stroke:var(--tinta);stroke-width:.8}
   .d-latex{fill:var(--latex);stroke:var(--tinta);stroke-width:.8}
-  .d-lacre{fill:none;stroke:var(--lacre);stroke-width:1.4}
+  .d-lacre{fill:none;stroke:var(--lacre);stroke-width:1}
 </style>`;
 
 const svg = (body: string, defs = '', vb = '0 0 200 200'): string =>
@@ -28,7 +28,12 @@ function campana(x: number, y: number, r: number, h: number): string {
 const detalles: Record<string, () => string> = {
   hoja: () => heveaLeafSVG({ idPrefix: 'lupa-hoja', callout: false, label: '' }).replace('viewBox="0 0 600 900"', 'viewBox="20 60 560 820"').replace('role="img" aria-label=""', 'aria-hidden="true"'),
 
-  nectarios: () => heveaLeafSVG({ idPrefix: 'lupa-nect', callout: false, label: '' }).replace('viewBox="0 0 600 900"', 'viewBox="246 398 108 108"').replace('role="img" aria-label=""', 'aria-hidden="true"'),
+  // el aumento engrosaría el trazo: se adelgaza para que siga leyéndose como grabado fino
+  nectarios: () => heveaLeafSVG({ idPrefix: 'lupa-nect', callout: false, label: '' })
+    .replace('viewBox="0 0 600 900"', 'viewBox="226 378 148 148"')
+    .replace('role="img" aria-label=""', 'aria-hidden="true"').replace('class="lamina-svg"', 'class="lamina-svg lupa-zoom"')
+    .replace(/<path data-trama d="([^"]+)" fill="var\(--hoja-nueva\)" opacity=".2"/g, '<path d="$1" fill="var(--hoja-nueva)" opacity=".28"')
+    .replace('<defs>', '<style>.lupa-zoom .g-contorno{stroke-width:.7}.lupa-zoom .g-linea{stroke-width:.5}.lupa-zoom .g-nervio{stroke-width:.6}.lupa-zoom .g-vena{stroke-width:.35}.lupa-zoom .g-trama{stroke-width:.25}.lupa-zoom .g-punteado{stroke-width:.4}</style><defs>'),
 
   flores: () => {
     const rnd = mulberry32(7);
@@ -70,9 +75,9 @@ const detalles: Record<string, () => string> = {
     b += `<path class="d-t" clip-path="url(#fr-c)" d="${hatchLines({ x: 30, y: 52, w: 112, h: 112 }, 60, 3.2, rnd)}"/>`;
     // semilla que sale despedida, moteada
     b += `<path class="d-l" stroke-dasharray="2 5" d="M140 92Q165 52 178 70"/>`;
-    b += `<g transform="translate(178 84) rotate(20)"><ellipse rx="15" ry="11" fill="color-mix(in srgb,var(--ambar-profundo) 55%,transparent)" class="d-c"/><path class="d-p" d="M-7 -3h3M2 3h3M-3 5h2M5 -5h2M-9 3h2"/></g>`;
+    b += `<g transform="translate(178 84) rotate(20)"><ellipse rx="15" ry="11" fill="color-mix(in srgb,var(--ambar-profundo) 22%,transparent)" class="d-c"/><path class="d-p" d="M-7 -3h3M2 3h3M-3 5h2M5 -5h2M-9 3h2"/></g>`;
     b += `<path class="d-l" d="M146 118l12 4M144 132l10 9M150 104l14 -2"/>`;
-    b += `<text class="d-txt" x="112" y="188">≈ 15 m</text>`;
+    b += `<text class="d-txt" x="100" y="174" text-anchor="middle">≈ 15 m</text>`;
     return svg(b, `<clipPath id="fr-c"><path d="${smooth(cap, true)}"/></clipPath>`);
   },
 
@@ -93,23 +98,24 @@ const detalles: Record<string, () => string> = {
     // corte de sangría con látex
     b += `<path class="d-c" d="M60 40L96 120"/>`;
     b += `<path class="d-latex" d="M93 120c4 6 6 10 6 13a6 6 0 0 1-12 0c0-3 2-7 6-13Z"/>`;
-    b += `<path d="M62 46L95 116" stroke="var(--latex)" stroke-width="3.4" stroke-linecap="round"/>`;
-    b += `<text class="d-txt" x="96" y="30">laticíferos</text>`;
+    b += `<path d="M62 46L95 116" stroke="var(--tinta)" stroke-width=".6" stroke-linecap="round"/>`;
+    b += `<text class="d-txt" x="100" y="34" text-anchor="middle" style="font-size:16px">laticíferos</text>`;
     const defs = `<clipPath id="co-ext"><path d="M24 40H176V60C130 66 70 58 24 62Z"/></clipPath><clipPath id="co-len"><path d="M24 156C70 152 130 158 176 154V170H24Z"/></clipPath>`;
     return svg(b, defs);
   },
 
   origen: () => {
     const [ax, ay] = mapa.amazonia, [ox, oy] = mapa.orinoquia, [sx, sy] = mapa.santarem, [tx, ty] = mapa.tarazaPunto;
-    let b = `<path d="${mapa.land}" fill="none" stroke="var(--tinta)" stroke-width="1.4" stroke-linejoin="round"/>`;
+    let b = `<path d="${mapa.land}" fill="none" stroke="var(--tinta)" stroke-width=".9" stroke-linejoin="round"/>`;
     b += `<path d="${mapa.fronteras}" fill="none" stroke="var(--tinta)" stroke-width=".6" stroke-dasharray="2 3" opacity=".6"/>`;
     // área nativa aproximada (tierras bajas de la Amazonía y la Orinoquía)
-    b += `<g clip-path="url(#or-tierra)"><ellipse cx="${ax}" cy="${ay}" rx="74" ry="44" fill="color-mix(in srgb,var(--hoja-nueva) 40%,transparent)"/><ellipse cx="${ox}" cy="${oy}" rx="34" ry="20" fill="color-mix(in srgb,var(--hoja-nueva) 40%,transparent)"/></g>`;
-    b += `<circle cx="${tx}" cy="${ty}" r="4" fill="var(--lacre)"/>`;
-    b += `<text class="d-txt" x="${tx - 70}" y="${ty - 12}" font-size="22">Tarazá</text>`;
+    const area = `<ellipse cx="${ax}" cy="${ay}" rx="74" ry="44"/><ellipse cx="${ox}" cy="${oy}" rx="34" ry="20"/>`;
+    b += `<g clip-path="url(#or-tierra)"><g fill="var(--hoja-nueva)" opacity=".22">${area}</g><g clip-path="url(#or-area)"><path class="d-t" d="${hatchLines({ x: 240, y: 190, w: 280, h: 280 }, 45, 3.4, mulberry32(5))}"/></g></g>`;
+    b += `<circle cx="${tx}" cy="${ty}" r="5" fill="none" stroke="var(--lacre)" stroke-width="1"/><circle cx="${tx}" cy="${ty}" r="1.8" fill="var(--lacre)"/>`;
+    b += `<text class="d-txt" x="${tx + 9}" y="${ty + 22}" style="font-size:20px">Tarazá</text>`;
     b += `<circle cx="${sx}" cy="${sy}" r="3" fill="none" stroke="var(--tinta)" stroke-width="1.4"/>`;
     b += `<path class="d-lacre" stroke-dasharray="4 4" d="M${sx + 4} ${sy - 4}C${sx + 50} ${sy - 80} ${sx + 90} ${sy - 120} ${sx + 130} ${sy - 140}" marker-end="url(#or-flecha)"/>`;
-    const defs = `<clipPath id="or-tierra"><path d="${mapa.land}"/></clipPath><marker id="or-flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="var(--lacre)" stroke-width="1.6"/></marker>`;
+    const defs = `<clipPath id="or-tierra"><path d="${mapa.land}"/></clipPath><clipPath id="or-area">${area}</clipPath><marker id="or-flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="var(--lacre)" stroke-width="1.6"/></marker>`;
     return svg(b, defs, '240 190 280 280');
   },
 };
