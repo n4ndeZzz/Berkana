@@ -528,5 +528,57 @@
     },
     "esquema": "Esquema del valle de Aburrá, sin escala: el río Medellín corre hacia el norte, de Bello a Barbosa.",
     "pieEsquema": "Esquema sin escala"
+  },
+  "botella": {
+    "rotulo": "Capítulo VI · La botella",
+    "titulo": "El hallazgo, <em>en la mano</em>",
+    "entrada": "Al final de la expedición: vidrio flint, la miel del caucho vuelta hidromiel y una etiqueta que cuenta de dónde viene.",
+    "instruccionFina": "Arrastra para girarla · doble clic para verla de frente · haz clic y usa la rueda para acercarte",
+    "instruccionTactil": "Desliza para girarla · pellizca para acercarte · toca dos veces para verla de frente",
+    "frente": "Etiqueta frontal",
+    "trasera": "Etiqueta trasera",
+    "lienzo": "Botella de Berkana en 3D. Arrastra o usa las flechas para girarla, más y menos para acercarte, F para la etiqueta frontal y T para la trasera.",
+    "cargando": "Soplando el vidrio…",
+    "sinWebgl": "Tu navegador no puede mostrar la botella en 3D; aquí está su lámina.",
+    "rotulos": [
+      {
+        "id": "capsula",
+        "titulo": "Cápsula",
+        "detalle": "negra, cuadrito y tope dorados"
+      },
+      {
+        "id": "etiqueta",
+        "titulo": "Semiseca {abv} %",
+        "detalle": "{ml} ml"
+      },
+      {
+        "id": "liquido",
+        "titulo": "Ámbar con velo",
+        "detalle": "miel de Hevea, Tarazá"
+      },
+      {
+        "id": "trasera",
+        "titulo": "Lote {lote}",
+        "detalle": "Barbosa, Antioquia"
+      }
+    ],
+    "ficha": [
+      [
+        "Envase",
+        "vidrio flint, 750 ml"
+      ],
+      [
+        "Cierre",
+        "corcho B.30 y cápsula termoencogible"
+      ],
+      [
+        "Contenido",
+        "hidromiel semiseca, {abv} % vol."
+      ],
+      [
+        "Lote",
+        "{lote}"
+      ]
+    ]
   }
 }

@@ -20,6 +20,11 @@ Todo lo que aquí aparece con `TODO(confirmar)` **no se ha inventado**: el sitio
 - La carta y la receta de Claro dicen «twist de naranja»; el brief decía solo «twist». Se usa el texto del PDF.
 - `TODO(confirmar)` Medidas y preparación de cada cóctel (no se publican: la carta impresa no las trae).
 
+## Botella 3D (Capítulo VI)
+- Silueta en `src/three/botella-config.ts` (un solo objeto): proporciones **promediadas** entre la foto en mano y la del catálogo del envase. Inicio del hombro al 65,5 % de la altura, base del cuello al 75,5 % y cápsula desde el 81,5 %. Cuello exterior de ≈ 30 mm y boca de 18,5 mm (corcho B.30). Nivel de llenado al 74,5 %. `TODO(confirmar)` con medidas reales.
+- Etiquetas: texturas del PDF (frontal y trasera, 75 × 120 mm, base a 60 mm del fondo).
+- Color del líquido calibrado a ojo frente a la foto en mano: dorado en el centro, ámbar en el cuerpo y pardo en los bordes, con un velo de turbidez leve.
+
 ## Dónde conseguirla (Capítulo X)
 - ✅ **Distribuidor principal: 1030 Café** (confirmado por el dueño, 4 dic. 2026). Datos tomados de su página de enlaces (`tr.ee/dxiHqpcBeP`): «Café de origen & encuentro»; Centro Comercial Plaza Beillín · Av. 40 Diagonal 55A #41, Hermosa Provincia, Bello, Antioquia; Instagram `@cafe1030_`; enlace de mapa. La página se presenta como «1030 CAFÉ»; el sitio escribe «1030 Café». No se publican horarios porque la página de enlaces no los trae.
 - Pedidos directos: los dos números de la etiqueta (WhatsApp y llamada). ✅ Número principal: **321 813 45 47** (decisión del dueño, 4 dic. 2026): va primero en la lista y recibe la nota del formulario.
