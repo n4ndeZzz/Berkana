@@ -14,6 +14,11 @@ Todo lo que aquí aparece con `TODO(confirmar)` **no se ha inventado**: el sitio
 - `TODO(confirmar)` Proceso exacto: proporciones del mosto, tiempos, levadura y reposo. No se publicarán cifras sin confirmación.
 - `TODO(confirmar)` Redes sociales, puntos de venta, pedido mínimo, envíos y precios.
 
+## Carta de cócteles (Capítulo IX)
+- Textos tomados de `Berkana_Carta_Cocteles.pdf`, con tres ajustes: el % sale de `producto.abv` (12 %, no el 11,5 % del PDF); «El insignia de Berkana» pasó a «El cóctel insignia de Berkana»; y se mantiene «Hidromiel del Neotrópico» (el PDF dice «Hidromiel del trópico»).
+- La carta y la receta de Claro dicen «twist de naranja»; el brief decía solo «twist». Se usa el texto del PDF.
+- `TODO(confirmar)` Medidas y preparación de cada cóctel (no se publican: la carta impresa no las trae).
+
 ## Legal
 - Leyenda de alcohol: el sitio usa, provisionalmente, *«El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.»* `TODO(verificar)`: texto vigente exacto y su obligatoriedad en publicidad web (Fase 4).
 - Verificación de mayoría de edad: **incluida** en el preloader (decisión del dueño). La respuesta se recuerda en el navegador del visitante.

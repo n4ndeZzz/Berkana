@@ -416,5 +416,78 @@
     ],
     "cierre": "Berkana continúa esa historia en Antioquia.",
     "seguir": "A la carta"
+  },
+  "cocteles": {
+    "rotulo": "Capítulo IX · La carta",
+    "titulo": "Cuatro momentos, <em>una misma miel</em>",
+    "entrada": "La carta de la casa: del aperitivo a la noche, cuatro maneras de servir Berkana.",
+    "instruccionFina": "Arrastra la carta para pasar las páginas",
+    "instruccionTactil": "Desliza para pasar las páginas",
+    "anterior": "Cóctel anterior",
+    "siguiente": "Cóctel siguiente",
+    "insignia": "Insignia de la casa",
+    "items": [
+      {
+        "id": "brisa",
+        "nombre": "Brisa",
+        "momento": "El aperitivo",
+        "descripcion": "Ligero, brillante y floral: un spritz contemporáneo donde la hidromiel conserva el protagonismo.",
+        "ingredientes": [
+          "Hidromiel",
+          "Amaretto",
+          "Soda",
+          "Twist de naranja"
+        ],
+        "copa": "Copa de vino blanco",
+        "fig": "Fig. 16",
+        "alt": "Brisa servida en copa de vino blanco con hielo y un twist de naranja; detrás, una botella de Berkana."
+      },
+      {
+        "id": "claro",
+        "nombre": "Claro",
+        "momento": "La tarde",
+        "descripcion": "La luz atravesando el dosel del bosque. El cóctel más refrescante de la casa.",
+        "ingredientes": [
+          "Hidromiel",
+          "Naranja",
+          "Limón",
+          "Soda",
+          "Twist de naranja"
+        ],
+        "copa": "Copa balón",
+        "fig": "Fig. 17",
+        "alt": "Claro servido en copa balón con hielo y un twist de naranja; detrás, una botella de Berkana."
+      },
+      {
+        "id": "dosel",
+        "nombre": "Dosel",
+        "momento": "La sobremesa",
+        "descripcion": "El cóctel insignia de Berkana: hidromiel y café colombiano en diálogo minimalista.",
+        "ingredientes": [
+          "Hidromiel",
+          "Cold brew colombiano",
+          "Twist de naranja"
+        ],
+        "copa": "Vaso rocks",
+        "fig": "Fig. 18",
+        "insignia": true,
+        "alt": "Dosel servido en vaso rocks con un gran cubo de hielo; el café oscurece el fondo del vaso; detrás, una botella de Berkana."
+      },
+      {
+        "id": "fogon",
+        "nombre": "Fogón",
+        "momento": "La noche",
+        "descripcion": "La interpretación cálida de Berkana. Reconfortante, servida caliente.",
+        "ingredientes": [
+          "Hidromiel",
+          "Infusión de maracuyá y jengibre"
+        ],
+        "copa": "Taza de cerámica",
+        "fig": "Fig. 19",
+        "alt": "Fogón servido caliente en una taza de cerámica clara, con vapor; detrás, una botella de Berkana."
+      }
+    ],
+    "pie": "Cada copa nace de Berkana, hidromiel semiseca {abv} %, elaborada con miel de <em>Hevea brasiliensis</em>.",
+    "seguir": "Dónde conseguirla"
   }
 }

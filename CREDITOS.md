@@ -13,12 +13,14 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 - **Lámina «*Hevea brasiliensis*, de la copa a la raíz»** y los **dibujos de la lupa** (flores, fruto, corteza): dibujados por código para este sitio (`src/illustrations/hevea-arbol.ts`, `hevea-detalles.ts`). La lupa de «Origen y viaje» reutiliza el mapa de Natural Earth.
 - **Láminas de uchuva, fresa, cereza y canela** (`src/illustrations/especimenes.ts`) y **minimapas de procedencia**: dibujados por código; el mapa del mundo usa Natural Earth 1:110m (`scripts/build-world.mjs`).
 - **Viñetas de la historia** (vasija de Jiahu, árbol de *médʰu*, ánfora, cuerno, vaso maya con *Lonchocarpus*, abeja sin aguijón): dibujadas por código (`src/illustrations/historia.ts`).
+- **Láminas de cristalería de la carta** (copa de vino blanco, copa balón, vaso rocks y taza de cerámica): dibujadas por código a partir de las fotos de la marca (`src/illustrations/cristaleria.ts`).
 - **Mapa del Neotrópico** (`scripts/build-map.mjs`): datos de [Natural Earth](https://www.naturalearthdata.com/) 1:110m, de dominio público, vía el paquete [world-atlas](https://github.com/topojson/world-atlas) (licencia ISC). Proyectado con d3-geo y grabado por código.
 
 ## Tipografías (autoalojadas, licencia SIL Open Font License 1.1)
 - **Cormorant Garamond**: Christian Thalmann (Catharsis Fonts). Paquete `@fontsource/cormorant-garamond`.
 - **IM Fell English** e **IM Fell DW Pica**: Igino Marini. Paquete `@fontsource/im-fell-*`.
 - **Jost**: Owen Earl (indestructible type*). Paquete `@fontsource/jost`.
+- **Pinyon Script**: Nicole Fally (The Pinyon Script Project Authors). Paquete `@fontsource/pinyon-script`. Es la script de los nombres en la carta impresa (identificada en el PDF).
 
 ## Librerías
 - **GSAP + ScrollTrigger**: GreenSock / Webflow. Licencia estándar de GSAP, gratuita para todo uso.
