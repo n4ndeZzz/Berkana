@@ -9,7 +9,7 @@ export function initMenu(): void {
   header.innerHTML = `
     <a class="cabecera__inicio mancha" href="#portada" aria-label="${es.ui.inicio}" style="--mancha-tam:58px">
       ${inkBlobSVG()}
-      <span class="mancha__b" aria-hidden="true"><svg viewBox="0 0 40 40"><text x="20" y="29" text-anchor="middle" font-family="Blosta Script, cursive" font-weight="400" font-size="32" fill="currentColor">B</text></svg></span>
+      <span class="mancha__b" aria-hidden="true"><svg viewBox="0 0 40 40"><text x="20" y="20" text-anchor="middle" dominant-baseline="central" font-family="Blosta, sans-serif" font-weight="400" font-size="24" fill="currentColor">B</text></svg></span>
     </a>
     <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu">
       <span class="rotulo">Índice</span>

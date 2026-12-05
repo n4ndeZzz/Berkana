@@ -56,5 +56,5 @@ Todo lo que aquí aparece con `TODO(confirmar)` **no se ha inventado**: el sitio
 
 ## Tipografías
 - ✅ El sitio usa solo las fuentes de la etiqueta (`fuentex.zip`): Blosta, Blosta Script y Aileron.
-- `TODO(confirmar)` **Licencia web de Blosta:** el paquete no trae archivo de licencia. Confirmar que la licencia comprada o descargada permite incrustarla en un sitio web (`@font-face`). Aileron es CC0, sin restricciones.
+- ✅ **Licencia web de Blosta:** confirmada por el dueño. Aileron es CC0, sin restricciones.
 

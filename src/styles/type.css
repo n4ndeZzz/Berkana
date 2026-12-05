@@ -27,7 +27,7 @@ h1 em, h2 em, .titular em {
   font-family: var(--f-script);
   font-style: normal;
   font-weight: 400;
-  font-size: 1.18em;
+  font-size: 1em;
   letter-spacing: 0;
   line-height: 1;
   text-transform: none;

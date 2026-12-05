@@ -17,7 +17,7 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 - Esquema grabado del valle de Aburrá (Fig. 20, capítulo X): dibujado para este sitio; esquema sin escala, sin datos cartográficos de terceros.
 
 ## Tipografías (las de la etiqueta, entregadas por el dueño en `fuentex.zip`; autoalojadas en `src/assets/fuentes/`)
-- **Blosta** y **Blosta Script**: títulos en mayúsculas de display y la frase caligráfica de cada título (como «Berkana» en la etiqueta). Archivos WOFF2 tal como vienen en el paquete. Licencia de uso web: `TODO(confirmar)` (ver `CONTENIDO_PENDIENTE.md`).
+- **Blosta** y **Blosta Script**: títulos en mayúsculas de display y la frase caligráfica de cada título (como «Berkana» en la etiqueta). Archivos WOFF2 tal como vienen en el paquete. Licencia de uso web confirmada por el dueño.
 - **Aileron** (Sora Sagano, Dot Colon): entradas, cuerpo, pies de figura, rótulos y textos de las láminas. Pesos Light, Regular y SemiBold con sus cursivas, convertidos a WOFF y recortados al juego latino. Dot Colon la publica como dominio público (CC0).
 
 ## Fuentes de datos

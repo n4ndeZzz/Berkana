@@ -70,7 +70,7 @@ html.cargando main, html.cargando .cabecera { visibility: hidden; }
 .pie-pagina__colofon { display: grid; justify-items: center; gap: 0.5rem; }
 .pie-pagina__colofon p { margin: 0; }
 .pie-pagina__colofon .rotulo { color: color-mix(in srgb, var(--oro-viejo) 80%, var(--marfil)); }
-.pie-pagina__marca { font-family: var(--f-script); font-size: 2.6rem; line-height: 1; }
+.pie-pagina__marca { font-family: var(--f-script); font-size: 2.2rem; line-height: 1; }
 .pie-pagina__datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 2.4rem; list-style: none; margin: 0.4rem 0 0; padding: 1.2rem 0 0; border-top: 1px solid color-mix(in srgb, var(--marfil) 18%, transparent); font-family: var(--f-pie); font-size: 1.05rem; }
 .pie-pagina__datos .rotulo { margin-right: 0.5rem; color: color-mix(in srgb, var(--marfil) 65%, transparent); }
 .pie-pagina__datos a { display: inline-block; padding: 0.6rem 0; color: var(--marfil); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: color-mix(in srgb, var(--marfil) 40%, transparent); }

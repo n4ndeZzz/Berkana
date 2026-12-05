@@ -178,7 +178,7 @@
   letter-spacing: -0.01em;
 }
 .marquesina__grupo .sep { font-size: 0.5em; opacity: 0.6; }
-.marquesina__grupo em { font-family: var(--f-script); font-style: normal; text-transform: none; font-weight: 400; font-size: 1.15em; }
+.marquesina__grupo em { font-family: var(--f-script); font-style: normal; text-transform: none; font-weight: 400; font-size: 0.9em; }
 
 /* ── Mancha de tinta con monograma ─────────────────────────── */
 .mancha {
