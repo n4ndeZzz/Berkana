@@ -7,7 +7,6 @@ import { motion } from '../core/reduced-motion';
 import { drawTimeline, revealLines } from '../core/motion';
 import { mulberry32 } from '../core/random';
 import { laminaNectar, laminaPanal, laminaMosto, laminaLevadura, laminaMaceracion, laminaBotella } from '../illustrations/proceso';
-import { pill } from '../components/pill';
 
 const laminas: Record<string, (alt: string) => string> = {
   nectar: laminaNectar,
@@ -52,9 +51,6 @@ export function renderProceso(): string {
           <p>${e.texto}</p>
         </div>
       </article>`).join('')}
-      <div class="proceso__final">
-        ${pill({ text: p.cierre, icon: 'flechaDer', href: '#botella' })}
-      </div>
     </div>
     <ol class="proceso__progreso" aria-hidden="true">
       ${p.estaciones.map((e) => `<li><span>${e.titulo}</span></li>`).join('')}

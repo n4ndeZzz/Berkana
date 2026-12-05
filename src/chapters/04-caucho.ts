@@ -7,7 +7,6 @@ import { revealLines } from '../core/motion';
 import { heveaArbolSVG, PUNTOS_ARBOL, ARBOL_W, ARBOL_H } from '../illustrations/hevea-arbol';
 import { detalleSVG } from '../illustrations/hevea-detalles';
 import { icon } from '../components/icons';
-import { pill } from '../components/pill';
 
 export function renderCaucho(): string {
   const c = es.caucho;
@@ -64,7 +63,6 @@ export function renderCaucho(): string {
         <p>${c.matiz}</p>
         <footer class="pie">${c.matizPie}</footer>
       </blockquote>
-      ${pill({ text: c.raiz, icon: 'flecha', href: '#proceso', variant: 'clara' })}
     </div>
   </section>`;
 }

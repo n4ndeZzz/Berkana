@@ -8,7 +8,6 @@ import { gsap } from '../core/scroll';
 import { motion } from '../core/reduced-motion';
 import { drawTimeline, revealLines } from '../core/motion';
 import { tape } from '../components/tape';
-import { seal } from '../components/seal';
 import { specimenTag } from '../components/tag';
 import { icon } from '../components/icons';
 import { cristales } from '../illustrations/cristaleria';
@@ -69,8 +68,6 @@ export function renderCocteles(): string {
         </article>`).join('')}
         <div class="carta__colofon">
           <p class="carta__pie">${c.pie.replace('{abv}', String(producto.abv).replace('.', ','))}</p>
-          ${seal({ tone: 'oro', label: c.seguir, href: '#contacto', size: 104 })}
-          <p class="rotulo">${c.seguir}</p>
         </div>
       </div>
     </div>
@@ -164,7 +161,7 @@ export function initCocteles(): void {
     riel.classList.add('es-guiado');
     gsap.to(riel, { scrollLeft: Math.min(fin, destino), duration: 1, ease: 'power3.out', onComplete: () => riel.classList.remove('es-guiado') });
   });
-  // un arrastre no debe convertirse en clic sobre el sello del final
+  // un arrastre no debe convertirse en clic
   riel.addEventListener('click', (e) => { if (movido) { e.preventDefault(); e.stopPropagation(); movido = false; } }, true);
   riel.addEventListener('dragstart', (e) => e.preventDefault());
 

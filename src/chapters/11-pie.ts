@@ -3,14 +3,12 @@
 // su obligatoriedad exacta en publicidad web queda por verificar en la Fase 4 (CONTENIDO_PENDIENTE).
 import es from '../content/es.json';
 import producto from '../content/producto.json';
-import { seal } from '../components/seal';
 
 export function renderPie(): string {
   const d = es.contacto.distribuidor;
   const anio = new Date().getFullYear();
   return `
     <div class="pie-pagina__colofon">
-      ${seal({ tone: 'oro', size: 64 })}
       <p class="pie-pagina__marca">${producto.nombre}</p>
       <p class="rotulo">${producto.descriptor} · ${producto.categoria} · ${String(producto.abv).replace('.', ',')}&nbsp;% vol. · ${producto.volumenMl}&nbsp;ml</p>
       <p class="pie">Impreso en ${producto.origen}.</p>

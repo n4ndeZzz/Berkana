@@ -5,7 +5,6 @@ import { gsap, ScrollTrigger } from '../core/scroll';
 import { motion } from '../core/reduced-motion';
 import { drawTimeline, revealLines } from '../core/motion';
 import { marqueeHTML, initMarquee } from '../components/marquee';
-import { seal } from '../components/seal';
 import { vinetas } from '../illustrations/historia';
 
 export function renderHistoria(): string {
@@ -37,7 +36,6 @@ export function renderHistoria(): string {
       </ol>
       <div class="historia__cierre">
         <p class="historia__frase">${h.cierre}</p>
-        ${seal({ tone: 'lacre', label: h.seguir, href: '#cocteles', size: 112 })}
       </div>
     </div>
   </section>`;

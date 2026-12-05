@@ -1,9 +1,8 @@
-// Capítulo II — Manifiesto: frase corta y fuerte, quiénes son, sello de cera y la etiqueta como lámina.
+// Capítulo II — Manifiesto: frase corta y fuerte, quiénes son y la etiqueta como lámina.
 import es from '../content/es.json';
 import { gsap, ScrollTrigger } from '../core/scroll';
 import { motion } from '../core/reduced-motion';
 import { revealLines } from '../core/motion';
-import { seal } from '../components/seal';
 import { specimenTag } from '../components/tag';
 import { tape } from '../components/tape';
 
@@ -32,7 +31,6 @@ export function renderManifiesto(): string {
           <img src="${base}img/etiqueta-frontal-640.webp" width="640" height="1024" loading="lazy" decoding="async" alt="${m.lamina_alt}" />
         </div>
         <figcaption class="pie">${m.lamina}</figcaption>
-        <div class="manifiesto__sello">${seal({ tone: 'lacre', label: m.sello, href: '#neotropico', size: 104 })}</div>
       </figure>
     </div>
   </section>`;
@@ -41,7 +39,6 @@ export function renderManifiesto(): string {
 export function initManifiesto(): void {
   const root = document.getElementById('manifiesto')!;
   const frase = root.querySelector<HTMLElement>('.manifiesto__frase')!;
-  const sello = root.querySelector<HTMLElement>('.manifiesto__sello')!;
   const etiqueta = root.querySelector<HTMLElement>('.manifiesto__etiqueta')!;
   const resaltado = root.querySelector<HTMLElement>('.resaltado');
 
@@ -59,9 +56,8 @@ export function initManifiesto(): void {
   // Cinta de herbario que resalta «paciencia»
   if (resaltado) gsap.fromTo(resaltado, { '--resaltado': 0 }, { '--resaltado': 1, duration: 1, ease: 'power3.inOut', delay: 0.8, scrollTrigger: { trigger: frase, start: 'top 75%', once: true } });
 
-  // La etiqueta se inclina con el scroll y el sello se estampa
+  // La etiqueta se inclina con el scroll
   gsap.fromTo(etiqueta, { rotate: -7, y: 40 }, { rotate: 3, y: -30, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from(sello, { scale: 1.9, opacity: 0, rotate: -40, duration: 0.7, ease: 'back.out(2.2)', scrollTrigger: { trigger: sello, start: 'top 85%', once: true } });
   gsap.from(root.querySelector('.manifiesto__tag'), { rotate: 16, y: -30, opacity: 0, duration: 1.4, ease: 'elastic.out(1, 0.5)', scrollTrigger: { trigger: root.querySelector('.manifiesto__cuerpo'), start: 'bottom 92%', once: true } });
 
   ScrollTrigger.refresh();

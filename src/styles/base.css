@@ -36,7 +36,7 @@ main { position: relative; z-index: var(--z-contenido); }
 
 .capitulo {
   position: relative;
-  overflow-x: clip; /* sellos, etiquetas y láminas inclinadas no ensanchan la página */
+  overflow-x: clip; /* etiquetas y láminas inclinadas no ensanchan la página */
   min-height: 100svh;
   padding: clamp(5rem, 10vh, 8rem) var(--gutter);
 }

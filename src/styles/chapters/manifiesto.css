@@ -63,7 +63,6 @@
 }
 .manifiesto__etiqueta img { width: 100%; height: auto; }
 .manifiesto__lamina figcaption { margin-top: 1.1rem; text-align: center; }
-.manifiesto__sello { position: absolute; right: -2.2rem; bottom: 2.4rem; }
 
 @media (max-width: 860px) {
   .manifiesto__rejilla { grid-template-columns: minmax(0, 1fr); }
@@ -71,6 +70,5 @@
   .manifiesto__nombre { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .manifiesto__tag { margin-left: 2.6rem; }
   .manifiesto__lamina { width: min(78%, 340px); }
-  .manifiesto__sello { right: -1.6rem; }
 }
 .manifiesto__lamina figcaption { position: relative; z-index: 2; }

@@ -99,8 +99,7 @@
         "detalle": "26/11/2026"
       }
     ],
-    "lamina": "<span class=\"fig\">Fig. 1</span> — <em>Hevea brasiliensis</em>, hoja trifoliolada con nectarios extraflorales",
-    "descender": "Descender"
+    "lamina": "<span class=\"fig\">Fig. 1</span> — <em>Hevea brasiliensis</em>, hoja trifoliolada con nectarios extraflorales"
   },
   "enPreparacion": "Lámina en preparación",
   "manifiesto": {
@@ -116,8 +115,7 @@
     },
     "nombreTexto": "El nombre viene de la runa nórdica del abedul, asociada al renacer: un guiño discreto, como la valquiria de la etiqueta.",
     "lamina": "<span class=\"fig\">Fig. 2</span> — Etiqueta frontal de Berkana Semiseca",
-    "lamina_alt": "Etiqueta frontal de Berkana: la palabra Berkana en caligrafía, el texto Hidromiel del Neotrópico, Semiseca 12 %, 750 ml, y la fotografía de una estatua de una valquiria con casco alado que sostiene a un guerrero.",
-    "sello": "Seguir descendiendo"
+    "lamina_alt": "Etiqueta frontal de Berkana: la palabra Berkana en caligrafía, el texto Hidromiel del Neotrópico, Semiseca 12 %, 750 ml, y la fotografía de una estatua de una valquiria con casco alado que sostiene a un guerrero."
   },
   "neotropico": {
     "rotulo": "Capítulo III · Neotrópico",
@@ -215,8 +213,7 @@
     "lamina_alt": "Lámina grabada vertical de un árbol de caucho: copa con hojas trifolioladas, un racimo de flores y una cápsula que se abre lanzando semillas; tronco con el corte de sangría y una taza que recoge látex; raíces bajo la línea del suelo.",
     "matiz": "«La miel de caucho es clara, suave y cristaliza con facilidad.»",
     "matizPie": "Así la describen apicultores de Vietnam, donde es una miel común. Es una característica general, no una garantía de cada lote.",
-    "cerrar": "Cerrar la lupa",
-    "raiz": "De la raíz, al proceso"
+    "cerrar": "Cerrar la lupa"
   },
   "proceso": {
     "rotulo": "Capítulo V · Del nectario a la botella",
@@ -272,8 +269,7 @@
         "texto": "Después del reposo llega a la botella. Cada una lleva en la etiqueta la fecha de su lote.",
         "alt": "Botella de Berkana con cápsula negra, cuadrito dorado y la etiqueta."
       }
-    ],
-    "cierre": "Continúa: la botella"
+    ]
   },
   "maceracion": {
     "rotulo": "Capítulo VII · Especímenes de otras latitudes",
@@ -414,8 +410,7 @@
         "fuente": "Wikipedia, «Stingless bee»; «Melipona beecheii»"
       }
     ],
-    "cierre": "Berkana continúa esa historia en Antioquia.",
-    "seguir": "A la carta"
+    "cierre": "Berkana continúa esa historia en Antioquia."
   },
   "cocteles": {
     "rotulo": "Capítulo IX · La carta",
@@ -487,8 +482,7 @@
         "alt": "Fogón servido caliente en una taza de cerámica clara, con vapor; detrás, una botella de Berkana."
       }
     ],
-    "pie": "Cada copa nace de Berkana, hidromiel semiseca {abv} %, elaborada con miel de <em>Hevea brasiliensis</em>.",
-    "seguir": "Dónde conseguirla"
+    "pie": "Cada copa nace de Berkana, hidromiel semiseca {abv} %, elaborada con miel de <em>Hevea brasiliensis</em>."
   },
   "contacto": {
     "rotulo": "Capítulo X · Dónde conseguirla",

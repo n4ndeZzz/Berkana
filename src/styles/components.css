@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────
    Kit de lenguaje: cinta de herbario, etiqueta de espécimen,
-   sello de cera, botón píldora, marquesina, mancha de tinta
+   botón píldora, marquesina, mancha de tinta
    ───────────────────────────────────────────────────────────── */
 
 /* ── Cinta de herbario ─────────────────────────────────────── */
@@ -100,22 +100,6 @@
   70% { rotate: calc(var(--rot) + 2deg); }
   100% { rotate: var(--rot); }
 }
-
-/* ── Sello de cera ─────────────────────────────────────────── */
-.sello {
-  --sello-tam: 92px;
-  display: inline-grid;
-  place-items: center;
-  width: var(--sello-tam);
-  height: var(--sello-tam);
-  min-width: var(--toque);
-  min-height: var(--toque);
-  border-radius: 50%;
-  position: relative;
-  transition: transform 0.5s var(--ease-papel);
-}
-.sello svg { width: 100%; height: 100%; overflow: visible; }
-.sello:hover { transform: rotate(-8deg) scale(1.04); }
 
 /* ── Botón píldora con disco de ícono ──────────────────────── */
 .pildora {

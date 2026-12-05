@@ -9,7 +9,6 @@ import { drawTimeline, splitLines } from '../core/motion';
 import { marqueeHTML, initMarquee } from '../components/marquee';
 import { specimenTag } from '../components/tag';
 import { tape } from '../components/tape';
-import { pill } from '../components/pill';
 import { heveaLeafSVG } from '../illustrations/hevea-hoja';
 
 const abv = (n: number): string => `${String(n).replace('.', ',')} %`;
@@ -46,9 +45,6 @@ export function renderPortada(): string {
       ${marqueeHTML({ items: c.marquesina, highlight: c.marquesinaResaltada, tilt: -6, label: 'Hidromiel del Neotrópico · Semiseca · Barbosa, Antioquia' })}
     </div>
 
-    <div class="portada__descender">
-      ${pill({ text: c.descender, icon: 'flecha', href: '#manifiesto', attrs: 'data-descender' })}
-    </div>
   </section>`;
 }
 
@@ -87,7 +83,6 @@ export function introPortada(): void {
     .add(() => { draw.play(); }, 0.5)
     .from(tags, { y: -60, rotate: (i) => [18, -16, 12][i] ?? 10, opacity: 0, duration: 1.6, ease: 'elastic.out(1, 0.5)', stagger: 0.18 }, 1.4)
     .from(marquee, { opacity: 0, xPercent: 6, duration: 1.4 }, 1.0)
-    .from('.portada__descender', { y: 20, opacity: 0, duration: 0.8 }, 2.2)
     .from(root.querySelectorAll('.portada__lamina .cinta, .portada__pie'), { opacity: 0, duration: 1, ease: 'power2.out', stagger: 0.15 }, 1.3)
     .from('.cabecera', { opacity: 0, y: -10, duration: 0.9, ease: 'power3.out' }, 1.8);
 

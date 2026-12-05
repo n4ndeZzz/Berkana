@@ -77,11 +77,15 @@ function materialLiquido(): THREE.ShaderMaterial {
         float franja = smoothstep(0.86, 0.95, n.x * 0.8 + n.z * 0.6) * smoothstep(1.0, 0.9, n.x * 0.8 + n.z * 0.6);
         col += vec3(1.0, 0.97, 0.9) * franja * 0.35;
         // translúcido: deja ver el papel por el centro y se cierra en los bordes (más camino óptico)
-        float alfa = mix(0.72, 0.95, smoothstep(0.05, 0.8, espesor)) + franja * 0.15;
+        float alfa = mix(0.46, 0.9, smoothstep(0.08, 0.9, espesor)) + franja * 0.1;
         gl_FragColor = vec4(col, clamp(alfa, 0.0, 0.97));
         #include <colorspace_fragment>
+        // alfa premultiplicado: el fondo pasa en (1 - alfa) y el líquido suma su propia luz ámbar,
+        // así el centro se ve claro y luminoso (como a contraluz) en vez de apagarse contra el papel
+        gl_FragColor.rgb *= max(gl_FragColor.a, 0.3);
       }`,
     transparent: true,
+    premultipliedAlpha: true,
     toneMapped: false,
   });
 }
@@ -91,7 +95,12 @@ function materialLiquido(): THREE.ShaderMaterial {
 function materialReflejos(): THREE.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial({
     color: 0x000000, metalness: 0, roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0.02,
-    envMapIntensity: 2.4, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+    envMapIntensity: 1.1, transparent: true, depthWrite: false,
+    // suma luz sin tocar el alfa del lienzo: con la mezcla aditiva estándar el alfa quedaba en 1 y
+    // la botella entera se volvía opaca sobre el papel
+    blending: THREE.CustomBlending, blendEquation: THREE.AddEquation,
+    blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+    blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
   });
 }
 
@@ -161,6 +170,14 @@ function etiqueta(tex: THREE.Texture, relieve: THREE.Texture | null, angulo: num
   const m = new THREE.Mesh(geo, mat);
   m.position.y = (base + alto / 2) * S;
   m.renderOrder = 4;
+  // dorso: con el líquido translúcido se ve el revés de la etiqueta opuesta (papel, la tinta apenas
+  // traspasa), como en la botella real
+  const dorso = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+    map: tex, color: 0xf2ece0, roughness: 0.95, metalness: 0, side: THREE.BackSide,
+    transparent: true, opacity: 0.9, envMapIntensity: 0.2,
+  }));
+  dorso.renderOrder = 0;
+  m.add(dorso);
   return m;
 }
 

@@ -125,7 +125,6 @@
   rotate: -25deg;
 }
 
-.proceso__final { flex: none; display: grid; align-content: center; padding: 0 clamp(3rem, 10vw, 10rem) 0 2rem; }
 
 /* Progreso: seis marcas en la base */
 .proceso__progreso {
@@ -157,7 +156,6 @@
 .proceso--lineal .estacion { width: auto; padding: 2rem 0; }
 .proceso--lineal .estacion + .estacion::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 1px; }
 .proceso--lineal .proceso__intro { width: auto; margin: 0 0 1rem; }
-.proceso--lineal .proceso__final { padding: 2rem 0 0; justify-content: center; }
 .proceso--lineal .burbuja { animation: none; opacity: 0.6; bottom: auto; top: calc(var(--bx) * 0.8); }
 
 @media (max-width: 860px) {
