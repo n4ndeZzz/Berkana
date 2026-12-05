@@ -169,16 +169,16 @@
   align-items: center;
   gap: 0.35em;
   padding-right: 0.35em;
-  font-family: var(--f-titular);
+  font-family: var(--f-display);
   font-size: var(--t-gigante);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
   letter-spacing: -0.01em;
 }
 .marquesina__grupo .sep { font-size: 0.5em; opacity: 0.6; }
-.marquesina__grupo em { font-style: italic; text-transform: none; font-weight: 400; }
+.marquesina__grupo em { font-family: var(--f-script); font-style: normal; text-transform: none; font-weight: 400; font-size: 1.15em; }
 
 /* ── Mancha de tinta con monograma ─────────────────────────── */
 .mancha {
@@ -298,6 +298,6 @@
 .gr-trama--fina { opacity: 0.4; }
 .gr-trama--liquido { opacity: 0.32; }
 .gr-punteado { fill: none; stroke: var(--trazo, var(--tinta)); stroke-width: 0.9; stroke-linecap: round; }
-.gr-texto { font-family: var(--f-pie); font-style: italic; font-size: 21px; fill: var(--trazo, var(--tinta)); }
+.gr-texto { font-family: var(--f-pie); font-style: italic; font-weight: 300; font-size: 18px; fill: var(--trazo, var(--tinta)); }
 .gr-llamada circle { fill: var(--trazo, var(--tinta)); }
 .gr-llamada path { stroke: var(--trazo, var(--tinta)); }

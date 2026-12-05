@@ -53,3 +53,8 @@ Todo lo que aquí aparece con `TODO(confirmar)` **no se ha inventado**: el sitio
 - ✅ **Xtabentún:** el sitio dice solo «un licor de anís y miel». Las fuentes no coinciden en si se hace con miel de *Melipona*, así que no se afirma.
 - ✅ **Jiahu:** bebida de arroz, miel y fruta (espino o uva), hacia 7000–6600 a. C. (McGovern y col., *PNAS*, 2004).
 - ✅ **Plinio:** la *hydromeli* aparece en *Historia natural*, libro XIV, cap. 20. El hito «Edad del Bronce» del brief se rotuló «Prehistoria», porque la raíz *médʰu* es protoindoeuropea y no pude fechar con fuente la llegada de la bebida a Europa.
+
+## Tipografías
+- ✅ El sitio usa solo las fuentes de la etiqueta (`fuentex.zip`): Blosta, Blosta Script y Aileron.
+- `TODO(confirmar)` **Licencia web de Blosta:** el paquete no trae archivo de licencia. Confirmar que la licencia comprada o descargada permite incrustarla en un sitio web (`@font-face`). Aileron es CC0, sin restricciones.
+

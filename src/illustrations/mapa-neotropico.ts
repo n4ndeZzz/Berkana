@@ -26,8 +26,8 @@ export function mapaNeotropicoSVG(label: string): string {
     .m-trama{fill:none;stroke:var(--tinta);stroke-width:.55;opacity:.5}
     .m-col-trama{fill:none;stroke:var(--lacre);stroke-width:.9}
     .m-col{fill:color-mix(in srgb, var(--lacre) 22%, transparent);stroke:var(--lacre);stroke-width:1.6}
-    .m-texto{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:13px;fill:var(--tinta)}
-    .m-rotulo{font-family:'Jost',sans-serif;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;fill:var(--tinta)}
+    .m-texto{font-family:'Aileron',sans-serif;font-style:italic;font-size:13px;fill:var(--tinta)}
+    .m-rotulo{font-family:'Aileron',sans-serif;font-weight:600;font-size:10px;letter-spacing:.2em;text-transform:uppercase;fill:var(--tinta)}
   </style>
   <path data-trama class="m-grat" d="${mapa.graticule}"/>
   <g data-trama clip-path="url(#${id}-tierra)"><path class="m-trama" clip-path="url(#${id}-tropico)" d="${hatchLines({ x: 0, y: 0, w: W, h: H }, -38, 4.2, rnd)}"/></g>

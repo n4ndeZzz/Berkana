@@ -106,7 +106,7 @@ export function heveaLeafSVG({ idPrefix = 'hh', callout = true, label = 'Hoja tr
     .g-contorno{stroke-width:2.3}.g-linea{stroke-width:1.6}.g-nervio{stroke-width:2}.g-vena{stroke-width:.95;opacity:.9}
     .g-trama{fill:none;stroke:var(--tinta);stroke-width:.7;opacity:.6}.g-trama--fina{opacity:.45}
     .g-punteado{fill:none;stroke:var(--tinta);stroke-width:.9;stroke-linecap:round}
-    .g-texto{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:23px;fill:var(--tinta)}
+    .g-texto{font-family:'Aileron',sans-serif;font-style:italic;font-size:23px;fill:var(--tinta)}
   </style>
   ${body}
 </svg>`;

@@ -26,10 +26,14 @@
   --lacre: #7a2e1f;
 
   /* Tipografía */
-  --f-titular: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
-  --f-cuerpo: 'IM Fell DW Pica', 'IM Fell English', Georgia, serif;
-  --f-pie: 'IM Fell English', Georgia, serif;
-  --f-rotulo: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  /* Solo las fuentes de la etiqueta: Blosta (títulos en mayúsculas), Blosta Script (caligrafía)
+     y Aileron (entradas, cuerpo, pies y rótulos) */
+  --f-display: 'Blosta', 'Aileron', sans-serif;
+  --f-script: 'Blosta Script', cursive;
+  --f-titular: 'Aileron', system-ui, sans-serif;   /* entradas y frases destacadas (suele ir en cursiva) */
+  --f-cuerpo: 'Aileron', system-ui, sans-serif;
+  --f-pie: 'Aileron', system-ui, sans-serif;
+  --f-rotulo: 'Aileron', system-ui, sans-serif;
 
   --t-micro: clamp(0.7rem, 0.66rem + 0.15vw, 0.78rem);
   --t-pie: clamp(0.86rem, 0.8rem + 0.25vw, 1rem);

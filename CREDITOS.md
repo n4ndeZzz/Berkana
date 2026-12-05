@@ -6,7 +6,6 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
   - `TODO(confirmar)` Origen y licencia de la **fotografía de la estatua de la valquiria**, del **grabado del bosque** y de las **texturas de papel** que trae el PDF. Si alguno es material de stock, conviene registrar la licencia aquí.
 - **Carta de cócteles** (`Berkana_Carta_Cocteles.pdf`) y **fotografías de los cócteles** (`cocteles/`).
 - **Fotografías de la botella** (`Berkana.jpeg`, `nevera.jpeg`) y **ficha técnica de la botella** (`botellas e info.png`).
-- Tipografía de la etiqueta: **Aileron** (Dot Colon), identificada en el PDF. No se usa en el sitio por ahora.
 
 ## Ilustraciones del sitio
 - **Lámina «Hoja trifoliolada de *Hevea brasiliensis*»**: dibujada por código para este sitio (`src/illustrations/hevea-hoja.ts`). Sin material de terceros.
@@ -17,16 +16,9 @@ Archivos originales en `assets-fuente/`, entregados por el dueño. Las versiones
 - **Mapa del Neotrópico** (`scripts/build-map.mjs`): datos de [Natural Earth](https://www.naturalearthdata.com/) 1:110m, de dominio público, vía el paquete [world-atlas](https://github.com/topojson/world-atlas) (licencia ISC). Proyectado con d3-geo y grabado por código.
 - Esquema grabado del valle de Aburrá (Fig. 20, capítulo X): dibujado para este sitio; esquema sin escala, sin datos cartográficos de terceros.
 
-## Tipografías (autoalojadas, licencia SIL Open Font License 1.1)
-- **Cormorant Garamond**: Christian Thalmann (Catharsis Fonts). Paquete `@fontsource/cormorant-garamond`.
-- **IM Fell English** e **IM Fell DW Pica**: Igino Marini. Paquete `@fontsource/im-fell-*`.
-- **Jost**: Owen Earl (indestructible type*). Paquete `@fontsource/jost`.
-- **Pinyon Script**: Nicole Fally (The Pinyon Script Project Authors). Paquete `@fontsource/pinyon-script`. Es la script de los nombres en la carta impresa (identificada en el PDF).
-
-## Librerías
-- **GSAP + ScrollTrigger**: GreenSock / Webflow. Licencia estándar de GSAP, gratuita para todo uso.
-- **Lenis**: darkroom.engineering. Licencia MIT.
-- **Three.js**: three.js authors. Licencia MIT (se usa en la Fase 3).
+## Tipografías (las de la etiqueta, entregadas por el dueño en `fuentex.zip`; autoalojadas en `src/assets/fuentes/`)
+- **Blosta** y **Blosta Script**: títulos en mayúsculas de display y la frase caligráfica de cada título (como «Berkana» en la etiqueta). Archivos WOFF2 tal como vienen en el paquete. Licencia de uso web: `TODO(confirmar)` (ver `CONTENIDO_PENDIENTE.md`).
+- **Aileron** (Sora Sagano, Dot Colon): entradas, cuerpo, pies de figura, rótulos y textos de las láminas. Pesos Light, Regular y SemiBold con sus cursivas, convertidos a WOFF y recortados al juego latino. Dot Colon la publica como dominio público (CC0).
 
 ## Fuentes de datos
 

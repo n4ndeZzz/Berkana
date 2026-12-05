@@ -21,8 +21,8 @@ export function sealSVG(seedKey: string, tone: 'lacre' | 'oro' = 'lacre', letter
       <path d="${outer}" fill="url(#${id}h)"/>
       <path d="${inner}" fill="none" stroke="${c3}" stroke-opacity=".55" stroke-width="1.6"/>
       <path d="${inner}" fill="none" stroke="${c1}" stroke-opacity=".5" stroke-width=".8" transform="translate(-.6 -.6)"/>
-      <text x="50" y="62" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="600" font-size="38" fill="${c3}" fill-opacity=".85">${letter}</text>
-      <text x="49.4" y="61.3" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="600" font-size="38" fill="${c1}" fill-opacity=".55">${letter}</text>
+      <text x="50" y="62" text-anchor="middle" font-family="Blosta Script, cursive" font-weight="400" font-size="40" fill="${c3}" fill-opacity=".85">${letter}</text>
+      <text x="49.4" y="61.3" text-anchor="middle" font-family="Blosta Script, cursive" font-weight="400" font-size="40" fill="${c1}" fill-opacity=".55">${letter}</text>
     </g>
   </svg>`;
 }

@@ -15,9 +15,8 @@
 
 .manifiesto__frase {
   font-size: clamp(2.6rem, 1.4rem + 4.4vw, 6.2rem);
-  font-style: italic;
   font-weight: 400;
-  line-height: 1.02;
+  line-height: 1.08;
   letter-spacing: -0.015em;
   max-width: 14ch;
   margin-bottom: clamp(1.8rem, 4vh, 3rem);

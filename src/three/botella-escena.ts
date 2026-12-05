@@ -67,16 +67,18 @@ function materialLiquido(): THREE.ShaderMaterial {
         float k = clamp(espesor * 1.05 + (1.0 - smoothstep(0.0, 0.5, altura)) * 0.25, 0.0, 1.0);
         vec3 col = k < 0.5 ? mix(uClaro, uMedio, k * 2.0) : mix(uMedio, uProfundo, (k - 0.5) * 2.0);
         // contraluz: la luz atraviesa el centro y lo enciende
-        col += vec3(0.55, 0.32, 0.08) * pow(ndv, 4.0) * 0.35;
+        col += vec3(0.56, 0.27, 0.09) * pow(ndv, 4.0) * 0.32;
         // sombreado lateral suave (luz de relleno desde la derecha)
         col *= 0.82 + 0.28 * clamp(dot(n, normalize(vec3(0.6, 0.3, 0.8))), 0.0, 1.0);
         // velo de turbidez: manchas muy suaves que se mueven lentamente
         float velo = suave(vP * 18.0 + vec3(0.0, uTiempo * 0.05, 0.0));
-        col = mix(col, col * 1.08 + vec3(0.04, 0.03, 0.0), velo * 0.18);
+        col = mix(col, col * 1.08 + vec3(0.04, 0.025, 0.0), velo * 0.14);
         // reflejo de ventana: franja vertical fría a un lado
         float franja = smoothstep(0.86, 0.95, n.x * 0.8 + n.z * 0.6) * smoothstep(1.0, 0.9, n.x * 0.8 + n.z * 0.6);
         col += vec3(1.0, 0.97, 0.9) * franja * 0.35;
-        gl_FragColor = vec4(col, 0.97);
+        // translúcido: deja ver el papel por el centro y se cierra en los bordes (más camino óptico)
+        float alfa = mix(0.72, 0.95, smoothstep(0.05, 0.8, espesor)) + franja * 0.15;
+        gl_FragColor = vec4(col, clamp(alfa, 0.0, 0.97));
         #include <colorspace_fragment>
       }`,
     transparent: true,

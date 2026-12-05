@@ -87,7 +87,7 @@ export function laminaRuta(label: string, nombres = { distribuidor: '1030 Café'
   b += `<path data-trazo class="gr-linea" d="${smooth(jitter(izq, rnd, 0.6))}"/><path data-trazo class="gr-linea" d="${smooth(jitter(der, rnd, 0.6))}"/>`;
   // rótulo del río a lo largo del cauce
   defs += `<path id="ru-cauce" d="${smooth(rio.slice(2, 8).map(([x, y]) => [x + 12, y + 6] as Pt))}"/>`;
-  b += `<text data-aparece class="gr-texto" style="font-size:13px;letter-spacing:.08em"><textPath href="#ru-cauce" startOffset="14%">río Medellín</textPath></text>`;
+  b += `<text data-aparece class="gr-texto" style="font-size:11.5px;letter-spacing:.08em"><textPath href="#ru-cauce" startOffset="14%">río Medellín</textPath></text>`;
 
   // pueblos: círculo con punto; los destacados con anillo doble
   for (const pu of pueblos) {
@@ -100,7 +100,7 @@ export function laminaRuta(label: string, nombres = { distribuidor: '1030 Café'
       b += `<circle data-trazo class="gr-fina" cx="${cx}" cy="${cy}" r="3.6"/><circle data-aparece cx="${cx}" cy="${cy}" r="1.2" fill="var(--tinta)"/>`;
     }
     const tx = cx + pu.lado * (pu.destacado ? 16 : 9);
-    b += `<text data-aparece class="gr-texto" x="${f(tx)}" y="${f(cy + 5)}" text-anchor="${pu.lado > 0 ? 'start' : 'end'}" style="font-size:${pu.destacado ? 19 : 15}px">${pu.n}</text>`;
+    b += `<text data-aparece class="gr-texto" x="${f(tx)}" y="${f(cy + 5)}" text-anchor="${pu.lado > 0 ? 'start' : 'end'}" style="font-size:${pu.destacado ? 16 : 13}px">${pu.n}</text>`;
   }
   // llamadas a los dos lugares de la historia
   const [bx, by] = rio[2], [ox, oy] = rio[9];

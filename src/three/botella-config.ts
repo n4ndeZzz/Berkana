@@ -20,9 +20,9 @@ export const CONFIG = {
   etiqueta: { ancho: b.etiquetaMm.ancho, alto: b.etiquetaMm.alto, base: b.etiquetaMm.baseDesdeFondo, separacion: 0.35 },
   escala: 0.01,                    // mm → unidades de escena
   colores: {
-    liquidoClaro: '#E3A13C',
-    liquidoMedio: '#C27418',
-    liquidoProfundo: '#6A3307',
+    liquidoClaro: '#E69D3A',
+    liquidoMedio: '#C46A17',
+    liquidoProfundo: '#6A2C08',
     vidrioTinte: '#eef3ea',
     capsula: '#121110',
     oro: '#C79A3B',

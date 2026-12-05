@@ -19,6 +19,6 @@ export function renderPie(): string {
       <li><span class="rotulo">Contacto</span> ${producto.contacto.map((t) => `<a href="tel:${t.e164}">${t.etiqueta}</a>`).join(' · ')}</li>
       <li><span class="rotulo">${d.etiqueta}</span> <a href="${d.instagram}" target="_blank" rel="noopener">${d.nombre}</a>, ${d.ciudad}</li>
     </ul>
-    <p class="pie pie-pagina__creditos">Láminas dibujadas para este cuaderno. Tipografías Cormorant Garamond, IM Fell, Jost y Pinyon Script (SIL Open Font License). © ${anio} ${producto.nombre}.</p>
+    <p class="pie pie-pagina__creditos">Láminas dibujadas para este cuaderno. Tipografías de la etiqueta: Blosta, Blosta Script y Aileron. © ${anio} ${producto.nombre}.</p>
     <p class="pie-pagina__legal rotulo">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.</p>`;
 }

@@ -9,7 +9,7 @@ const estilo = `<style>
   .d-c{fill:none;stroke:var(--tinta);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
   .d-t{fill:none;stroke:var(--tinta);stroke-width:.55;opacity:.6}
   .d-p{fill:none;stroke:var(--tinta);stroke-width:1;stroke-linecap:round}
-  .d-txt{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:19px;fill:var(--tinta)}
+  .d-txt{font-family:'Aileron',sans-serif;font-style:italic;font-size:19px;fill:var(--tinta)}
   .d-ambar{fill:var(--ambar);stroke:var(--tinta);stroke-width:.8}
   .d-latex{fill:var(--latex);stroke:var(--tinta);stroke-width:.8}
   .d-lacre{fill:none;stroke:var(--lacre);stroke-width:1}

@@ -119,11 +119,11 @@
 .trago__momento { color: var(--oro-viejo); color: color-mix(in srgb, var(--oro-viejo) 55%, var(--ambar-profundo)); margin: 0; }
 .trago__momento .numeral { font-family: var(--f-titular); font-style: italic; font-size: 1.05rem; letter-spacing: 0; text-transform: none; }
 .trago__nombre {
-  font-family: 'Pinyon Script', var(--f-titular);
+  font-family: var(--f-script);
   font-weight: 400;
   font-size: clamp(3rem, 2.2rem + 2vw, 4.4rem);
   line-height: 1;
-  margin: 0.1rem 0 0.2rem -0.1em;
+  margin: 0.9rem 0 0.2rem -0.1em;
 }
 .trago__descripcion { font-family: var(--f-titular); font-style: italic; font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem); line-height: 1.3; margin: 0; max-width: 34ch; }
 .trago .filete {

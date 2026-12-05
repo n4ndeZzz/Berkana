@@ -1,28 +1,43 @@
-/* Tipografía: serif de libro antiguo + rótulos condensados con tracking */
+/* Tipografía: las fuentes de la etiqueta (Blosta + Aileron) */
 html {
   font-family: var(--f-cuerpo);
   font-size: 100%;
-  line-height: 1.55;
+  font-weight: 300;
+  line-height: 1.6;
   color: var(--tinta);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-kerning: normal;
 }
 
+/* Jerarquía de la etiqueta: títulos en Blosta (mayúsculas de display); la palabra destacada del
+   título, en Blosta Script, como el «Berkana» de la etiqueta; los nombres científicos en Aileron cursiva */
 h1, h2, h3, .titular {
-  font-family: var(--f-titular);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.01em;
+  font-family: var(--f-display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
   margin: 0;
+  padding-bottom: 0.12em; /* aire para los rasgos de la caligrafía */
 }
 h2 { font-size: var(--t-h2); }
 h3 { font-size: var(--t-h3); }
-h2 em, h3 em, .titular em { font-style: italic; font-weight: 400; }
+h1 em, h2 em, .titular em {
+  display: block; /* la frase caligráfica va en su propio renglón, como «Berkana» en la etiqueta */
+  font-family: var(--f-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.18em;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+h3 { font-family: var(--f-cuerpo); font-weight: 400; letter-spacing: 0; line-height: 1.15; }
+h3 em { font-style: italic; font-weight: 300; }
 
 p { margin: 0 0 1em; max-width: var(--medida); }
 
-.lead { font-family: var(--f-titular); font-size: var(--t-lead); line-height: 1.3; font-style: italic; }
+.lead { font-family: var(--f-titular); font-weight: 300; font-size: var(--t-lead); line-height: 1.35; font-style: italic; }
 
 /* Rótulo: como las barras de datos de la etiqueta */
 .rotulo {
@@ -60,3 +75,5 @@ p { margin: 0 0 1em; max-width: var(--medida); }
 /* Líneas de split-text */
 .linea { display: block; overflow: clip; overflow-clip-margin: 0.2em; padding-bottom: 0.06em; }
 .linea > span { display: inline-block; will-change: transform; }
+/* tras dividir, cada palabra lleva su propio <em>: dentro del renglón vuelve a ser en línea */
+.linea em { display: inline; }

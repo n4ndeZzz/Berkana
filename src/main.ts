@@ -1,17 +1,6 @@
 // Punto de entrada — Berkana · «El herbario del Neotrópico»
-import '@fontsource/cormorant-garamond/400.css';
-import '@fontsource/cormorant-garamond/400-italic.css';
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource/cormorant-garamond/600-italic.css';
-import '@fontsource/im-fell-english/400.css';
-import '@fontsource/im-fell-english/400-italic.css';
-import '@fontsource/im-fell-dw-pica/400.css';
-import '@fontsource/im-fell-dw-pica/400-italic.css';
-import '@fontsource/jost/400.css';
-import '@fontsource/jost/500.css';
-import '@fontsource/pinyon-script/400.css';
 
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/type.css';
@@ -62,11 +51,18 @@ initMenu();
 initScroll();
 stopScroll();
 
+// Las animaciones dividen los títulos en renglones: hay que medir con las fuentes de la etiqueta ya
+// cargadas (con la de respaldo, la caligrafía se parte palabra por palabra).
+const fuentes = Promise.all(
+  ['400 1em "Blosta"', '400 1em "Blosta Script"', '300 1em "Aileron"', 'italic 300 1em "Aileron"', '400 1em "Aileron"', 'italic 400 1em "Aileron"', '600 1em "Aileron"']
+    .map((f) => document.fonts.load(f)),
+).then(() => document.fonts.ready).catch(() => undefined);
+
 initPreloader([
   `${base}textures/papel-arrugas.webp`,
   `${base}textures/papel-grano.webp`,
   `${base}textures/grano-fino.png`,
-], { alSalir: introPortada }).then(() => {
+], { alSalir: introPortada }).then(() => fuentes).then(() => {
   startScroll();
   initManifiesto();
   initNeotropico();

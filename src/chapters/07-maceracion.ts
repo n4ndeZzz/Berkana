@@ -63,7 +63,7 @@ export function renderMaceracion(): string {
           <circle r="34" fill="none" stroke="currentColor" stroke-width=".6"/><circle r="40" fill="none" stroke="currentColor" stroke-width=".4" stroke-dasharray="1 2"/>
           <path d="M0-46L5 0 0 46-5 0Z" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M0-46L5 0H0ZM0 46L-5 0H0Z" fill="currentColor"/>
           <path d="M-46 0L0 4 46 0 0-4Z" fill="none" stroke="currentColor" stroke-width=".6"/><path d="M46 0L0 4V0ZM-46 0L0-4V0Z" fill="currentColor" opacity=".8"/>
-          <text y="-38" text-anchor="middle" font-size="10" font-family="'IM Fell English',serif" font-style="italic" fill="currentColor">N</text>
+          <text y="-38" text-anchor="middle" font-size="10" font-family="'Aileron',sans-serif" font-style="italic" fill="currentColor">N</text>
         </svg>
         <div class="mesa__regla" aria-hidden="true"></div>
       </div>

@@ -251,7 +251,7 @@ export function laminaBotella(label: string): string {
   s += `<path data-aparece d="M${f(cx - R + 1)} ${f(lbBase - lbH)}h${f(D - 2)}v${f(lbH)}h${f(-(D - 2))}Z" fill="var(--papel-salvia)" opacity=".95"/>`;
   s += `<path data-trazo class="gr-linea gr-linea--fina" d="M${f(cx - R + 1)} ${f(lbBase - lbH)}h${f(D - 2)}v${f(lbH)}h${f(-(D - 2))}Z"/>`;
   s += `<path data-trazo class="gr-fina" d="M${f(cx - R + 4)} ${f(lbBase - lbH + 3)}h${f(D - 8)}v${f(lbH - 6)}h${f(-(D - 8))}Z"/>`;
-  s += `<text data-aparece x="${cx}" y="${f(lbBase - lbH * 0.62)}" text-anchor="middle" style="font-family:'Pinyon Script',serif;font-size:15px;fill:var(--tinta)">Berkana</text>`;
+  s += `<text data-aparece x="${cx}" y="${f(lbBase - lbH * 0.62)}" text-anchor="middle" style="font-family:'Blosta Script',cursive;font-size:15px;fill:var(--tinta)">Berkana</text>`;
   s += `<path data-trazo class="gr-fina" d="M${f(cx - R * 0.6)} ${f(lbBase - lbH * 0.46)}h${f(R * 1.2)}M${f(cx - R * 0.5)} ${f(lbBase - lbH * 0.38)}h${f(R)}"/>`;
   // cápsula termoencogible negra: trama cruzada densa (no relleno plano), cuadrito y tope dorados
   const capH = H * 0.13;

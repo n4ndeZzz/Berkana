@@ -273,7 +273,7 @@ export function miniMapa(lugares: string[], label: string): string {
     b += `<circle cx="${x}" cy="${y}" r="4.2" fill="none" stroke="var(--lacre)" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="1.5" fill="var(--lacre)"/>`;
   });
   b += `<path d="M${tx - 3.5} ${ty}h7M${tx} ${ty - 3.5}v7" stroke="var(--tinta)" stroke-width=".8"/><circle cx="${tx}" cy="${ty}" r="2" fill="var(--ambar)" stroke="var(--tinta)" stroke-width=".6"/>`;
-  b += `<text x="${tx - 6}" y="${ty + 12}" text-anchor="end" font-family="'IM Fell English',serif" font-style="italic" font-size="9" fill="var(--tinta)">Tarazá</text>`;
+  b += `<text x="${tx - 6}" y="${ty + 12}" text-anchor="end" font-family="'Aileron',sans-serif" font-style="italic" font-size="9" fill="var(--tinta)">Tarazá</text>`;
   return `<svg class="minimapa-svg" viewBox="${mundo.viewBox}" role="img" aria-label="${label}">${b}</svg>`;
 }
 
